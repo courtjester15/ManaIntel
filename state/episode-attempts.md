@@ -162,6 +162,7 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-11-28T02:40:31Z — mtg-fast-finance 541: **complete**; retry; automatically retained transcript; 4 picks; 2 observed model calls; 4 checkpoints reused; archive validation=success. [Details](attempts/4873c2424b01444b8a1f49e27bc1129a.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46099181789)
 - 2026-11-28T07:45:47Z — brainstorm-brewery 727: **needs_review**; retry; automatically retained transcript; 5 picks; 6 observed model calls; 3 checkpoints reused; archive validation=success. [Details](attempts/cd8bcb91fe1c4af08b834b2c6a442f83.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46122632179)
 - 2026-11-28T13:01:46Z — brainstorm-brewery 725: **needs_review**; forced rerun; automatically retained transcript; 3 picks; 1 observed model calls; 0 checkpoints reused; previous published result retained; archive validation=success; Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review.; note: Bounded nightly cleanup. [Details](attempts/9f109f9eddcc4719a7920a2eee392167.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46147484366)
+- 2026-11-29T01:14:51Z — brainstorm-brewery 652: **complete**; retry; automatically retained transcript; 4 picks; 1 observed model calls; 0 checkpoints reused; archive validation=success. [Details](attempts/a8d8393e284a45d3b43cbad2eebb6ba6.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46210207576)
 
 ## Workflow outcomes
 
@@ -371,3 +372,4 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-11-28T02:40:58Z — run 46099181789/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46099181789-1.json)
 - 2026-11-28T07:46:36Z — run 46122632179/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46122632179-1.json)
 - 2026-11-28T13:02:08Z — run 46147484366/1: preflight=success; pipeline=success; exit=None; validation=success; selected=see queue note; Primary gate=true; queue=older than fourteen days; bounded repair cohort. [Details](runs/46147484366-1.json)
+- 2026-11-29T01:15:18Z — run 46210207576/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46210207576-1.json)

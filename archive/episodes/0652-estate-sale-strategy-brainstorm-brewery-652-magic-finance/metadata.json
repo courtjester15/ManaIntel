@@ -23,16 +23,16 @@
     "extraction_profile": "brainstorm_brewery"
   },
   "processing": {
-    "status": "failed",
-    "review_state": "not_applicable",
+    "status": "complete",
+    "review_state": "approved",
     "review_reason": null,
     "review_issues": [],
-    "pipeline_version": "0.5.32",
+    "pipeline_version": "0.5.36",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
-    "prompt_version": "source-recommendations-v4-metadata-context",
-    "processed_at": "2026-11-22T06:45:37Z",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-11-29T01:15:09Z",
     "history": [
       {
         "status": "detected",
@@ -169,22 +169,53 @@
       {
         "status": "failed",
         "timestamp": "2026-11-22T06:45:37Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-11-29T01:14:51Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-11-29T01:14:51Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-11-29T01:14:53Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-11-29T01:14:53Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-11-29T01:15:04Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-11-29T01:15:04Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-11-29T01:15:04Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-11-29T01:15:09Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-11-29T01:15:09Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-11-29T01:15:09Z"
+      },
+      {
+        "status": "complete",
+        "timestamp": "2026-11-29T01:15:09Z"
       }
     ],
-    "error": {
-      "stage": "extracting",
-      "message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 5,
-      "max_attempts": 3,
-      "next_retry_at": "2026-11-24T06:45:37Z",
-      "quarantined": false,
-      "recovery_mode": "periodic_provider",
-      "recovery_interval_hours": 48
-    },
+    "error": null,
     "transcription": {
       "provider": "Gemini",
       "model": "gemini-3.5-flash-lite",
@@ -318,11 +349,28 @@
       "timing_adjustments": 87,
       "audio_dispositions": []
     },
-    "extraction_usage": null
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1340,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 23351,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 23351
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 24691,
+      "traffic_type": null
+    }
   },
   "outputs": {
     "metadata": "episodes/0652-estate-sale-strategy-brainstorm-brewery-652-magic-finance/metadata.json",
-    "summary_json": null,
-    "summary_markdown": null
+    "summary_json": "episodes/0652-estate-sale-strategy-brainstorm-brewery-652-magic-finance/summary.json",
+    "summary_markdown": "episodes/0652-estate-sale-strategy-brainstorm-brewery-652-magic-finance/summary.md"
   }
 }

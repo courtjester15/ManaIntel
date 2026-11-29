@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.36",
-  "updated_at": "2026-11-28T13:02:03Z",
+  "updated_at": "2026-11-29T01:15:09Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -37588,6 +37588,50 @@
         {
           "status": "failed",
           "timestamp": "2026-11-22T06:45:37Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-11-29T01:14:51Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-11-29T01:14:51Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-11-29T01:14:53Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-11-29T01:14:53Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-11-29T01:15:04Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-11-29T01:15:04Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-11-29T01:15:04Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2026-11-29T01:15:09Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2026-11-29T01:15:09Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2026-11-29T01:15:09Z"
+        },
+        {
+          "status": "complete",
+          "timestamp": "2026-11-29T01:15:09Z"
         }
       ],
       "title": "Estate Sale Strategy | Brainstorm Brewery #652 | Magic Finance",
@@ -37595,24 +37639,11 @@
       "published_at": "2025-06-13T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 5,
-      "pick_count": 0,
-      "error": {
-        "stage": "extracting",
-        "message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 5,
-        "max_attempts": 3,
-        "next_retry_at": "2026-11-24T06:45:37Z",
-        "quarantined": false,
-        "recovery_mode": "periodic_provider",
-        "recovery_interval_hours": 48
-      },
-      "status": "failed",
-      "updated_at": "2026-11-22T06:45:37Z",
+      "attempt_count": 6,
+      "pick_count": 4,
+      "error": null,
+      "status": "complete",
+      "updated_at": "2026-11-29T01:15:09Z",
       "output_directory": "episodes/0652-estate-sale-strategy-brainstorm-brewery-652-magic-finance",
       "transcription": {
         "provider": "Gemini",
@@ -37746,7 +37777,28 @@
         ],
         "timing_adjustments": 87,
         "audio_dispositions": []
-      }
+      },
+      "extraction_usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 1340,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 23351,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 23351
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 24691,
+        "traffic_type": null
+      },
+      "extraction_model": "gemini-3.5-flash-lite",
+      "review_reason": null,
+      "review_issues": []
     },
     "tag:soundcloud,2010:tracks/2109148944": {
       "guid": "tag:soundcloud,2010:tracks/2109148944",
