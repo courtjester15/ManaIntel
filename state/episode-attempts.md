@@ -380,3 +380,4 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-11-29T13:27:07Z — run 46267437530/1: preflight=success; pipeline=success; exit=None; validation=success; selected=see queue note; Primary gate=true; queue=older than fourteen days; bounded repair cohort. [Details](runs/46267437530-1.json)
 - 2026-11-30T01:58:20Z — run 46337670992/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46337670992-1.json)
 - 2026-11-30T08:20:54Z — run 46380294186/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46380294186-1.json)
+- 2026-11-30T15:30:16Z — run 46450922009/1: preflight=success; pipeline=success; exit=None; validation=success; selected=see queue note; Primary gate=true; queue=older than fourteen days; bounded repair cohort. [Details](runs/46450922009-1.json)
