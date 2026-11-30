@@ -165,6 +165,7 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-11-29T01:14:51Z — brainstorm-brewery 652: **complete**; retry; automatically retained transcript; 4 picks; 1 observed model calls; 0 checkpoints reused; archive validation=success. [Details](attempts/a8d8393e284a45d3b43cbad2eebb6ba6.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46210207576)
 - 2026-11-29T07:23:48Z — mtg-fast-finance 477: **needs_review**; retry; automatically retained transcript; 2 picks; 12 observed model calls; 1 checkpoints reused; archive validation=success. [Details](attempts/a8b774b075d242d590369edf87d3801f.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46237747398)
 - 2026-11-30T01:55:37Z — brainstorm-brewery 649: **complete**; initial processing; 3 picks; 5 observed model calls; 0 checkpoints reused; archive validation=success. [Details](attempts/01f86ab99f214392b406bd37003bce9b.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46337670992)
+- 2026-11-30T08:17:21Z — brainstorm-brewery 648: **complete**; initial processing; 4 picks; 13 observed model calls; 0 checkpoints reused; archive validation=success. [Details](attempts/432225599ba54457a3e6c4f8594263b7.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/46380294186)
 
 ## Workflow outcomes
 
@@ -378,3 +379,4 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-11-29T07:26:00Z — run 46237747398/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46237747398-1.json)
 - 2026-11-29T13:27:07Z — run 46267437530/1: preflight=success; pipeline=success; exit=None; validation=success; selected=see queue note; Primary gate=true; queue=older than fourteen days; bounded repair cohort. [Details](runs/46267437530-1.json)
 - 2026-11-30T01:58:20Z — run 46337670992/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46337670992-1.json)
+- 2026-11-30T08:20:54Z — run 46380294186/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/46380294186-1.json)
