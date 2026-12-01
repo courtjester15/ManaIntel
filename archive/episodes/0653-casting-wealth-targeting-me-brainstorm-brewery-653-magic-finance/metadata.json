@@ -23,16 +23,35 @@
     "extraction_profile": "brainstorm_brewery"
   },
   "processing": {
-    "status": "failed",
-    "review_state": "not_applicable",
-    "review_reason": null,
-    "review_issues": [],
-    "pipeline_version": "0.5.24",
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/1",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      }
+    ],
+    "pipeline_version": "0.5.36",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
-    "prompt_version": "source-recommendations-v4-metadata-context",
-    "processed_at": "2026-11-07T06:02:09Z",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-01T04:10:03Z",
     "history": [
       {
         "status": "detected",
@@ -121,20 +140,53 @@
       {
         "status": "failed",
         "timestamp": "2026-11-07T06:02:09Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-01T04:09:44Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-01T04:09:44Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-01T04:09:45Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-01T04:09:45Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-01T04:09:53Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-01T04:09:53Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-01T04:09:53Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-01T04:10:03Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-01T04:10:03Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-01T04:10:03Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-01T04:10:03Z"
       }
     ],
-    "error": {
-      "stage": "extracting",
-      "message": "Shared capacity stop: provider limit observed; no further requests permitted.",
-      "category": "capacity_deferred",
-      "synthetic": false,
-      "retryable": false,
-      "provider_wide": true,
-      "attempt": 3,
-      "max_attempts": 3,
-      "next_retry_at": null,
-      "quarantined": true
-    },
+    "error": null,
     "transcription": {
       "provider": "Gemini",
       "model": "gemini-3.5-flash-lite",
@@ -333,11 +385,28 @@
       "timing_adjustments": 0,
       "audio_dispositions": []
     },
-    "extraction_usage": null
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1606,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 34024,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 34024
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 35630,
+      "traffic_type": null
+    }
   },
   "outputs": {
     "metadata": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance/metadata.json",
-    "summary_json": null,
-    "summary_markdown": null
+    "summary_json": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance/summary.json",
+    "summary_markdown": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance/summary.md"
   }
 }

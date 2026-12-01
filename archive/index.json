@@ -6,8 +6,8 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.36",
     "schema_version": "1.1.0",
-    "generated_at": "2026-11-30T08:20:45Z",
-    "latest_successful_run_at": "2026-11-30T08:20:45Z",
+    "generated_at": "2026-12-01T04:10:04Z",
+    "latest_successful_run_at": "2026-12-01T04:10:03Z",
     "generated_from": "live-feed",
     "production_mode": true,
     "source": {
@@ -26,7 +26,7 @@
       }
     ],
     "real_episode_count": 152,
-    "real_pick_count": 591,
+    "real_pick_count": 596,
     "last_discovered_episode_date": "2026-11-27T06:35:00Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
     "workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/ffw.yml",
@@ -34,15 +34,14 @@
   },
   "counts": {
     "episodes": 152,
-    "picks": 591,
-    "needs_review": 72,
-    "failed": 1,
+    "picks": 596,
+    "needs_review": 73,
+    "failed": 0,
     "completed": 79
   },
   "status_counts": {
     "complete": 79,
-    "needs_review": 72,
-    "failed": 1
+    "needs_review": 73
   },
   "latest_episode": {
     "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
@@ -8405,32 +8404,56 @@
       "source_name": "Brainstorm Brewery",
       "source_url": "https://brainstormbrewery.com/",
       "extraction_profile": "brainstorm_brewery",
-      "processing_status": "failed",
-      "review_state": "not_applicable",
-      "review_reason": null,
-      "review_triage": null,
-      "pick_count": 0,
+      "processing_status": "needs_review",
+      "review_state": "needs_review",
+      "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+      "review_triage": {
+        "priority": 0,
+        "codes": [
+          "coverage",
+          "identity"
+        ],
+        "issues": [
+          {
+            "code": "coverage",
+            "path": "extraction",
+            "reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+            "state": "unresolved"
+          },
+          {
+            "code": "identity",
+            "path": "extraction",
+            "reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+            "state": "unresolved"
+          },
+          {
+            "code": "coverage",
+            "path": "section",
+            "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+            "state": "unresolved"
+          },
+          {
+            "code": "identity",
+            "path": "recommendations/1",
+            "reason": "Card name has no exact match in Scryfall.",
+            "state": "unresolved",
+            "pick_id": "pick-5a0a2576a9e6c581",
+            "card": "PeachGuard Noth",
+            "start_seconds": 993
+          }
+        ]
+      },
+      "pick_count": 5,
       "directory": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance",
       "outputs": {
         "metadata": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance/metadata.json",
-        "summary_json": null,
-        "summary_markdown": null,
+        "summary_json": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance/summary.json",
+        "summary_markdown": "episodes/0653-casting-wealth-targeting-me-brainstorm-brewery-653-magic-finance/summary.md",
         "effective_summary_json": null,
         "effective_summary_markdown": null
       },
-      "processed_at": "2026-11-07T06:02:09Z",
-      "error": {
-        "stage": "extracting",
-        "message": "Shared capacity stop: provider limit observed; no further requests permitted.",
-        "category": "capacity_deferred",
-        "synthetic": false,
-        "retryable": false,
-        "provider_wide": true,
-        "attempt": 3,
-        "max_attempts": 3,
-        "next_retry_at": null,
-        "quarantined": true
-      },
+      "processed_at": "2026-12-01T04:10:03Z",
+      "error": null,
       "human_reviewed": false,
       "review_revision": null,
       "reviewed_at": null,
