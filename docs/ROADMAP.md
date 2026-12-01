@@ -6,6 +6,26 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.36. Next milestone: 0.6 — dependable processing.**
 
+November 30 weekly reliability review: [evidence and next action](RELIABILITY_REVIEW_2026-11-30.md).
+The trailing week had seven new usable publications verified through persistence
+and Pages; three forced cleanups preserved old picks rather than recovering new
+ones. All three failures preceded the November 26 repair; current 0.5.36 initial
+attempts were 3/3 usable and ordinary retries 4/4. No unexplained new empties.
+Inspected BB653's saved transcript (641 segments, compatible cache identity,
+zero detected timing/content gaps) before selecting one bounded recovery.
+[Recovery 46573551425](https://github.com/courtjester15/ManaIntel/actions/runs/46573551425)
+used two successful calls, reused the transcript, and published five picks as
+needs_review. Lifetime attempt count advanced 3→4 without resetting history;
+one unresolved card name and section-ending uncertainty remain. State commit
+`373f3b2`; all 304 tests, preflight, validation, staged fidelity and Pages passed.
+Served three-catalog check: 152 episodes/596 picks, 79 complete, 73 needs_review,
+zero failed and zero findings. All 63 scoped assertions still pass. FF539's six
+picks and unknown speakers remain protected by the existing saved correction.
+No code/model/budget change or version bump; scratch preview/apply reclaimed
+nothing and evidence is protected. Next: independently source-check BB678's two
+late links before 50:40 and BB653's unresolved name; observe natural runs.
+R2 and sustained 0.6 reliability remain open; no owner decision is required.
+
 November 26 review listening and engineering workflow (0.5.36). The review
 workbench checks the edited listening start against the same format and source
 duration as the correction form. An unavailable player leaves the current URL
