@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.36",
-  "updated_at": "2026-12-01T04:10:03Z",
+  "updated_at": "2026-12-01T09:23:25Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -41676,6 +41676,65 @@
       "extraction_model": "gemini-3.5-flash-lite",
       "review_reason": null,
       "review_issues": []
+    },
+    "tag:soundcloud,2010:tracks/2096035041": {
+      "guid": "tag:soundcloud,2010:tracks/2096035041",
+      "history": [
+        {
+          "status": "detected",
+          "timestamp": "2026-12-01T09:23:04Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-01T09:23:04Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-01T09:23:04Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-01T09:23:04Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-01T09:23:06Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-01T09:23:06Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-01T09:23:21Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-01T09:23:25Z"
+        }
+      ],
+      "title": "MTG Fast Finance EP 476: Final Fantasy x MTG Kicks Off",
+      "episode_number": 476,
+      "published_at": "2025-05-15T23:11:18Z",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "attempt_count": 1,
+      "pick_count": 0,
+      "error": {
+        "stage": "transcribing",
+        "message": "Gemini transcription chunk 1/7 failed after 3.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-01T15:23:25Z",
+        "quarantined": false
+      },
+      "status": "failed",
+      "updated_at": "2026-12-01T09:23:25Z",
+      "output_directory": "episodes/0476-final-fantasy-x-mtg-kicks-off"
     }
   }
 }
