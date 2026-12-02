@@ -154,3 +154,47 @@ the final card, but misses the three scoped listening-start windows. On FF538,
 Lite retains the name error while alternative Flash has strict string and
 currency differences alongside matching numeric bounds. These raw-response
 comparisons support further investigation and leave production defaults in place.
+
+## December 1 extraction replay and listening-start cases
+
+Run the retained extraction experiment from a directory containing its
+`journal.json` and `extract-*.json` responses. It uses the inventory and
+published archive in this checkout by default. Supply `--archive` and
+`--inventory` to replay against a different complete snapshot.
+
+```powershell
+python tools/replay_evaluation.py .tmp/quality-batch/extraction
+python tools/replay_evaluation.py .tmp/quality-batch/extraction --variant gemini-3.6-flash/candidate --format json
+python tools/replay_evaluation.py .tmp/quality-batch/extraction --case ff539-final-pick-source-check --case ff539-odds-and-ends-source-check
+```
+
+The Markdown report shows each model/policy's coverage, the full assertion
+denominator and the subset of cases scored by every selected variant. JSON also
+includes per-case findings, changes relative to the published summary, and
+response hashes. An unrun case, a stopped request and a logged response with
+no retained file are distinct outcomes. A missing or duplicate recommendation
+in an available response fails its presence check and blocks its dependent
+checks. The replay checks response GUIDs and journal pick counts. It exits 0
+when all selected checks pass, 1 when any fail or coverage is incomplete,
+and 2 on invalid input. The tool reads local files and makes no provider calls.
+
+On the retained November 24 extraction run, FF539 was the only episode with
+both policies on both models. Across its 14 common assertions, Flash Lite
+passed 1 under the baseline policy and 2 under the candidate policy. Flash
+passed 10 and 11, respectively. Both Lite variants omitted the final
+recommendation. The Flash candidate included it and the published sealed-deck
+recommendation but still missed all three listening windows in the Odds and
+Ends case. The two candidate policies covered five cases each, with 34/60
+and 45/60 assertions passed. These are raw responses. Normalization, durable
+corrections and the difference in coverage limit comparisons with publication.
+[Retained extraction run](https://github.com/courtjester15/ManaIntel/actions/runs/45542633716)
+
+The inventory also reuses November 24's independent local ASR and separate
+short-clip transcription for FF504 (Narset's Reversal and Avatar Kyoshi),
+FF507 (Sol Ring), and BB678 (Witty Roastmaster and Bringer of the Last Gift).
+The five approximate handoff windows reproduce five clock failures on
+the original summaries and pass on the effective summaries. The inventory
+now covers nine cases and 73 scoped assertions. Raw transcripts stay in
+retained local evidence. BB678's two unresolved late clocks, voice attribution
+and whole-episode completeness remain outside these cases.
+[Source-check scope](QUALITY_BATCH_2026-11-24.md)

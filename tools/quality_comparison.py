@@ -174,10 +174,12 @@ def run(phase, root, output):
                             atomic_write_json(output / f"extract-{number}-{model}-{policy}.json", {
                                 "episode": record["episode"], "recommendations": result["recommendations"],
                                 "section": result["section"], "review_reason": result.get("review_reason")})
-                            journal["results"].append({"episode": number, "model": model, "policy": policy,
+                            journal["results"].append({"episode": number, "episode_guid": ep.guid,
+                                "model": model, "policy": policy,
                                 "outcome": "response", "pick_count": len(result["recommendations"])})
                         except Exception as exc:
-                            journal["results"].append({"episode": number, "model": model, "policy": policy,
+                            journal["results"].append({"episode": number, "episode_guid": ep.guid,
+                                                      "model": model, "policy": policy,
                                                       "outcome": "stopped", "error": safe_message(exc)})
                             stop = True
                             break

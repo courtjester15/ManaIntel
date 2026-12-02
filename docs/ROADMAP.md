@@ -6,6 +6,16 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.36. Next milestone: 0.6 — dependable processing.**
 
+December 1 R2 replay batch: the offline evaluator now scores all variants in
+a retained extraction experiment and reports full and common-case coverage.
+Replayed ten November 24 responses, with only two FF539 cases common to
+all four variants. Five additional listening starts reproduce bad clocks
+in original FF504, FF507 and BB678 output. All 73 scoped checks pass against
+effective publication. [Replay and evidence](EVALUATION.md#december-1-extraction-replay-and-listening-start-cases)
+Two December 1 FF476 attempts stopped at the first transcription request with
+provider 503s. Leave FF476 to ordinary recovery. Next R2 source checks remain
+BB678's two late starts before 50:40 and BB653's unresolved name.
+
 November 30 weekly reliability review: [evidence and next action](RELIABILITY_REVIEW_2026-11-30.md).
 The trailing week had seven new usable publications verified through persistence
 and Pages; three forced cleanups preserved old picks rather than recovering new
@@ -342,9 +352,9 @@ One improvement batch is active at a time. Production defects interrupt this ord
 | ID | Priority | State | Next concrete result |
 | --- | --- | --- | --- |
 | R1 | Shipped | Complete | Read-only health-report CLI, [baseline](HEALTH_REPORT.md), and reports in processing-workflow summaries/artifacts. Source/version/configuration cohorts, separate experiment/retry denominators, deployment evidence and backlog. |
-| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) now has 63 scoped assertions across both shows. FF538's previously uncovered price/hold claim has an independent machine reading. Next: check BB678's two remaining late clocks and expand the source sample. Human verification and whole-episode completeness remain open. |
+| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 73 scoped assertions across both shows and an offline replay tool with shared-case comparisons. Next: independently check BB678's two late clocks and BB653's unresolved name. |
 | R3 | Shipped | Recovery clarity follow-up | Status distinguishes temporary provider outage, observed provider capacity refusal and local budget stops; shows remaining attempts and eligible-after/since times. Exhausted retries cannot promise scheduled recovery. |
-| R4 | Next | Offline comparison ready | Baseline/candidate evaluator reports regressions, fixes and blocked checks across the same scoped assertions. Next: independently verified R2 evidence before a bounded model/prompt comparison. |
+| R4 | Next | Offline comparison ready | November replay exposes uneven coverage and unresolved omissions or clocks. Next: expand independent R2 evidence before a bounded paired model/prompt comparison. |
 | R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. FF 537 coverage recovered; inspect FF 495 and bounded BB 663 review continuation, then first older boundary cohort; preserve review uncertainty and primary reserve. No-op Pages churn remains separate. |
 | 0.7 work | Partial delivery | Review workspace 0.5.27; prioritized queue 0.5.30 | Effective-evidence categories, source/issue/search filters, shared links and direct listening/correction actions. Human approvals excluded; mixed/unknown reasons retained. Next: visual/playback verification, then bounded source checks from the queue. |
 | Card history | Shipped in 0.5.25 | Implemented; browser visual QA pending | Pick history in card details groups verified identities across shows, preserving variants, uncertainty, speaker/price context and listening links. Summary links open history directly. Follow with Mentioned again/watchlist after visual verification and usage evidence. |
