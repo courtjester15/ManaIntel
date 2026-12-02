@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.36",
-  "updated_at": "2026-12-02T16:07:06Z",
+  "updated_at": "2026-12-02T21:42:22Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -41785,6 +41785,65 @@
       "status": "failed",
       "updated_at": "2026-12-02T16:07:06Z",
       "output_directory": "episodes/0476-final-fantasy-x-mtg-kicks-off"
+    },
+    "tag:soundcloud,2010:tracks/2094043848": {
+      "guid": "tag:soundcloud,2010:tracks/2094043848",
+      "history": [
+        {
+          "status": "detected",
+          "timestamp": "2026-12-02T21:37:40Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-02T21:37:40Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-02T21:37:40Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-02T21:37:41Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-02T21:37:42Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-02T21:37:42Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-02T21:37:48Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-02T21:42:22Z"
+        }
+      ],
+      "title": "MTG Fast Finance Ep 475: Festival in a Box Vegas",
+      "episode_number": 475,
+      "published_at": "2025-05-11T22:42:34Z",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "attempt_count": 1,
+      "pick_count": 0,
+      "error": {
+        "stage": "transcribing",
+        "message": "Gemini transcription chunk 2/3 failed after 96.0s: RuntimeError: Gemini transcription models exhausted after transient errors: gemini-3.5-flash-lite attempt 1: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.; gemini-3.5-flash-lite attempt 2: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.",
+        "category": "transient_model_output",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": false,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-03T03:42:22Z",
+        "quarantined": false
+      },
+      "status": "failed",
+      "updated_at": "2026-12-02T21:42:22Z",
+      "output_directory": "episodes/0475-festival-in-a-box-vegas"
     }
   }
 }

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "tag:soundcloud,2010:tracks/2094043848",
+    "episode_number": 475,
+    "title": "MTG Fast Finance Ep 475: Festival in a Box Vegas",
+    "published_at": "2025-05-11T22:42:34Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2094043848-user-519789566-mtg-fast-finance-ep-475-festival-in-a-box-vegas.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-475-festival-in-a-box-vegas",
+    "duration_seconds": 1870,
+    "hosts": [
+      "MTG Fast Finance"
+    ],
+    "description": "James and Cliff get down to business with all the latest in Magic card price movement, Modern meta analysis, cards to watch and their analysis of the forthcoming Festival in a Box: Las Vegas 2025.",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.36",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-02T21:42:22Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-02T21:37:40Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-02T21:37:40Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-02T21:37:40Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-02T21:37:41Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-02T21:37:42Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-02T21:37:42Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-02T21:37:48Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-02T21:42:22Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 2/3 failed after 96.0s: RuntimeError: Gemini transcription models exhausted after transient errors: gemini-3.5-flash-lite attempt 1: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.; gemini-3.5-flash-lite attempt 2: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.",
+      "category": "transient_model_output",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": false,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-03T03:42:22Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0475-festival-in-a-box-vegas/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
