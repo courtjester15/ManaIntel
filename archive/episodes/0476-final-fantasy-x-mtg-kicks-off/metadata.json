@@ -29,7 +29,7 @@
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-01T16:02:48Z",
+    "processed_at": "2026-12-02T16:07:06Z",
     "history": [
       {
         "status": "detected",
@@ -86,19 +86,45 @@
       {
         "status": "failed",
         "timestamp": "2026-12-01T16:02:48Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-02T16:05:37Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-02T16:05:37Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-02T16:05:42Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-02T16:05:42Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-02T16:06:00Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-02T16:07:06Z"
       }
     ],
     "error": {
       "stage": "transcribing",
-      "message": "Gemini transcription chunk 1/7 failed after 10.2s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "message": "Gemini transcription chunk 2/7 failed after 28.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "category": "transient_provider",
       "synthetic": false,
       "retryable": true,
       "provider_wide": true,
-      "attempt": 2,
+      "attempt": 3,
       "max_attempts": 3,
-      "next_retry_at": "2026-12-01T22:02:48Z",
-      "quarantined": false
+      "next_retry_at": "2026-12-04T16:07:06Z",
+      "quarantined": false,
+      "recovery_mode": "periodic_provider",
+      "recovery_interval_hours": 48
     },
     "transcription": null,
     "extraction_usage": null
