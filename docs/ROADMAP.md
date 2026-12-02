@@ -16,6 +16,11 @@ Two December 1 FF476 attempts stopped at the first transcription request with
 provider 503s. Leave FF476 to ordinary recovery. Next R2 source checks remain
 BB678's two late starts before 50:40 and BB653's unresolved name.
 
+Replay delivery `1198706`: all 310 Python tests, 11 review journeys, archive
+preflight, validation, staged fidelity and Pages passed. Served verification
+matched all three catalogs, with 153 episodes, 596 picks and zero findings.
+The push ran in deploy-only mode. [Production run](https://github.com/courtjester15/ManaIntel/actions/runs/46812059351)
+
 November 30 weekly reliability review: [evidence and next action](RELIABILITY_REVIEW_2026-11-30.md).
 The trailing week had seven new usable publications verified through persistence
 and Pages; three forced cleanups preserved old picks rather than recovering new
