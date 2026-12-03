@@ -6,7 +6,7 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.36",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-03T03:52:21Z",
+    "generated_at": "2026-12-03T20:51:27Z",
     "latest_successful_run_at": "2026-12-03T03:52:20Z",
     "generated_from": "live-feed",
     "production_mode": true,
@@ -25,78 +25,67 @@
         "url": "https://www.mtgfastfinance.com/"
       }
     ],
-    "real_episode_count": 154,
+    "real_episode_count": 155,
     "real_pick_count": 596,
-    "last_discovered_episode_date": "2026-11-27T06:35:00Z",
+    "last_discovered_episode_date": "2026-12-03T01:47:24Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
     "workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/ffw.yml",
     "review_workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/review.yml"
   },
   "counts": {
-    "episodes": 154,
+    "episodes": 155,
     "picks": 596,
     "needs_review": 73,
-    "failed": 2,
+    "failed": 3,
     "completed": 79
   },
   "status_counts": {
+    "failed": 3,
     "complete": 79,
-    "needs_review": 73,
-    "failed": 2
+    "needs_review": 73
   },
   "latest_episode": {
-    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
-    "episode_number": 728,
-    "title": "When Every Deck Is Broken; Are Any of Them? | Brainstorm Brewery #728 | Magic Finance",
-    "published_at": "2026-11-27T06:35:00Z",
-    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3",
-    "episode_url": "https://brainstormbrewery.com/when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/",
-    "duration_seconds": 3016,
+    "guid": "tag:soundcloud,2010:tracks/2449067301",
+    "episode_number": 542,
+    "title": "MTG Fast Finance Ep 542: Dune Secret Lairs On Deck",
+    "published_at": "2026-12-03T01:47:24Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2449067301-user-519789566-mtg-fast-finance-ep-542-dune.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-542-dune",
+    "duration_seconds": 3836,
     "hosts": [
-      "Ryan",
-      "Corbin",
-      "Jason",
-      "Marcel"
+      "MTG Fast Finance"
     ],
-    "description": "The full crew of&#160; DJ (@CardgardenMTG), Liz&#160; (@devotedDruid), and Corbin (@CHosler) are exploring what the world of Pioneer could be in 2026 following the results of the NRG tournament and how Star Trek chase cards are impacting the market. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
-    "source_id": "brainstorm-brewery",
-    "source_name": "Brainstorm Brewery",
-    "source_url": "https://brainstormbrewery.com/",
-    "extraction_profile": "brainstorm_brewery",
-    "processing_status": "complete",
-    "review_state": "approved",
-    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
-    "review_triage": {
-      "priority": 0,
-      "codes": [
-        "coverage"
-      ],
-      "issues": [
-        {
-          "code": "coverage",
-          "path": "extraction",
-          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
-          "state": "unresolved"
-        },
-        {
-          "code": "coverage",
-          "path": "section",
-          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
-          "state": "unresolved"
-        }
-      ]
-    },
-    "pick_count": 6,
-    "directory": "episodes/0728-when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance",
+    "description": "James and Cliff get busy with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their take on which Dune Secret Lairs are worth buying. \n\nIntro/Outro Music by Skylarka",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch",
+    "processing_status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_triage": null,
+    "pick_count": 0,
+    "directory": "episodes/0542-dune-secret-lairs-on-deck",
     "outputs": {
-      "metadata": "episodes/0728-when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/metadata.json",
-      "summary_json": "episodes/0728-when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/summary.json",
-      "summary_markdown": "episodes/0728-when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/summary.md",
+      "metadata": "episodes/0542-dune-secret-lairs-on-deck/metadata.json",
+      "summary_json": null,
+      "summary_markdown": null,
       "effective_summary_json": null,
       "effective_summary_markdown": null
     },
-    "processed_at": "2026-11-27T08:30:10Z",
-    "error": null,
+    "processed_at": "2026-12-03T20:51:27Z",
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 1/5 failed after 139.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-04T02:51:27Z",
+      "quarantined": false
+    },
     "human_reviewed": false,
     "review_revision": null,
     "reviewed_at": null,
@@ -541,6 +530,55 @@
     }
   ],
   "episodes": [
+    {
+      "guid": "tag:soundcloud,2010:tracks/2449067301",
+      "episode_number": 542,
+      "title": "MTG Fast Finance Ep 542: Dune Secret Lairs On Deck",
+      "published_at": "2026-12-03T01:47:24Z",
+      "audio_url": "https://feeds.soundcloud.com/stream/2449067301-user-519789566-mtg-fast-finance-ep-542-dune.mp3",
+      "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-542-dune",
+      "duration_seconds": 3836,
+      "hosts": [
+        "MTG Fast Finance"
+      ],
+      "description": "James and Cliff get busy with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their take on which Dune Secret Lairs are worth buying. \n\nIntro/Outro Music by Skylarka",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "source_url": "https://www.mtgfastfinance.com/",
+      "extraction_profile": "cards_to_watch",
+      "processing_status": "failed",
+      "review_state": "not_applicable",
+      "review_reason": null,
+      "review_triage": null,
+      "pick_count": 0,
+      "directory": "episodes/0542-dune-secret-lairs-on-deck",
+      "outputs": {
+        "metadata": "episodes/0542-dune-secret-lairs-on-deck/metadata.json",
+        "summary_json": null,
+        "summary_markdown": null,
+        "effective_summary_json": null,
+        "effective_summary_markdown": null
+      },
+      "processed_at": "2026-12-03T20:51:27Z",
+      "error": {
+        "stage": "transcribing",
+        "message": "Gemini transcription chunk 1/5 failed after 139.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-04T02:51:27Z",
+        "quarantined": false
+      },
+      "human_reviewed": false,
+      "review_revision": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_note": null,
+      "synthetic": false
+    },
     {
       "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
       "episode_number": 728,

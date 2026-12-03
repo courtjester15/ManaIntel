@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "tag:soundcloud,2010:tracks/2449067301",
+    "episode_number": 542,
+    "title": "MTG Fast Finance Ep 542: Dune Secret Lairs On Deck",
+    "published_at": "2026-12-03T01:47:24Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2449067301-user-519789566-mtg-fast-finance-ep-542-dune.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-542-dune",
+    "duration_seconds": 3836,
+    "hosts": [
+      "MTG Fast Finance"
+    ],
+    "description": "James and Cliff get busy with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their take on which Dune Secret Lairs are worth buying. \n\nIntro/Outro Music by Skylarka",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.36",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-03T20:51:27Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-03T20:48:57Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-03T20:48:57Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-03T20:48:57Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-03T20:48:57Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-03T20:48:58Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-03T20:48:58Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-03T20:49:07Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-03T20:51:27Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 1/5 failed after 139.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-04T02:51:27Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0542-dune-secret-lairs-on-deck/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
