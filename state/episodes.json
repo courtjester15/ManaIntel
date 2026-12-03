@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.36",
-  "updated_at": "2026-12-02T21:42:22Z",
+  "updated_at": "2026-12-03T03:52:20Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -39524,6 +39524,50 @@
         {
           "status": "needs_review",
           "timestamp": "2026-11-19T01:59:29Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-03T03:52:04Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-03T03:52:04Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-03T03:52:07Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-03T03:52:07Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-03T03:52:16Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-12-03T03:52:16Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-12-03T03:52:16Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2026-12-03T03:52:20Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2026-12-03T03:52:20Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2026-12-03T03:52:20Z"
+        },
+        {
+          "status": "needs_review",
+          "timestamp": "2026-12-03T03:52:20Z"
         }
       ],
       "title": "MTG Fast Finance Ep 540: Star Trek Previews Part 2",
@@ -39531,11 +39575,11 @@
       "published_at": "2026-11-16T22:57:04Z",
       "source_id": "mtg-fast-finance",
       "source_name": "MTG Fast Finance",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "pick_count": 3,
       "error": null,
       "status": "needs_review",
-      "updated_at": "2026-11-19T01:59:29Z",
+      "updated_at": "2026-12-03T03:52:20Z",
       "output_directory": "episodes/0540-star-trek-previews-part-2",
       "transcription": {
         "provider": "Gemini",
@@ -39738,7 +39782,7 @@
       "extraction_usage": {
         "cache_tokens_details": null,
         "cached_content_token_count": null,
-        "candidates_token_count": 1165,
+        "candidates_token_count": 1103,
         "candidates_tokens_details": null,
         "prompt_token_count": 7508,
         "prompt_tokens_details": [
@@ -39750,16 +39794,22 @@
         "thoughts_token_count": null,
         "tool_use_prompt_token_count": null,
         "tool_use_prompt_tokens_details": null,
-        "total_token_count": 8673,
+        "total_token_count": 8611,
         "traffic_type": null
       },
       "extraction_model": "gemini-3.5-flash-lite",
-      "review_reason": "Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+      "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
       "review_issues": [
         {
           "code": "coverage",
           "path": "extraction",
-          "reason": "Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+          "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+          "state": "unresolved"
+        },
+        {
+          "code": "printing",
+          "path": "extraction",
+          "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
           "state": "unresolved"
         }
       ]
