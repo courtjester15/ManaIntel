@@ -35,6 +35,16 @@ name, preserving its ID and clocks. BB653 remains in review. The inventory
 now checks 75 scoped assertions. BB678's two late links still need a source
 window before 50:40. [Evidence and limits](EVALUATION.md#december-3-bb653-identity-check)
 
+The BB653 correction `1e87234` passed production tests, preflight, staged
+fidelity and Pages. Served verification matched the corrected five-pick
+summary and all three catalogs (155 episodes, 596 picks, zero findings).
+[Correction deployment](https://github.com/courtjester15/ManaIntel/actions/runs/47266427209)
+
+The independent quality CLI now accepts one exact source, episode and clip
+window. The BB678 follow-up can use the existing independent reader without
+editing its default cases or calling Gemini.
+[Targeted source check](EVALUATION.md#run-one-independent-source-window)
+
 December 1 R2 replay batch: the offline evaluator now scores all variants in
 a retained extraction experiment and reports full and common-case coverage.
 Replayed ten November 24 responses, with only two FF539 cases common to

@@ -101,15 +101,22 @@ def source_clip(asr, model_name, episode, output, start, duration):
     return audio
 
 
-def independent(output):
-    """Read fixed source windows without accessing credentials or durable state."""
+def independent(output, clips=INDEPENDENT_CLIPS):
+    """Read source windows without accessing credentials or durable state."""
+    episodes = load_json(Path("archive/index.json"))["episodes"]
+    selected = []
+    for source, number, start, duration in clips:
+        matches = [episode for episode in episodes
+                   if episode.get("episode_number") == number and episode.get("source_id") == source]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one archived episode for {source}/{number}; found {len(matches)}.")
+        selected.append((matches[0], start, duration))
+
     from faster_whisper import WhisperModel
 
     output.mkdir(parents=True, exist_ok=True)
     model = WhisperModel("small.en", device="cpu", compute_type="int8", download_root=".ffw-work/asr-models")
-    episodes = load_json(Path("archive/index.json"))["episodes"]
-    for source, number, start, duration in INDEPENDENT_CLIPS:
-        episode = next(e for e in episodes if e.get("episode_number") == number and e.get("source_id") == source)
+    for episode, start, duration in selected:
         source_clip(model, "small.en", episode, output, start, duration)
 
 
@@ -193,14 +200,38 @@ def run(phase, root, output):
         save()
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", choices=("source", "extraction", "independent"), required=True)
     parser.add_argument("--retained", type=Path, default=Path(".ffw-work/quality-retained"))
     parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
+    parser.add_argument("--clip", nargs=4, metavar=("SOURCE", "EPISODE", "START", "DURATION"),
+                        help="One independent source window. Use whole seconds for start and duration.")
+    args = parser.parse_args(argv)
+    if args.clip and args.phase != "independent":
+        parser.error("--clip requires --phase independent")
     if args.phase == "independent":
-        independent(args.output or Path(".ffw-work/quality-independent/reports"))
+        output_root = Path(".ffw-work/quality-independent")
+        if args.clip:
+            source, *values = args.clip
+            try:
+                number, start, duration = map(int, values)
+            except ValueError:
+                parser.error("--clip episode, start and duration must be integers")
+            if source not in (FF, BB) or number < 1 or start < 0 or duration < 1:
+                parser.error("--clip requires a supported source, positive episode and duration, and nonnegative start")
+            clips = ((source, number, start, duration),)
+            output_root /= f"{source}-{number}-{start}-{duration}"
+        else:
+            clips = INDEPENDENT_CLIPS
+        try:
+            independent(args.output or output_root / "reports", clips)
+        except ValueError as exc:
+            parser.error(str(exc))
     else:
         with request_cap(8 if args.phase == "source" else 10):
             run(args.phase, args.retained, args.output or Path(".ffw-work/quality/reports"))
+
+
+if __name__ == "__main__":
+    main()

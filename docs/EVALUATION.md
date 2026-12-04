@@ -211,3 +211,20 @@ the discussed set. Direct source-audio verification, clocks, attribution and
 the rest of the episode remain open. [Wizards reprint history](https://magic.wizards.com/en/news/making-magic/good-core-2003-07-07)
 [Portal Three Kingdoms card](https://scryfall.com/card/ptk/15/peach-garden-oath)
 [Eighth Edition card](https://scryfall.com/card/8ed/34/peach-garden-oath)
+
+## Run one independent source window
+
+With ffmpeg and faster-whisper available on the local analysis machine, target
+one archived episode and one source-audio window. The final two arguments are
+start and duration in whole seconds. For example, the following reads BB678
+from 45:00 through 50:40 for the two unresolved late picks.
+
+```powershell
+python tools/quality_comparison.py --phase independent --clip brainstorm-brewery 678 2700 340
+```
+
+The default output is isolated by source, episode and window under
+`.ffw-work/quality-independent/`. The output includes a private machine
+transcript, a clip and a PCM hash. Keep these in local scratch. Omitting
+`--clip` runs the existing set of independent audit windows. This path uses
+a local model and neither calls Gemini nor changes the archive.
