@@ -133,7 +133,8 @@ class ExpectedPickEvaluationTests(unittest.TestCase):
                 self.assertIn("not_independent_audio", case["basis"])
             for pick in case["expected_picks"]:
                 self.assertTrue(pick["rationale"])
-                self.assertLess(pick["start_window"][0], pick["start_window"][1])
+                if "start_window" in pick:
+                    self.assertLess(pick["start_window"][0], pick["start_window"][1])
 
     def test_ff538_detects_missing_hold_and_historical_price_substitution(self):
         case = next(case for case in self.inventory["cases"] if case["id"] == "ff538-prices-and-hold")

@@ -22,6 +22,19 @@ attempts persisted valid failure records and deployed them. Nightly cleanup
 published an updated three-pick FF540 result as needs_review. The synchronized
 baseline verified all three Pages catalogs at 155 episodes and 596 picks.
 
+Release `455902f` passed all 312 Python tests, 11 review journeys, archive
+preflight, staged fidelity and Pages. All three served catalogs matched. A
+bounded Brainstorm Brewery retry-only probe scanned 100 entries, selected and
+attempted zero, persisted only its journal in `c39adff`, and skipped Pages.
+[Release run](https://github.com/courtjester15/ManaIntel/actions/runs/47265652246)
+[No-op probe](https://github.com/courtjester15/ManaIntel/actions/runs/47265918658)
+
+December 3 R2 follow-up: BB653's retained discussion and Wizards' reprint
+history identify Peach Garden Oath. A durable correction changes one card
+name, preserving its ID and clocks. BB653 remains in review. The inventory
+now checks 75 scoped assertions. BB678's two late links still need a source
+window before 50:40. [Evidence and limits](EVALUATION.md#december-3-bb653-identity-check)
+
 December 1 R2 replay batch: the offline evaluator now scores all variants in
 a retained extraction experiment and reports full and common-case coverage.
 Replayed ten November 24 responses, with only two FF539 cases common to
@@ -373,7 +386,7 @@ One improvement batch is active at a time. Production defects interrupt this ord
 | ID | Priority | State | Next concrete result |
 | --- | --- | --- | --- |
 | R1 | Shipped | Complete | Read-only health-report CLI, [baseline](HEALTH_REPORT.md), and reports in processing-workflow summaries/artifacts. Source/version/configuration cohorts, separate experiment/retry denominators, deployment evidence and backlog. |
-| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 73 scoped assertions across both shows and an offline replay tool with shared-case comparisons. Next: independently check BB678's two late clocks and BB653's unresolved name. |
+| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 75 scoped assertions across both shows and an offline replay tool with shared-case comparisons. BB653's name has a narrow transcript-and-printing correction. Next: check BB678's two late clocks against source audio. |
 | R3 | Shipped | Recovery clarity follow-up | Status distinguishes temporary provider outage, observed provider capacity refusal and local budget stops; shows remaining attempts and eligible-after/since times. Exhausted retries cannot promise scheduled recovery. |
 | R4 | Next | Offline comparison ready | November replay exposes uneven coverage and unresolved omissions or clocks. Next: expand independent R2 evidence before a bounded paired model/prompt comparison. |
 | R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. Journal-only Pages gating implemented in 0.5.37; observe the first ordinary zero-attempt run. For historical work, inspect FF 495 and the bounded BB 663 review continuation before the older boundary cohort. |

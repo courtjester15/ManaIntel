@@ -198,3 +198,16 @@ now covers nine cases and 73 scoped assertions. Raw transcripts stay in
 retained local evidence. BB678's two unresolved late clocks, voice attribution
 and whole-episode completeness remain outside these cases.
 [Source-check scope](QUALITY_BATCH_2026-11-24.md)
+
+## December 3 BB653 identity check
+
+The retained BB653 transcript at 16:36-17:18 describes a white uncommon from
+Portal Three Kingdoms with an Eighth Edition reprint using the same art. Its
+phonetic name and the publisher's reprint history identify Peach Garden Oath.
+The two catalog entries share an illustration ID. The name-only durable
+correction preserves the pick ID, listening link, printing description and
+original summary. BB653 stays in review. The scoped case checks the name and
+the discussed set. Direct source-audio verification, clocks, attribution and
+the rest of the episode remain open. [Wizards reprint history](https://magic.wizards.com/en/news/making-magic/good-core-2003-07-07)
+[Portal Three Kingdoms card](https://scryfall.com/card/ptk/15/peach-garden-oath)
+[Eighth Edition card](https://scryfall.com/card/8ed/34/peach-garden-oath)
