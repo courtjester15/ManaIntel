@@ -42,8 +42,22 @@ summary and all three catalogs (155 episodes, 596 picks, zero findings).
 
 The independent quality CLI now accepts one exact source, episode and clip
 window. The BB678 follow-up can use the existing independent reader without
-editing its default cases or calling Gemini.
+editing its default cases or calling Gemini. The local machine lacks the
+media and ASR dependencies, so the new window has no source reading yet.
+The tooling commit `1a0a231` passed 314 Python tests, 11 review journeys,
+preflight, staged fidelity and Pages. All 75 scoped assertions pass, and
+all three served catalogs verify at 155 episodes and 596 picks.
 [Targeted source check](EVALUATION.md#run-one-independent-source-window)
+[Final production run](https://github.com/courtjester15/ManaIntel/actions/runs/47266806907)
+
+The trailing seven days ending December 3 at 23:18 EST produced usable
+results on 3/6 initial attempts, 4/7 retries and 1/4 forced attempts. All
+eight usable results had observed persistence and successful Pages jobs.
+Three forced attempts preserved earlier results, and there were zero
+unexplained empty extractions. Five of six failures were classified as
+provider availability. The 0.6 reliability gate stays open. Let ordinary
+scheduling handle FF542, FF475 and FF476 according to their existing
+eligibility.
 
 December 1 R2 replay batch: the offline evaluator now scores all variants in
 a retained extraction experiment and reports full and common-case coverage.
@@ -399,7 +413,7 @@ One improvement batch is active at a time. Production defects interrupt this ord
 | R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 75 scoped assertions across both shows and an offline replay tool with shared-case comparisons. BB653's name has a narrow transcript-and-printing correction. Next: check BB678's two late clocks against source audio. |
 | R3 | Shipped | Recovery clarity follow-up | Status distinguishes temporary provider outage, observed provider capacity refusal and local budget stops; shows remaining attempts and eligible-after/since times. Exhausted retries cannot promise scheduled recovery. |
 | R4 | Next | Offline comparison ready | November replay exposes uneven coverage and unresolved omissions or clocks. Next: expand independent R2 evidence before a bounded paired model/prompt comparison. |
-| R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. Journal-only Pages gating implemented in 0.5.37; observe the first ordinary zero-attempt run. For historical work, inspect FF 495 and the bounded BB 663 review continuation before the older boundary cohort. |
+| R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. The 0.5.37 production no-op persisted its journal and skipped Pages; watch the first ordinary scheduled equivalent. For historical work, inspect FF 495 and the bounded BB 663 review continuation before the older boundary cohort. |
 | 0.7 work | Partial delivery | Review workspace 0.5.27; prioritized queue 0.5.30 | Effective-evidence categories, source/issue/search filters, shared links and direct listening/correction actions. Human approvals excluded; mixed/unknown reasons retained. Next: visual/playback verification, then bounded source checks from the queue. |
 | Card history | Shipped in 0.5.25 | Implemented; browser visual QA pending | Pick history in card details groups verified identities across shows, preserving variants, uncertainty, speaker/price context and listening links. Summary links open history directly. Follow with Mentioned again/watchlist after visual verification and usage evidence. |
 
