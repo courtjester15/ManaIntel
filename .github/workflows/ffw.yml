@@ -124,7 +124,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
-      pages_ready: ${{ steps.pages_gate.outputs.ready }}
+      pages_ready: ${{ steps.pages_upload.outcome == 'success' }}
     env:
       FFW_REPORT_PATH: /tmp/ffw-run-report.json
     steps:
@@ -138,12 +138,6 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-
-      - name: Install media tools for live processing
-        if: ${{ github.event_name != 'push' && inputs.mode != 'deploy_only' }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes ffmpeg
 
       - name: Install ManaIntel pipeline
         run: |
@@ -193,6 +187,12 @@ jobs:
         # Check the committed archive before the push build can regenerate it.
         if: ${{ inputs.mode != 'deploy_only' }}
         run: python -m ffw validate
+
+      - name: Install media tools for live processing
+        if: ${{ github.event_name != 'push' && inputs.mode != 'deploy_only' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
 
       - name: Restore private transcription checkpoints
         if: ${{ github.event_name != 'push' && inputs.mode != 'deploy_only' }}
@@ -371,6 +371,9 @@ jobs:
       - name: Persist durable state and archive
         if: ${{ always() && steps.audit.outcome == 'success' }}
         id: persist
+        env:
+          VALIDATION: ${{ steps.validation.outcome }}
+          PRODUCTION_BRANCH: ${{ github.event.repository.default_branch }}
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -378,30 +381,20 @@ jobs:
           git add state/episode-attempts.md state/runs
           if [[ -f state/request-capacity.json ]]; then git add state/request-capacity.json; fi
           if [[ -d state/attempts ]]; then git add state/attempts; fi
-          if [[ "${{ steps.validation.outcome }}" == "success" ]]; then git add archive state; fi
+          archive_changed=false
+          if [[ "$VALIDATION" == "success" ]]; then
+            git add archive state
+            archive_paths=$(git diff --cached --name-only -- archive)
+            if [[ -n "$archive_paths" ]]; then archive_changed=true; fi
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(ffw): publish automated episode updates"
-            python -m ffw.persistence --branch "${{ github.event.repository.default_branch }}"
-            if [[ "${{ steps.validation.outcome }}" == "success" ]]; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-            fi
+            python -m ffw.persistence --branch "$PRODUCTION_BRANCH"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Build clean Pages artifact
-        if: ${{ steps.validation.outcome == 'success' }}
-        shell: bash
-        run: |
-          mkdir -p _site/archive
-          cp web/index.html web/ui.js web/app.js web/table.js web/audio-player.js web/styles.css web/summary.html web/summary.js web/review.html web/review.js _site/
-          cp -R archive/. _site/archive/
-
-      - name: Verify staged publication fidelity
-        if: ${{ steps.validation.outcome == 'success' }}
-        run: python -m ffw verify-publication --site-dir _site
+          echo "archive_changed=$archive_changed" >> "$GITHUB_OUTPUT"
 
       - name: Decide Pages publication
         if: ${{ steps.validation.outcome == 'success' }}
@@ -410,17 +403,29 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           REQUEST_MODE: ${{ inputs.mode || '' }}
           REQUEST_DEPLOY: ${{ inputs.deploy || false }}
-          DURABLE_CHANGED: ${{ steps.persist.outputs.changed || 'false' }}
+          ARCHIVE_CHANGED: ${{ steps.persist.outputs.archive_changed || 'false' }}
         shell: bash
         run: |
           ready=false
           if [[ "$EVENT_NAME" == "push" || "$REQUEST_MODE" == "deploy_only" ]]; then
             ready=true
-          elif [[ "$DURABLE_CHANGED" == "true" && ( "$EVENT_NAME" == "schedule" || "$REQUEST_DEPLOY" == "true" ) ]]; then
+          elif [[ "$ARCHIVE_CHANGED" == "true" && ( "$EVENT_NAME" == "schedule" || "$REQUEST_DEPLOY" == "true" ) ]]; then
             ready=true
           fi
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
-          echo "Pages publication ready: $ready (durable changed: $DURABLE_CHANGED)"
+          echo "Pages publication ready: $ready (public archive changed: $ARCHIVE_CHANGED)"
+
+      - name: Build clean Pages artifact
+        if: ${{ steps.pages_gate.outputs.ready == 'true' }}
+        shell: bash
+        run: |
+          mkdir -p _site/archive
+          cp web/index.html web/ui.js web/app.js web/table.js web/audio-player.js web/styles.css web/summary.html web/summary.js web/review.html web/review.js _site/
+          cp -R archive/. _site/archive/
+
+      - name: Verify staged publication fidelity
+        if: ${{ steps.pages_gate.outputs.ready == 'true' }}
+        run: python -m ffw verify-publication --site-dir _site
 
       - name: Configure Pages
         if: ${{ steps.pages_gate.outputs.ready == 'true' }}
@@ -428,6 +433,7 @@ jobs:
 
       - name: Upload Pages artifact
         if: ${{ steps.pages_gate.outputs.ready == 'true' }}
+        id: pages_upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -437,10 +443,12 @@ jobs:
         shell: bash
         run: |
           echo "## ManaIntel production run" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Mode: ${{ steps.pipeline.outputs.mode || inputs.mode || 'next' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Mode: ${{ (github.event_name == 'push' && 'deploy_only') || steps.pipeline.outputs.mode || inputs.mode || 'next' }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Source: ${{ inputs.source || 'all (newest across enabled sources)' }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Pipeline exit: ${{ steps.pipeline.outputs.exit_code || 'not-run' }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Durable outputs changed: ${{ steps.persist.outputs.changed || 'unknown' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Public archive changed during processing: ${{ steps.persist.outputs.archive_changed || 'not checked' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Pages artifact upload: ${{ steps.pages_upload.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           if [[ -f "$FFW_REPORT_PATH" ]]; then
             python - "$FFW_REPORT_PATH" "$GITHUB_STEP_SUMMARY" <<'PY'
           import json

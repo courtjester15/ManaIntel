@@ -55,10 +55,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install ManaIntel pipeline and media tools
+      - name: Install ManaIntel pipeline
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes ffmpeg
           python -m pip install --upgrade pip
           python -m pip install -e ".[test]"
       - name: Run network-free tests
@@ -82,11 +80,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import json
           import os
-          import subprocess
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
 
           # Primary capacity is reserved per request. A failed primary no
           # longer disables useful cleanup for the whole quota day.
@@ -98,6 +92,11 @@ jobs:
         id: preflight
         if: ${{ steps.primary.outputs.ready == 'true' || github.event_name == 'workflow_dispatch' }}
         run: python -m ffw validate
+      - name: Install media tools for eligible cleanup runs
+        if: ${{ steps.primary.outputs.ready == 'true' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
       - name: Restore private transcription checkpoints and transcripts
         if: ${{ steps.primary.outputs.ready == 'true' || github.event_name == 'workflow_dispatch' }}
         uses: actions/cache/restore@v4

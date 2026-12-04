@@ -587,7 +587,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('FFW_TRANSCRIPTION_PROVIDER_FALLBACK: ""', workflow)
         self.assertIn("Decide Pages publication", workflow)
         self.assertIn("needs.publish.outputs.pages_ready == 'true'", workflow)
-        self.assertIn("DURABLE_CHANGED", workflow)
+        self.assertIn("ARCHIVE_CHANGED", workflow)
         self.assertIn('FFW_AUDIO_CHUNK_SECONDS: "900"', workflow)
         self.assertIn('cron: "17 20 * * *"', workflow)
         self.assertIn('cron: "17 0 * * *"', workflow)

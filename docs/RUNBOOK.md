@@ -142,7 +142,7 @@ Definitions:
 - Current catalog/review counts are a separately dated snapshot. Machine approval is distinct from explicit human review. Legacy missing source IDs are reported as unknown rather than silently attributed.
 - Model-response success and semantic timing rejection are separate counts. Terminal error categories are message-based summaries, not independent root-cause diagnoses.
 
-The report exposes no-op/gated runs with successful Pages jobs so deployment churn is visible rather than counted as productive processing. Investigate that guard separately; R1 does not change selection/retry/publication behavior.
+The report exposes no-op/gated runs with successful Pages jobs so historical deployment churn is visible separately from processing. Since 0.5.37, a journal-only commit in the main workflow skips the Pages build, upload and deployment. Push and explicit deploy-only runs still publish after validation and artifact verification.
 
 - Process one next eligible episode: dispatch `next` with `batch_size=1`.
 - Process one source only: dispatch `next`, choose `mtg-fast-finance` or `brainstorm-brewery` in `source`, and keep `batch_size=1`.
@@ -152,15 +152,19 @@ The report exposes no-op/gated runs with successful Pages jobs so deployment chu
 - Force one episode: choose any processing mode and provide its exact RSS GUID in `force_guid`; the override searches the full fetched feed and bypasses batch position limits.
 - Validate locally: set `FFW_MODE=live`, then run `manaintel validate`.
 - Rebuild production projections locally: set `FFW_MODE=live`, then run `manaintel render`.
-- Inspect workflow health: open **Actions → ManaIntel automated archive**. The publish summary reports selector counts, attempts, outcomes, and whether durable outputs changed. Deployment outcome is reported separately by the deployment job.
+- Inspect workflow health: open **Actions → ManaIntel automated archive**. The publish summary reports selector counts, episode outcomes, whether a durable commit was pushed, whether the public archive changed during processing, and the Pages upload outcome. The deployment job reports whether Pages served the artifact.
 
 ## Verify a no-op run
 
 1. Confirm the next candidate is already terminal or there are no eligible feed records for the chosen policy.
 2. Dispatch `next` with `batch_size=1` and leave `force_guid` blank.
-3. In the run summary, verify `Selected: 0`, `Attempted: 0`, and `Durable outputs changed: false`.
-4. Verify `git status` remains clean after pulling the workflow result.
-5. Confirm the **Decide Pages publication** step reports `ready=false` and that Pages upload/deployment are skipped. A changed, validated failure record should instead report `ready=true` and deploy the current failure status even though the publish job ultimately reports the pipeline failure.
+3. In the run summary, verify `Selected: 0`, `Attempted: 0`, and `Public archive changed during processing: false`. A capacity deferral can have a selected episode and still have zero attempts.
+4. Check the durable commit for the run journal. The journal can report `Durable outputs changed: true` while the public archive stays byte-identical.
+5. Confirm **Decide Pages publication** reports `ready=false` and that Pages staging, upload and deployment are skipped. A changed, validated failure record from a scheduled run should report `ready=true` and deploy the current failure status even though the publish job reports the pipeline failure.
+
+To republish an already-persisted archive after a failed upload or deployment,
+dispatch `deploy_only`. It validates and publishes the current checkout without
+processing an episode.
 
 ## Verify the review workbench
 

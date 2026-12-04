@@ -4,7 +4,23 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.36. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.37. Next milestone: 0.6 — dependable processing.**
+
+December 3 production workflow batch (0.5.37). A scheduled capacity deferral
+and a zero-selection run previously deployed to Pages after changing only
+the run journal. The main workflow keeps those durable journal commits and
+stages Pages only when the validated public archive changed, on a push, or in
+explicit deploy-only mode. The deployment job requires a successful artifact
+upload. Main preflight now precedes media installation, and a gated scheduled
+cleanup skips media setup. [Capacity-deferral evidence](https://github.com/courtjester15/ManaIntel/actions/runs/39723797263)
+[Zero-selection evidence](https://github.com/courtjester15/ManaIntel/actions/runs/38334793465)
+
+December 2–3 production evidence: FF476 advanced through transcription chunk 1
+before a 503. FF542 hit a 503 on chunk 1. FF475 first failed transcript clock
+validation, then saved progress through chunk 2 before a chunk-3 503. All four
+attempts persisted valid failure records and deployed them. Nightly cleanup
+published an updated three-pick FF540 result as needs_review. The synchronized
+baseline verified all three Pages catalogs at 155 episodes and 596 picks.
 
 December 1 R2 replay batch: the offline evaluator now scores all variants in
 a retained extraction experiment and reports full and common-case coverage.
@@ -360,13 +376,17 @@ One improvement batch is active at a time. Production defects interrupt this ord
 | R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 73 scoped assertions across both shows and an offline replay tool with shared-case comparisons. Next: independently check BB678's two late clocks and BB653's unresolved name. |
 | R3 | Shipped | Recovery clarity follow-up | Status distinguishes temporary provider outage, observed provider capacity refusal and local budget stops; shows remaining attempts and eligible-after/since times. Exhausted retries cannot promise scheduled recovery. |
 | R4 | Next | Offline comparison ready | November replay exposes uneven coverage and unresolved omissions or clocks. Next: expand independent R2 evidence before a bounded paired model/prompt comparison. |
-| R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. FF 537 coverage recovered; inspect FF 495 and bounded BB 663 review continuation, then first older boundary cohort; preserve review uncertainty and primary reserve. No-op Pages churn remains separate. |
+| R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. Journal-only Pages gating implemented in 0.5.37; observe the first ordinary zero-attempt run. For historical work, inspect FF 495 and the bounded BB 663 review continuation before the older boundary cohort. |
 | 0.7 work | Partial delivery | Review workspace 0.5.27; prioritized queue 0.5.30 | Effective-evidence categories, source/issue/search filters, shared links and direct listening/correction actions. Human approvals excluded; mixed/unknown reasons retained. Next: visual/playback verification, then bounded source checks from the queue. |
 | Card history | Shipped in 0.5.25 | Implemented; browser visual QA pending | Pick history in card details groups verified identities across shows, preserving variants, uncertainty, speaker/price context and listening links. Summary links open history directly. Follow with Mentioned again/watchlist after visual verification and usage evidence. |
 
 The October 15 incident fixes shipped in 0.5.10: BB 666 published three picks as needs_review; BB 667 published three as complete. The R1 report shipped in 0.5.11 and adds no inference calls or scheduled development. Its first fourteen-day window contains only five initial attempts (two usable) alongside many forced recoveries; current catalog failures are zero but forty episodes need review. GitHub job reads are bounded, and unobserved deployment outcomes remain unknown. This does not satisfy the sustained-reliability gate. Start the next authorized improvement pass with R2 unless new evidence changes the priority.
 
-R1 follow-ups: inspect the observed no-op Pages churn under R5, and evaluate eight legacy catalog entries missing explicit source IDs without silently guessing attribution. Keep the current health snapshot separate from historical attempts and from independent source-accuracy evaluation. Implementation: `src/ffw/health.py`; validation: `tests/test_health.py`; baseline evidence: `state/health-baseline.json`.
+R1 follow-ups: observe the journal-only Pages gate under R5. The eight legacy
+catalog source labels were repaired in 0.5.26. Keep the current health snapshot
+separate from historical attempts and independent source-accuracy evaluation.
+Implementation: `src/ffw/health.py`; validation: `tests/test_health.py`;
+baseline evidence: `state/health-baseline.json`.
 
 R1 delivery evidence: implementation commit `87ab009`; [production run 38846756441](https://github.com/courtjester15/ManaIntel/actions/runs/38846756441) passed tests, archive validation, the health-summary step, report upload and Pages deployment. Downloaded and inspected `health-38846756441-1` (Markdown plus sanitized JSON; GitHub metadata available, bounded at 60 job reads with zero read errors). Locally, 168 tests ran successfully with three optional PyYAML skips; archive validation passed. No inference calls or episode retries were made for R1. Next authorized batch: R2's compact representative evaluation.
 
