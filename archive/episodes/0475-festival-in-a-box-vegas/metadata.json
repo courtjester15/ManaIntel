@@ -29,7 +29,7 @@
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-02T21:42:22Z",
+    "processed_at": "2026-12-04T01:13:53Z",
     "history": [
       {
         "status": "detected",
@@ -62,18 +62,42 @@
       {
         "status": "failed",
         "timestamp": "2026-12-02T21:42:22Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-04T01:13:08Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-04T01:13:08Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-04T01:13:10Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-04T01:13:10Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-04T01:13:17Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-04T01:13:53Z"
       }
     ],
     "error": {
       "stage": "transcribing",
-      "message": "Gemini transcription chunk 2/3 failed after 96.0s: RuntimeError: Gemini transcription models exhausted after transient errors: gemini-3.5-flash-lite attempt 1: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.; gemini-3.5-flash-lite attempt 2: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.",
-      "category": "transient_model_output",
+      "message": "Gemini transcription chunk 3/3 failed after 2.2s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
       "synthetic": false,
       "retryable": true,
-      "provider_wide": false,
-      "attempt": 1,
+      "provider_wide": true,
+      "attempt": 2,
       "max_attempts": 3,
-      "next_retry_at": "2026-12-03T03:42:22Z",
+      "next_retry_at": "2026-12-04T07:13:53Z",
       "quarantined": false
     },
     "transcription": null,
