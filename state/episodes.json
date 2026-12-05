@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.37",
-  "updated_at": "2026-12-04T05:16:03Z",
+  "updated_at": "2026-12-05T02:29:41Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -42027,6 +42027,65 @@
       "status": "failed",
       "updated_at": "2026-12-03T20:51:27Z",
       "output_directory": "episodes/0542-dune-secret-lairs-on-deck"
+    },
+    "brainstorm-brewery:https://brainstormbrewery.com/?p=36668": {
+      "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
+      "history": [
+        {
+          "status": "detected",
+          "timestamp": "2026-12-05T02:25:56Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-05T02:25:56Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-05T02:25:56Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-05T02:25:56Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-05T02:25:56Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-05T02:25:56Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-05T02:26:08Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-05T02:29:41Z"
+        }
+      ],
+      "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
+      "episode_number": 729,
+      "published_at": "2026-12-04T06:00:00Z",
+      "source_id": "brainstorm-brewery",
+      "source_name": "Brainstorm Brewery",
+      "attempt_count": 1,
+      "pick_count": 0,
+      "error": {
+        "stage": "transcribing",
+        "message": "Gemini transcription chunk 1/5 failed after 211.9s: RuntimeError: Split repair clip 1/2 exhausted: gemini-3.5-flash-lite: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-05T08:29:41Z",
+        "quarantined": false
+      },
+      "status": "failed",
+      "updated_at": "2026-12-05T02:29:41Z",
+      "output_directory": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance"
     }
   }
 }

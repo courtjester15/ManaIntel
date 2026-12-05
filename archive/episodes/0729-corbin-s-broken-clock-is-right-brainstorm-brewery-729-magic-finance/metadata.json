@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
+    "episode_number": 729,
+    "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
+    "published_at": "2026-12-04T06:00:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3",
+    "episode_url": "https://brainstormbrewery.com/corbins-broken-clock-is-right-brainstorm-brewery-729-magic-finance/",
+    "duration_seconds": 3913,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "The full crew of&#160; DJ (@CardgardenMTG) and Corbin (@CHosler) are talking all about the first round of Pioneer bans and potential unbans while markets are already moving. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.37",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-05T02:29:41Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-05T02:25:56Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-05T02:25:56Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-05T02:25:56Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-05T02:25:56Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-05T02:25:56Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-05T02:25:56Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-05T02:26:08Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-05T02:29:41Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 1/5 failed after 211.9s: RuntimeError: Split repair clip 1/2 exhausted: gemini-3.5-flash-lite: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-05T08:29:41Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
