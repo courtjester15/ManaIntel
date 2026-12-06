@@ -36,4 +36,4 @@
 
 ---
 
-Schema 1.1.0 · Pipeline 0.5.0 · Prompt source-recommendations-v2-hybrid-boundaries
+Schema 1.1.0 · Pipeline 0.5.37 · Prompt source-recommendations-v5-evidence-guards

@@ -25,13 +25,57 @@
   "processing": {
     "status": "needs_review",
     "review_state": "needs_review",
-    "review_reason": "The entire episode is an April Fools joke recommending fictional/digital cards from the video game Slay the Spire 2 instead of Magic: The Gathering cards.",
-    "pipeline_version": "0.5.0",
+    "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. The entire episode is an April Fools joke recommending fictional/digital cards from the video game Slay the Spire 2 instead of Magic: The Gathering cards. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. The entire episode is an April Fools joke recommending fictional/digital cards from the video game Slay the Spire 2 instead of Magic: The Gathering cards. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "printing",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. The entire episode is an April Fools joke recommending fictional/digital cards from the video game Slay the Spire 2 instead of Magic: The Gathering cards. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "scope",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. The entire episode is an April Fools joke recommending fictional/digital cards from the video game Slay the Spire 2 instead of Magic: The Gathering cards. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. The entire episode is an April Fools joke recommending fictional/digital cards from the video game Slay the Spire 2 instead of Magic: The Gathering cards. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "unresolved"
+      },
+      {
+        "code": "scope",
+        "path": "recommendations/0",
+        "reason": "The recommendation is an April Fools joke for a digital video game card.",
+        "state": "unresolved"
+      },
+      {
+        "code": "timing",
+        "path": "recommendations/0",
+        "reason": "Pick timestamps fall outside the stated audio bounds; verify audio duration and alignment.",
+        "state": "unresolved"
+      }
+    ],
+    "pipeline_version": "0.5.37",
     "schema_version": "1.1.0",
-    "transcription_model": "gemini-3.5-flash",
-    "extraction_model": "gemini-3.5-flash",
-    "prompt_version": "source-recommendations-v2-hybrid-boundaries",
-    "processed_at": "2026-08-19T20:55:29Z",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-06T13:32:34Z",
     "history": [
       {
         "status": "detected",
@@ -116,14 +160,58 @@
       {
         "status": "needs_review",
         "timestamp": "2026-08-19T20:55:29Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-06T13:31:58Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-06T13:31:58Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-06T13:32:00Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-06T13:32:00Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-06T13:32:02Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-06T13:32:23Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-06T13:32:23Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-06T13:32:33Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-06T13:32:33Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-06T13:32:34Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-06T13:32:34Z"
       }
     ],
     "error": null,
     "transcription": {
       "provider": "Gemini",
-      "model": "gemini-3.5-flash",
+      "model": "gemini-3.5-flash-lite",
       "models": [
-        "gemini-3.5-flash"
+        "gemini-3.5-flash-lite"
       ],
       "chunk_count": 1,
       "duration_seconds": 467,
@@ -131,51 +219,53 @@
         {
           "chunk": 1,
           "chunk_count": 1,
-          "model": "gemini-3.5-flash",
+          "model": "gemini-3.5-flash-lite",
           "audio_seconds": 467,
-          "request_seconds": 68.066,
+          "request_seconds": 20.803,
+          "checkpoint_reused": false,
           "provider_usage": {
             "cache_tokens_details": null,
             "cached_content_token_count": null,
-            "candidates_token_count": 7066,
+            "candidates_token_count": 9179,
             "candidates_tokens_details": null,
-            "prompt_token_count": 11839,
+            "prompt_token_count": 11888,
             "prompt_tokens_details": [
-              {
-                "modality": "TEXT",
-                "token_count": 155
-              },
               {
                 "modality": "AUDIO",
                 "token_count": 11684
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 204
               }
             ],
-            "thoughts_token_count": 10567,
+            "thoughts_token_count": null,
             "tool_use_prompt_token_count": null,
             "tool_use_prompt_tokens_details": null,
-            "total_token_count": 29472,
+            "total_token_count": 21067,
             "traffic_type": null
           }
         }
       ],
-      "timing_adjustments": 0
+      "timing_adjustments": 0,
+      "audio_dispositions": []
     },
     "extraction_usage": {
       "cache_tokens_details": null,
       "cached_content_token_count": null,
-      "candidates_token_count": 332,
+      "candidates_token_count": 892,
       "candidates_tokens_details": null,
-      "prompt_token_count": 3205,
+      "prompt_token_count": 5930,
       "prompt_tokens_details": [
         {
           "modality": "TEXT",
-          "token_count": 3205
+          "token_count": 5930
         }
       ],
-      "thoughts_token_count": 2568,
+      "thoughts_token_count": null,
       "tool_use_prompt_token_count": null,
       "tool_use_prompt_tokens_details": null,
-      "total_token_count": 6105,
+      "total_token_count": 6822,
       "traffic_type": null
     }
   },
