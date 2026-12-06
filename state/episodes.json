@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.37",
-  "updated_at": "2026-12-05T07:43:02Z",
+  "updated_at": "2026-12-06T01:48:02Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -42086,6 +42086,50 @@
         {
           "status": "failed",
           "timestamp": "2026-12-05T02:29:41Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-06T01:40:49Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-06T01:40:49Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-06T01:40:50Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-06T01:40:50Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-06T01:40:59Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-12-06T01:47:57Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-12-06T01:47:57Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2026-12-06T01:48:02Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2026-12-06T01:48:02Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2026-12-06T01:48:02Z"
+        },
+        {
+          "status": "complete",
+          "timestamp": "2026-12-06T01:48:02Z"
         }
       ],
       "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
@@ -42093,23 +42137,257 @@
       "published_at": "2026-12-04T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 1,
-      "pick_count": 0,
-      "error": {
-        "stage": "transcribing",
-        "message": "Gemini transcription chunk 1/5 failed after 211.9s: RuntimeError: Split repair clip 1/2 exhausted: gemini-3.5-flash-lite: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 1,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-05T08:29:41Z",
-        "quarantined": false
+      "attempt_count": 2,
+      "pick_count": 4,
+      "error": null,
+      "status": "complete",
+      "updated_at": "2026-12-06T01:48:02Z",
+      "output_directory": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance",
+      "transcription": {
+        "provider": "Gemini",
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "chunk_count": 5,
+        "duration_seconds": 3913,
+        "usage": [
+          {
+            "chunk": 1,
+            "chunk_count": 5,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 37.142,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "rescue_subchunks": [
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 7073,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11511,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    },
+                    {
+                      "modality": "TEXT",
+                      "token_count": 261
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 18584,
+                  "traffic_type": null
+                },
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 7476,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11510,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11249
+                    },
+                    {
+                      "modality": "TEXT",
+                      "token_count": 261
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 18986,
+                  "traffic_type": null
+                }
+              ]
+            }
+          },
+          {
+            "chunk": 2,
+            "chunk_count": 5,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 192.885,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "rescue_subchunks": [
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 5221,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11509,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 259
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 16730,
+                  "traffic_type": null
+                },
+                {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 210
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 9161
+                    }
+                  ],
+                  "cached_content_token_count": 9371,
+                  "candidates_token_count": 8970,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11509,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 259
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 20479,
+                  "traffic_type": null
+                }
+              ]
+            }
+          },
+          {
+            "chunk": 3,
+            "chunk_count": 5,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 115.209,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 15784,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22700,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 200
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 38484,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 4,
+            "chunk_count": 5,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 51.927,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 19156,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22700,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 200
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 41856,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 5,
+            "chunk_count": 5,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 313,
+            "request_seconds": 20.62,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 6283,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 8017,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 200
+                },
+                {
+                  "modality": "AUDIO",
+                  "token_count": 7817
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 14300,
+              "traffic_type": null
+            }
+          }
+        ],
+        "timing_adjustments": 0,
+        "audio_dispositions": []
       },
-      "status": "failed",
-      "updated_at": "2026-12-05T02:29:41Z",
-      "output_directory": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance"
+      "extraction_usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 1314,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 42965,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 42965
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 44279,
+        "traffic_type": null
+      },
+      "extraction_model": "gemini-3.5-flash-lite",
+      "review_reason": null,
+      "review_issues": []
     }
   }
 }

@@ -6,8 +6,8 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.37",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-05T07:43:02Z",
-    "latest_successful_run_at": "2026-12-04T05:16:03Z",
+    "generated_at": "2026-12-06T01:48:03Z",
+    "latest_successful_run_at": "2026-12-06T01:48:02Z",
     "generated_from": "live-feed",
     "production_mode": true,
     "source": {
@@ -26,7 +26,7 @@
       }
     ],
     "real_episode_count": 156,
-    "real_pick_count": 596,
+    "real_pick_count": 600,
     "last_discovered_episode_date": "2026-12-04T06:00:00Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
     "workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/ffw.yml",
@@ -34,14 +34,14 @@
   },
   "counts": {
     "episodes": 156,
-    "picks": 596,
+    "picks": 600,
     "needs_review": 73,
-    "failed": 4,
-    "completed": 79
+    "failed": 3,
+    "completed": 80
   },
   "status_counts": {
-    "failed": 4,
-    "complete": 79,
+    "complete": 80,
+    "failed": 3,
     "needs_review": 73
   },
   "latest_episode": {
@@ -63,32 +63,21 @@
     "source_name": "Brainstorm Brewery",
     "source_url": "https://brainstormbrewery.com/",
     "extraction_profile": "brainstorm_brewery",
-    "processing_status": "failed",
-    "review_state": "not_applicable",
+    "processing_status": "complete",
+    "review_state": "approved",
     "review_reason": null,
     "review_triage": null,
-    "pick_count": 0,
+    "pick_count": 4,
     "directory": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance",
     "outputs": {
       "metadata": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/metadata.json",
-      "summary_json": null,
-      "summary_markdown": null,
+      "summary_json": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/summary.json",
+      "summary_markdown": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/summary.md",
       "effective_summary_json": null,
       "effective_summary_markdown": null
     },
-    "processed_at": "2026-12-05T02:29:41Z",
-    "error": {
-      "stage": "transcribing",
-      "message": "Gemini transcription chunk 1/5 failed after 211.9s: RuntimeError: Split repair clip 1/2 exhausted: gemini-3.5-flash-lite: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 1,
-      "max_attempts": 3,
-      "next_retry_at": "2026-12-05T08:29:41Z",
-      "quarantined": false
-    },
+    "processed_at": "2026-12-06T01:48:02Z",
+    "error": null,
     "human_reviewed": false,
     "review_revision": null,
     "reviewed_at": null,
@@ -97,6 +86,299 @@
     "synthetic": false
   },
   "recent_picks": [
+    {
+      "card": "Dark Depths",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [
+        "DJ"
+      ],
+      "recommendation": "buy",
+      "mentioned_price": "3",
+      "entry_target": {
+        "raw": "3",
+        "currency": "USD",
+        "minimum": 3,
+        "maximum": 3
+      },
+      "hold": "medium to long-term",
+      "exit_target": {
+        "raw": "10 to 15",
+        "currency": "USD",
+        "minimum": 10,
+        "maximum": 15
+      },
+      "reasoning": [
+        "Banned card that accumulates in store bulk with low demand, making it an easy buyout target if unbanned or hyped.",
+        "Profitable even on the hype of an unban before it actually happens."
+      ],
+      "caveats": [
+        "Currently banned in Modern."
+      ],
+      "confidence": "high",
+      "start_seconds": 3474,
+      "end_seconds": 3591,
+      "evidence_excerpt": "I am looking at dark depths.",
+      "review_status": "approved",
+      "review_reason": null,
+      "id": "pick-40f7b9c1a4ebed63",
+      "timestamp": "00:57:54",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3#t=3474",
+      "card_resolution": {
+        "raw_name": "Dark Depths",
+        "normalized_name": "dark depths",
+        "status": "verified",
+        "canonical_name": "Dark Depths",
+        "scryfall_id": "3a8b11ad-d077-40b6-988c-0462e118fe3d",
+        "oracle_id": "c9b82110-7dfd-4617-9399-9510be449043",
+        "scryfall_uri": "https://scryfall.com/card/dmr/244/dark-depths?utm_source=api",
+        "image_uri": "https://cards.scryfall.io/normal/front/3/a/3a8b11ad-d077-40b6-988c-0462e118fe3d.jpg?1783918406",
+        "card_face_images": [],
+        "method": "exact",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-06T01:48:03Z"
+      },
+      "resolved_card": "Dark Depths",
+      "oracle_id": "c9b82110-7dfd-4617-9399-9510be449043",
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
+        "episode_number": 729,
+        "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
+        "published_at": "2026-12-04T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/corbins-broken-clock-is-right-brainstorm-brewery-729-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "complete",
+      "human_reviewed": false
+    },
+    {
+      "card": "Mindstone",
+      "printing": "Marvel Superheroes - White Infinity Stone",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [
+        "DJ"
+      ],
+      "recommendation": "buy",
+      "mentioned_price": "55",
+      "entry_target": {
+        "raw": "55",
+        "currency": "USD",
+        "minimum": 55,
+        "maximum": 55
+      },
+      "hold": "medium-term",
+      "exit_target": {
+        "raw": "100",
+        "currency": "USD",
+        "minimum": 100,
+        "maximum": 100
+      },
+      "reasoning": [
+        "Steady climbing price and likely to catch up to the Soul Stone price of $85.",
+        "Commander manafixing is easier and cheaper, making players more likely to opt for ramp/indestructible utility rocks like Mindstone over color-fixing signets."
+      ],
+      "caveats": [],
+      "confidence": "high",
+      "start_seconds": 3261,
+      "end_seconds": 3426,
+      "evidence_excerpt": "My pick is the Mindstone.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ",
+          "Corbin Hosler"
+        ],
+        "accepted_hosts": [
+          "DJ"
+        ],
+        "unresolved": true
+      },
+      "id": "pick-0255a640502999e7",
+      "timestamp": "00:54:21",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3#t=3261",
+      "card_resolution": {
+        "raw_name": "Mindstone",
+        "normalized_name": "mindstone",
+        "status": "verified",
+        "canonical_name": "Mind Stone",
+        "scryfall_id": "091600ae-6578-4353-8e0f-d170f555bcd0",
+        "oracle_id": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+        "scryfall_uri": "https://scryfall.com/card/trc/497/mind-stone?utm_source=api",
+        "image_uri": "https://cards.scryfall.io/normal/front/0/9/091600ae-6578-4353-8e0f-d170f555bcd0.jpg?1793965409",
+        "card_face_images": [],
+        "method": "normalized",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-06T01:48:03Z"
+      },
+      "resolved_card": "Mind Stone",
+      "oracle_id": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
+        "episode_number": 729,
+        "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
+        "published_at": "2026-12-04T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/corbins-broken-clock-is-right-brainstorm-brewery-729-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "complete",
+      "human_reviewed": false
+    },
+    {
+      "card": "Master of Waves",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "0.33 to 1.50",
+      "entry_target": {
+        "raw": "0.33 to 1.50",
+        "currency": "USD",
+        "minimum": 0.33,
+        "maximum": 1.5
+      },
+      "hold": "medium-term",
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Low supply with few reprints including an underprinted Secret Lair and List printing.",
+        "Good card to pick up in bulk alongside other cards like Dark Depths."
+      ],
+      "caveats": [
+        "Unplayable in modern currently."
+      ],
+      "confidence": "low",
+      "start_seconds": 1743,
+      "end_seconds": 1836,
+      "evidence_excerpt": "Corbin, you ever cast a Master of Waves in modern?",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-3e6c96316cb40fb1",
+      "timestamp": "00:29:03",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3#t=1743",
+      "card_resolution": {
+        "raw_name": "Master of Waves",
+        "normalized_name": "master of waves",
+        "status": "verified",
+        "canonical_name": "Master of Waves",
+        "scryfall_id": "14cd5387-c6aa-4430-8edb-05da6b4e2ff5",
+        "oracle_id": "07d40173-53e7-4328-a3b0-6214d93855b6",
+        "scryfall_uri": "https://scryfall.com/card/ddt/1/master-of-waves?utm_source=api",
+        "image_uri": "https://cards.scryfall.io/normal/front/1/4/14cd5387-c6aa-4430-8edb-05da6b4e2ff5.jpg?1783935621",
+        "card_face_images": [],
+        "method": "exact",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-06T01:48:03Z"
+      },
+      "resolved_card": "Master of Waves",
+      "oracle_id": "07d40173-53e7-4328-a3b0-6214d93855b6",
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
+        "episode_number": 729,
+        "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
+        "published_at": "2026-12-04T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/corbins-broken-clock-is-right-brainstorm-brewery-729-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "complete",
+      "human_reviewed": false
+    },
+    {
+      "card": "Dark Depths",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "3 to 10",
+      "entry_target": {
+        "raw": "3 to 10",
+        "currency": "USD",
+        "minimum": 3,
+        "maximum": 10
+      },
+      "hold": "medium to long-term",
+      "exit_target": {
+        "raw": "10 to 15",
+        "currency": "USD",
+        "minimum": 10,
+        "maximum": 15
+      },
+      "reasoning": [
+        "Card is banned in Modern and could potentially be unbanned in the future.",
+        "Spike would occur immediately upon unbanning."
+      ],
+      "caveats": [
+        "Currently banned in Modern."
+      ],
+      "confidence": "medium",
+      "start_seconds": 656,
+      "end_seconds": 852,
+      "evidence_excerpt": "And that pick of the week is Dark Depths.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-f751b1bf6f2f7305",
+      "timestamp": "00:10:56",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3#t=656",
+      "card_resolution": {
+        "raw_name": "Dark Depths",
+        "normalized_name": "dark depths",
+        "status": "verified",
+        "canonical_name": "Dark Depths",
+        "scryfall_id": "3a8b11ad-d077-40b6-988c-0462e118fe3d",
+        "oracle_id": "c9b82110-7dfd-4617-9399-9510be449043",
+        "scryfall_uri": "https://scryfall.com/card/dmr/244/dark-depths?utm_source=api",
+        "image_uri": "https://cards.scryfall.io/normal/front/3/a/3a8b11ad-d077-40b6-988c-0462e118fe3d.jpg?1783918406",
+        "card_face_images": [],
+        "method": "exact",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-06T01:48:03Z"
+      },
+      "resolved_card": "Dark Depths",
+      "oracle_id": "c9b82110-7dfd-4617-9399-9510be449043",
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
+        "episode_number": 729,
+        "title": "Corbin’s Broken Clock Is Right | Brainstorm Brewery #729 | Magic Finance",
+        "published_at": "2026-12-04T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/corbins-broken-clock-is-right-brainstorm-brewery-729-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_729_Corbins_Broken_Clock_Is_Right.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "complete",
+      "human_reviewed": false
+    },
     {
       "card": "Lumra, Bellow of the Woods",
       "printing": "Bloomburrow",
@@ -231,305 +513,6 @@
       },
       "processing_status": "complete",
       "human_reviewed": false
-    },
-    {
-      "card": "Michelangelo",
-      "printing": "Ninja Turtles",
-      "printing_certainty": "confirmed",
-      "foil": null,
-      "hosts": [],
-      "recommendation": "buy",
-      "mentioned_price": "3 to 4",
-      "entry_target": {
-        "raw": "3:00 to $4:00 each",
-        "currency": "USD",
-        "minimum": 3.0,
-        "maximum": 4.0
-      },
-      "hold": null,
-      "exit_target": {
-        "raw": "null",
-        "currency": null,
-        "minimum": null,
-        "maximum": null
-      },
-      "reasoning": [
-        "Did well at Worlds and started to climb just a little bit, and likely to continue to be good in standard.",
-        "Has convenient text: if one or more 11 counters would be put on a creature you control, that many plus 11 are put on it instead.",
-        "Line of text has a very good track record in commander."
-      ],
-      "caveats": [
-        "Has a low floor because it's just a rare from Ninja Turtles."
-      ],
-      "confidence": null,
-      "start_seconds": 2636,
-      "end_seconds": 2717,
-      "evidence_excerpt": "I have a card that did well at Worlds um and started to climb just a little bit... describing your set of Michelangelo weirdness to 11 at 3:00 to $4:00 each.",
-      "review_status": "approved",
-      "review_reason": null,
-      "attribution_check": {
-        "method": "named_source_evidence",
-        "proposed_hosts": [
-          "DJ"
-        ],
-        "accepted_hosts": [],
-        "unresolved": true
-      },
-      "id": "pick-e6bf4e1c8e313b16",
-      "timestamp": "00:43:56",
-      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3#t=2636",
-      "card_resolution": {
-        "raw_name": "Michelangelo",
-        "normalized_name": "michelangelo",
-        "status": "verified",
-        "canonical_name": "Michelangelo",
-        "scryfall_id": "7f630c58-253e-47b2-a845-5426bcc8b513",
-        "oracle_id": "632cd9dc-8acb-4986-94dc-3012b5871752",
-        "scryfall_uri": "https://scryfall.com/card/ftmc/4/michelangelo?utm_source=api",
-        "image_uri": "https://cards.scryfall.io/normal/front/7/f/7f630c58-253e-47b2-a845-5426bcc8b513.jpg?1783904183",
-        "card_face_images": [],
-        "method": "exact",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-11-27T08:30:13Z"
-      },
-      "resolved_card": "Michelangelo",
-      "oracle_id": "632cd9dc-8acb-4986-94dc-3012b5871752",
-      "episode": {
-        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
-        "episode_number": 728,
-        "title": "When Every Deck Is Broken; Are Any of Them? | Brainstorm Brewery #728 | Magic Finance",
-        "published_at": "2026-11-27T06:35:00Z",
-        "episode_url": "https://brainstormbrewery.com/when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/",
-        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3",
-        "source_id": "brainstorm-brewery",
-        "source_name": "Brainstorm Brewery"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
-    },
-    {
-      "card": "Whelming Wave",
-      "printing": null,
-      "printing_certainty": "ambiguous",
-      "foil": null,
-      "hosts": [],
-      "recommendation": "buy",
-      "mentioned_price": "1",
-      "entry_target": {
-        "raw": "a dollar or so",
-        "currency": "USD",
-        "minimum": 1.0,
-        "maximum": null
-      },
-      "hold": "wait a few months",
-      "exit_target": {
-        "raw": "null",
-        "currency": null,
-        "minimum": null,
-        "maximum": null
-      },
-      "reasoning": [
-        "Several sea serpents and adjacent critters have spiked due to Noctis previews.",
-        "All printings were five to 15 years ago, resulting in a lower supply than most people realize.",
-        "Whelming wave has not jumped in price yet."
-      ],
-      "caveats": [],
-      "confidence": null,
-      "start_seconds": 2548,
-      "end_seconds": 2625,
-      "evidence_excerpt": "I am talking about Whelming Wave... Whelming wave has not jumped in price yet. You can still buy copies for a dollar or so.",
-      "review_status": "approved",
-      "review_reason": null,
-      "attribution_check": {
-        "method": "named_source_evidence",
-        "proposed_hosts": [
-          "DJ"
-        ],
-        "accepted_hosts": [],
-        "unresolved": true
-      },
-      "id": "pick-6c49f72fe7aa1dee",
-      "timestamp": "00:42:28",
-      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3#t=2548",
-      "card_resolution": {
-        "raw_name": "Whelming Wave",
-        "normalized_name": "whelming wave",
-        "status": "verified",
-        "canonical_name": "Whelming Wave",
-        "scryfall_id": "ddb863a0-3ff8-42a3-a151-4ea9aa433336",
-        "oracle_id": "e510eaaf-6497-480f-baa8-f4796b5f1086",
-        "scryfall_uri": "https://scryfall.com/card/cmr/409/whelming-wave?utm_source=api",
-        "image_uri": "https://cards.scryfall.io/normal/front/d/d/ddb863a0-3ff8-42a3-a151-4ea9aa433336.jpg?1783928715",
-        "card_face_images": [],
-        "method": "exact",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-11-27T08:30:13Z"
-      },
-      "resolved_card": "Whelming Wave",
-      "oracle_id": "e510eaaf-6497-480f-baa8-f4796b5f1086",
-      "episode": {
-        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
-        "episode_number": 728,
-        "title": "When Every Deck Is Broken; Are Any of Them? | Brainstorm Brewery #728 | Magic Finance",
-        "published_at": "2026-11-27T06:35:00Z",
-        "episode_url": "https://brainstormbrewery.com/when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/",
-        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3",
-        "source_id": "brainstorm-brewery",
-        "source_name": "Brainstorm Brewery"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
-    },
-    {
-      "card": "Skull Prophet",
-      "printing": "Ikoria",
-      "printing_certainty": "confirmed",
-      "foil": null,
-      "hosts": [],
-      "recommendation": "buy / pull",
-      "mentioned_price": "0.75",
-      "entry_target": {
-        "raw": "0.75",
-        "currency": "USD",
-        "minimum": null,
-        "maximum": null
-      },
-      "hold": null,
-      "exit_target": {
-        "raw": "50-cent buy list",
-        "currency": "USD",
-        "minimum": 0.5,
-        "maximum": null
-      },
-      "reasoning": [
-        "Only been reprinted once in Dragonstorm Commander.",
-        "Solid black-green mana dork that mills yourself."
-      ],
-      "caveats": [
-        "The buy list on that one is not there yet at the moment."
-      ],
-      "confidence": null,
-      "start_seconds": 1271,
-      "end_seconds": 1311,
-      "evidence_excerpt": "Skull Prophet. It's only been reprinted once in Dragon Storm, card here Dragon Storm Commander, uh which is also 75 cents.",
-      "review_status": "approved",
-      "review_reason": null,
-      "attribution_check": {
-        "method": "named_source_evidence",
-        "proposed_hosts": [
-          "Corbin Hosler"
-        ],
-        "accepted_hosts": [],
-        "unresolved": true
-      },
-      "id": "pick-9df6aeb44d6d3334",
-      "timestamp": "00:21:11",
-      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3#t=1271",
-      "card_resolution": {
-        "raw_name": "Skull Prophet",
-        "normalized_name": "skull prophet",
-        "status": "verified",
-        "canonical_name": "Skull Prophet",
-        "scryfall_id": "ea53e2c9-0a3f-4fda-a6ab-9a558bb8f126",
-        "oracle_id": "39b51f62-8421-42d1-86d3-74fd6e6f31a2",
-        "scryfall_uri": "https://scryfall.com/card/tdc/304/skull-prophet?utm_source=api",
-        "image_uri": "https://cards.scryfall.io/normal/front/e/a/ea53e2c9-0a3f-4fda-a6ab-9a558bb8f126.jpg?1783907020",
-        "card_face_images": [],
-        "method": "exact",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-11-27T08:30:12Z"
-      },
-      "resolved_card": "Skull Prophet",
-      "oracle_id": "39b51f62-8421-42d1-86d3-74fd6e6f31a2",
-      "episode": {
-        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
-        "episode_number": 728,
-        "title": "When Every Deck Is Broken; Are Any of Them? | Brainstorm Brewery #728 | Magic Finance",
-        "published_at": "2026-11-27T06:35:00Z",
-        "episode_url": "https://brainstormbrewery.com/when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/",
-        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3",
-        "source_id": "brainstorm-brewery",
-        "source_name": "Brainstorm Brewery"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
-    },
-    {
-      "card": "Chamber of Manipulation",
-      "printing": "Judgment",
-      "printing_certainty": "confirmed",
-      "foil": null,
-      "hosts": [],
-      "recommendation": "buy / list and hold",
-      "mentioned_price": "1.50",
-      "entry_target": {
-        "raw": "1.50",
-        "currency": "USD",
-        "minimum": null,
-        "maximum": null
-      },
-      "hold": "wait, and just hold on to them, or put them in a commander deck",
-      "exit_target": {
-        "raw": "5 cents",
-        "currency": "USD",
-        "minimum": null,
-        "maximum": null
-      },
-      "reasoning": [
-        "Never been reprinted, not even in the list or secret lair.",
-        "Generic enough name that it seems like it would have gotten a throwaway secret lair printing at some point.",
-        "Very weird, instant speed mind control effect for one mana as long as it doesn't have hexproof or ward.",
-        "Enables madness and can be untapped with Deserted Temple."
-      ],
-      "caveats": [
-        "Format is a little steep for the modern era.",
-        "Card Kingdom buy list is only 5 cents per copy."
-      ],
-      "confidence": null,
-      "start_seconds": 1119,
-      "end_seconds": 1205,
-      "evidence_excerpt": "My pick is chamber of manipulation. This is in blue format of uncommon... So, if you have them, list them, and wait, and just uh, hold on to them",
-      "review_status": "approved",
-      "review_reason": null,
-      "attribution_check": {
-        "method": "named_source_evidence",
-        "proposed_hosts": [
-          "Corbin Hosler"
-        ],
-        "accepted_hosts": [],
-        "unresolved": true
-      },
-      "id": "pick-7352fd8ddb8e4075",
-      "timestamp": "00:18:39",
-      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3#t=1119",
-      "card_resolution": {
-        "raw_name": "Chamber of Manipulation",
-        "normalized_name": "chamber of manipulation",
-        "status": "verified",
-        "canonical_name": "Chamber of Manipulation",
-        "scryfall_id": "50496069-0f55-4dfe-8b1e-7fc4f649f2f1",
-        "oracle_id": "010e0d5c-e751-4f67-b305-8a598cc1f0de",
-        "scryfall_uri": "https://scryfall.com/card/ody/76/chamber-of-manipulation?utm_source=api",
-        "image_uri": "https://cards.scryfall.io/normal/front/5/0/50496069-0f55-4dfe-8b1e-7fc4f649f2f1.jpg?1783945263",
-        "card_face_images": [],
-        "method": "exact",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-11-27T08:30:12Z"
-      },
-      "resolved_card": "Chamber of Manipulation",
-      "oracle_id": "010e0d5c-e751-4f67-b305-8a598cc1f0de",
-      "episode": {
-        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36664",
-        "episode_number": 728,
-        "title": "When Every Deck Is Broken; Are Any of Them? | Brainstorm Brewery #728 | Magic Finance",
-        "published_at": "2026-11-27T06:35:00Z",
-        "episode_url": "https://brainstormbrewery.com/when-every-deck-is-broken-are-any-of-them-brainstorm-brewery-728-magic-finance/",
-        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_728_When_Every_Deck_Is_Broken_Are_Any_of_Them.mp3",
-        "source_id": "brainstorm-brewery",
-        "source_name": "Brainstorm Brewery"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
     }
   ],
   "episodes": [
@@ -552,32 +535,21 @@
       "source_name": "Brainstorm Brewery",
       "source_url": "https://brainstormbrewery.com/",
       "extraction_profile": "brainstorm_brewery",
-      "processing_status": "failed",
-      "review_state": "not_applicable",
+      "processing_status": "complete",
+      "review_state": "approved",
       "review_reason": null,
       "review_triage": null,
-      "pick_count": 0,
+      "pick_count": 4,
       "directory": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance",
       "outputs": {
         "metadata": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/metadata.json",
-        "summary_json": null,
-        "summary_markdown": null,
+        "summary_json": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/summary.json",
+        "summary_markdown": "episodes/0729-corbin-s-broken-clock-is-right-brainstorm-brewery-729-magic-finance/summary.md",
         "effective_summary_json": null,
         "effective_summary_markdown": null
       },
-      "processed_at": "2026-12-05T02:29:41Z",
-      "error": {
-        "stage": "transcribing",
-        "message": "Gemini transcription chunk 1/5 failed after 211.9s: RuntimeError: Split repair clip 1/2 exhausted: gemini-3.5-flash-lite: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 1,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-05T08:29:41Z",
-        "quarantined": false
-      },
+      "processed_at": "2026-12-06T01:48:02Z",
+      "error": null,
       "human_reviewed": false,
       "review_revision": null,
       "reviewed_at": null,
