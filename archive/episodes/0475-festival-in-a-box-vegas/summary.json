@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Automated transcription and extraction; verify against the linked source audio.",
+  "episode": {
+    "guid": "tag:soundcloud,2010:tracks/2094043848",
+    "episode_number": 475,
+    "title": "MTG Fast Finance Ep 475: Festival in a Box Vegas",
+    "published_at": "2025-05-11T22:42:34Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2094043848-user-519789566-mtg-fast-finance-ep-475-festival-in-a-box-vegas.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-475-festival-in-a-box-vegas",
+    "duration_seconds": 1870,
+    "hosts": [
+      "MTG Fast Finance"
+    ],
+    "description": "James and Cliff get down to business with all the latest in Magic card price movement, Modern meta analysis, cards to watch and their analysis of the forthcoming Festival in a Box: Las Vegas 2025.",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch"
+  },
+  "processing": {
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+        "state": "unresolved"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+        "state": "diagnostic"
+      }
+    ],
+    "pipeline_version": "0.5.37",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-07T08:04:39Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-02T21:37:40Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-02T21:37:40Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-02T21:37:40Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-02T21:37:41Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-02T21:37:42Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-02T21:37:42Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-02T21:37:48Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-02T21:42:22Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-04T01:13:08Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-04T01:13:08Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-04T01:13:10Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-04T01:13:10Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-04T01:13:17Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-04T01:13:53Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-07T08:04:13Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-07T08:04:13Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-07T08:04:15Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-07T08:04:15Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-07T08:04:19Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-07T08:04:35Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-07T08:04:35Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-07T08:04:39Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-07T08:04:39Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-07T08:04:39Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-07T08:04:39Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 3,
+      "duration_seconds": 1870,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 177.153,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "rescue_subchunks": [
+              {
+                "cache_tokens_details": null,
+                "cached_content_token_count": null,
+                "candidates_token_count": 5724,
+                "candidates_tokens_details": null,
+                "prompt_token_count": 11480,
+                "prompt_tokens_details": [
+                  {
+                    "modality": "AUDIO",
+                    "token_count": 11250
+                  },
+                  {
+                    "modality": "TEXT",
+                    "token_count": 230
+                  }
+                ],
+                "thoughts_token_count": null,
+                "tool_use_prompt_token_count": null,
+                "tool_use_prompt_tokens_details": null,
+                "total_token_count": 17204,
+                "traffic_type": null
+              },
+              {
+                "cache_tokens_details": null,
+                "cached_content_token_count": null,
+                "candidates_token_count": 6117,
+                "candidates_tokens_details": null,
+                "prompt_token_count": 11479,
+                "prompt_tokens_details": [
+                  {
+                    "modality": "TEXT",
+                    "token_count": 230
+                  },
+                  {
+                    "modality": "AUDIO",
+                    "token_count": 11249
+                  }
+                ],
+                "thoughts_token_count": null,
+                "tool_use_prompt_token_count": null,
+                "tool_use_prompt_tokens_details": null,
+                "total_token_count": 17596,
+                "traffic_type": null
+              }
+            ]
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 33.107,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 15021,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22669,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 169
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 37690,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 70,
+          "request_seconds": 15.39,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 718,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 1931,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 1762
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 169
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 2649,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 0,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1103,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 13079,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 13079
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 14182,
+      "traffic_type": null
+    }
+  },
+  "section": {
+    "located": true,
+    "start_seconds": 811,
+    "end_seconds": 1845,
+    "label": "Cards to Watch",
+    "confidence": "medium",
+    "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+    "start_signal": "explicit_section_marker",
+    "end_signal": null
+  },
+  "recommendations": [
+    {
+      "card": "Thespian's Stage",
+      "printing": "Digital Sensation drop, Rainbow Borderless Foil",
+      "printing_certainty": "confirmed",
+      "foil": true,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$9 or $10",
+      "entry_target": {
+        "raw": "$9 or $10",
+        "currency": "USD",
+        "minimum": 9,
+        "maximum": 10
+      },
+      "hold": "6-12 months",
+      "exit_target": {
+        "raw": "$20",
+        "currency": "USD",
+        "minimum": 20,
+        "maximum": 20
+      },
+      "reasoning": [
+        "Pairs with Dark Depths for a strong win condition in multiple formats.",
+        "Played in 150,000 decks on EDHREC.",
+        "The English drop is pushing $100, which will pull up singles.",
+        "Best and only borderless version available."
+      ],
+      "caveats": [],
+      "confidence": "high",
+      "start_seconds": 811,
+      "end_seconds": 933,
+      "evidence_excerpt": "Thepian stage Rainbow borderless foils, currently around $9 or $10. They're going to hit 20. Should be pretty easy double up.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-52bf63dc21b1e7a1",
+      "timestamp": "00:13:31",
+      "listen_url": "https://feeds.soundcloud.com/stream/2094043848-user-519789566-mtg-fast-finance-ep-475-festival-in-a-box-vegas.mp3#t=811"
+    },
+    {
+      "card": "Deadly Rollick",
+      "printing": "Deadly Rollick Secret Lair, Foil",
+      "printing_certainty": "confirmed",
+      "foil": true,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$17",
+      "entry_target": {
+        "raw": "$17",
+        "currency": "USD",
+        "minimum": 17,
+        "maximum": 17
+      },
+      "hold": "6 to 12 months",
+      "exit_target": {
+        "raw": "$35",
+        "currency": "USD",
+        "minimum": 35,
+        "maximum": 35
+      },
+      "reasoning": [
+        "Mega staple in 347,000 decks on EDHREC.",
+        "Exceptionally cool version for really cheap at half the price of any other foil."
+      ],
+      "caveats": [
+        "Features Deadpool on a unicorn, so it may not appeal to players who dislike silly art."
+      ],
+      "confidence": "high",
+      "start_seconds": 1172,
+      "end_seconds": 1243,
+      "evidence_excerpt": "You can get the foil version of this for $17, the cheapest non-foil is 27... sometime in the next 6 to 12 months you'll have a double up to $35",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-38d98f9ad5c22e54",
+      "timestamp": "00:19:32",
+      "listen_url": "https://feeds.soundcloud.com/stream/2094043848-user-519789566-mtg-fast-finance-ep-475-festival-in-a-box-vegas.mp3#t=1172"
+    },
+    {
+      "card": "Annie Joins Up",
+      "printing": "Outlaws of Thunder Junction, Foil Extended Art",
+      "printing_certainty": "confirmed",
+      "foil": true,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$5",
+      "entry_target": {
+        "raw": "$5",
+        "currency": "USD",
+        "minimum": 5,
+        "maximum": 5
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "None stated",
+        "currency": "USD",
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "No borderless version exists, making the foil extended art the most special treatment.",
+        "In 58,000 decks and synergistic with legendary creatures from upcoming sets like Final Fantasy.",
+        "Low inventory with nobody holding more than 10 copies."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 1256,
+      "end_seconds": 1360,
+      "evidence_excerpt": "The foil extended arts of Annie joins up out of OTJ... you can get foils for 5 bucks right now.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-7d7a9bcfe911f46a",
+      "timestamp": "00:20:56",
+      "listen_url": "https://feeds.soundcloud.com/stream/2094043848-user-519789566-mtg-fast-finance-ep-475-festival-in-a-box-vegas.mp3#t=1256"
+    }
+  ]
+}
