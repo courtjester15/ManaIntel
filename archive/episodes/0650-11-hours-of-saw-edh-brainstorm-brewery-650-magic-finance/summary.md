@@ -84,4 +84,4 @@
 
 ---
 
-Schema 1.1.0 · Pipeline 0.5.32 · Prompt source-recommendations-v4-metadata-context
+Schema 1.1.0 · Pipeline 0.5.37 · Prompt source-recommendations-v5-evidence-guards

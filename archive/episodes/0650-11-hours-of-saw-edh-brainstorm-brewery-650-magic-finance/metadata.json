@@ -25,12 +25,24 @@
   "processing": {
     "status": "needs_review",
     "review_state": "needs_review",
-    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+    "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
     "review_issues": [
       {
         "code": "coverage",
         "path": "extraction",
-        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "printing",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
         "state": "unresolved"
       },
       {
@@ -46,12 +58,12 @@
         "state": "unresolved"
       }
     ],
-    "pipeline_version": "0.5.32",
+    "pipeline_version": "0.5.37",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
-    "prompt_version": "source-recommendations-v4-metadata-context",
-    "processed_at": "2026-11-23T00:52:03Z",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-07T15:27:01Z",
     "history": [
       {
         "status": "detected",
@@ -176,6 +188,50 @@
       {
         "status": "needs_review",
         "timestamp": "2026-11-23T00:52:03Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-07T15:26:43Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-07T15:26:43Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-07T15:26:45Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-07T15:26:45Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-07T15:26:52Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-07T15:26:52Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-07T15:26:52Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-07T15:27:01Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-07T15:27:01Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-07T15:27:01Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-07T15:27:01Z"
       }
     ],
     "error": null,
@@ -315,7 +371,7 @@
     "extraction_usage": {
       "cache_tokens_details": null,
       "cached_content_token_count": null,
-      "candidates_token_count": 911,
+      "candidates_token_count": 923,
       "candidates_tokens_details": null,
       "prompt_token_count": 22696,
       "prompt_tokens_details": [
@@ -327,7 +383,7 @@
       "thoughts_token_count": null,
       "tool_use_prompt_token_count": null,
       "tool_use_prompt_tokens_details": null,
-      "total_token_count": 23607,
+      "total_token_count": 23619,
       "traffic_type": null
     }
   },
