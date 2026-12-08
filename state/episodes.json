@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.37",
-  "updated_at": "2026-12-07T15:27:01Z",
+  "updated_at": "2026-12-08T04:02:33Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -42418,6 +42418,30 @@
         {
           "status": "failed",
           "timestamp": "2026-12-06T07:33:17Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-08T04:02:06Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-08T04:02:06Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-08T04:02:06Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-08T04:02:06Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-08T04:02:15Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-08T04:02:33Z"
         }
       ],
       "title": "MTG Fast Finance Ep 542: Dune Secret Lairs On Deck",
@@ -42425,22 +42449,24 @@
       "published_at": "2026-12-03T01:47:24Z",
       "source_id": "mtg-fast-finance",
       "source_name": "MTG Fast Finance",
-      "attempt_count": 3,
+      "attempt_count": 4,
       "pick_count": 0,
       "error": {
         "stage": "transcribing",
-        "message": "Timing repair progress saved; bounded continuation required for remaining chunks.",
-        "category": "repair_progress_saved",
+        "message": "Timing/coverage repair of original chunk 4/5 failed: Gemini transcription chunk 1/1 failed after 16.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
         "synthetic": false,
-        "retryable": false,
-        "provider_wide": false,
-        "attempt": 3,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 4,
         "max_attempts": 3,
-        "next_retry_at": null,
-        "quarantined": true
+        "next_retry_at": "2026-12-10T04:02:33Z",
+        "quarantined": false,
+        "recovery_mode": "periodic_provider",
+        "recovery_interval_hours": 48
       },
       "status": "failed",
-      "updated_at": "2026-12-06T07:33:17Z",
+      "updated_at": "2026-12-08T04:02:33Z",
       "output_directory": "episodes/0542-dune-secret-lairs-on-deck"
     },
     "brainstorm-brewery:https://brainstormbrewery.com/?p=36668": {
