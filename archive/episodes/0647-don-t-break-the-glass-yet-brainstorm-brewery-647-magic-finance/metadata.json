@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15664",
+    "episode_number": 647,
+    "title": "Don’t Break the Glass Yet! | Brainstorm Brewery #647 | Magic Finance",
+    "published_at": "2025-05-09T06:00:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_647_Dont_Break_Glass_Yet.mp3",
+    "episode_url": "https://brainstormbrewery.com/dont-break-the-glass-yet-brainstorm-brewery-647-magic-finance/",
+    "duration_seconds": 2896,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Corbin (@CHosler) and DJ (@CardgardenMTG) are back from Minneapolis and the Magic Regional Championship there with fresh thoughts on Standard Metagame, Competitive Magic, Final Fantasy, and more. Check us out on Youtube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.37",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-08T06:45:53Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-08T06:45:03Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-08T06:45:03Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-08T06:45:03Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-08T06:45:03Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-08T06:45:04Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-08T06:45:04Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-08T06:45:14Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-08T06:45:53Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 2/4 failed after 6.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-08T12:45:53Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0647-don-t-break-the-glass-yet-brainstorm-brewery-647-magic-finance/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
