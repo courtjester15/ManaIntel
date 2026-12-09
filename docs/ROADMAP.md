@@ -21,6 +21,22 @@ paths using real local capacity accounting and a mocked provider, without live
 inference. Next: verify deployment and assess broader routing through bounded
 matched-source evidence, rather than a blanket model swap. R2 remains open.
 
+0.5.39 closeout: implementation `e73cf0c`;
+[production 48222174261](https://github.com/courtjester15/ManaIntel/actions/runs/48222174261)
+passed all 326 Python tests together, 11 review journeys, committed-archive
+preflight, validation, staged fidelity and Pages. All 75 scoped quality
+assertions passed locally. Served verification at December 8, 22:38 EST matched
+all three catalogs: 158 episodes/605 picks and zero findings. This deployment
+made no episode attempts or source approvals; counts remain 80 complete,
+75 needs_review and three failed. Local mocked-provider regressions cover the
+real capacity ledger and checkpoint paths without live inference.
+The existing Monday 23:00 heartbeat was updated and verified ACTIVE, preserving
+its cadence/thread and requiring comparative/source-quality analysis before
+selecting work. No duplicate automation. Model defaults, prompts and review
+uncertainty are unchanged. Cleanup preview/apply reclaimed 0 MiB; evidence is
+protected. Next: bounded matched-source routing evaluation, observe ordinary
+runs, and continue unresolved source checks. R2/reliability gate remain open.
+
 December 8 error-trend deep dive: [audit](ERROR_TRENDS_2026-12-08.md).
 Read 186 episode journals/1,194 model calls and 80 historical state revisions.
 Same-Lite 503 rates rose from 8/540 in October to 33/491 in November and 12/71
