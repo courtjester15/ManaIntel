@@ -27,6 +27,19 @@ No global model or prompt switch. Next: observe ordinary outcomes and broaden
 short-clip evidence before changing defaults; source-check FF542 completeness
 and BB678's two late links. R2 and the sustained reliability gate stay open.
 
+0.5.38 closeout: implementation `abe8387`;
+[production 48218446294](https://github.com/courtjester15/ManaIntel/actions/runs/48218446294)
+passed all 316 Python tests together, 11 review journeys, committed-archive
+preflight, validation, staged fidelity and Pages. Served verification at
+December 8, 22:08 EST matched all three catalogs: 158 episodes/605 picks,
+80 complete, 75 needs_review, three failed and zero publication findings.
+All 75 scoped assertions pass. Source records, durable reviews, lifetime
+history and completed repairs remain preserved. Cleanup preview/apply reclaimed
+0 MiB; private evidence is protected. No further forced recovery in this pass.
+Next: ordinary-run observation, FF542 completeness/source checking, and the
+remaining BB678 clock windows; a broader model/default decision needs more
+bounded evidence. Provider overload remains an external reliability risk.
+
 December 3 production workflow batch (0.5.37). A scheduled capacity deferral
 and a zero-selection run previously deployed to Pages after changing only
 the run journal. The main workflow keeps those durable journal commits and

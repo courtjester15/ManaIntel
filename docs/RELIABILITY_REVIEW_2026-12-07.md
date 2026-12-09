@@ -45,3 +45,17 @@ The alternative-model recovery completed: four successful 225-second repair clip
 While checking the model switch, found a concrete budget defect: the optional run cap used each model's own run counter. A fallback could therefore renew the apparent allowance. Version 0.5.38 sums the same GitHub run's reservations across models and Pacific days. Failed calls count; check-only estimates remain read-only; new reviewed run IDs receive a fresh run allowance; per-model daily limits, exhaustion, cooldowns and primary reserve remain unchanged. Local invocations without a GitHub run ID preserve their existing Pacific-day scope. No observed over-budget production run is claimed; the regression reproduces the bypass directly.
 
 Focused capacity/comparison checks pass. The full local suite passes 313 tests, with three child-Git tests blocked by the desktop GIT_CONFIG_VALUE_0 environment issue; all three pass separately outside that restricted environment. All 75 scoped assertions and live archive validation pass. Production-wide model defaults, extraction prompt and transcription identity remain unchanged. Final release verification is recorded in the roadmap closeout.
+
+
+0.5.38 closeout: implementation `abe8387`;
+[production 48218446294](https://github.com/courtjester15/ManaIntel/actions/runs/48218446294)
+passed all 316 Python tests together, 11 review journeys, committed-archive
+preflight, validation, staged fidelity and Pages. Served verification at
+December 8, 22:08 EST matched all three catalogs: 158 episodes/605 picks,
+80 complete, 75 needs_review, three failed and zero publication findings.
+All 75 scoped assertions pass. Source records, durable reviews, lifetime
+history and completed repairs remain preserved. Cleanup preview/apply reclaimed
+0 MiB; private evidence is protected. No further forced recovery in this pass.
+Next: ordinary-run observation, FF542 completeness/source checking, and the
+remaining BB678 clock windows; a broader model/default decision needs more
+bounded evidence. Provider overload remains an external reliability risk.
