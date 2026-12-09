@@ -20,16 +20,41 @@
     "extraction_profile": "cards_to_watch"
   },
   "processing": {
-    "status": "failed",
-    "review_state": "not_applicable",
-    "review_reason": null,
-    "review_issues": [],
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Unclear speaker identity for pick hosts due to missing speaker labels in the transcript and lack of explicit named handoffs. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Unclear speaker identity due to missing transcript speaker labels and lack of named handoffs.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Unclear speaker identity for pick hosts due to missing speaker labels in the transcript and lack of explicit named handoffs. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+        "state": "unresolved"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "unspecified",
+        "path": "recommendations/0",
+        "reason": "Unclear speaker identity due to missing transcript speaker labels and lack of named handoffs.",
+        "state": "unresolved"
+      },
+      {
+        "code": "unspecified",
+        "path": "recommendations/1",
+        "reason": "Unclear speaker identity due to missing transcript speaker labels and lack of named handoffs.",
+        "state": "unresolved"
+      }
+    ],
     "pipeline_version": "0.5.37",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
-    "extraction_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.6-flash",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-08T04:02:33Z",
+    "processed_at": "2026-12-09T03:04:24Z",
     "history": [
       {
         "status": "detected",
@@ -134,28 +159,238 @@
       {
         "status": "failed",
         "timestamp": "2026-12-08T04:02:33Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-09T03:01:23Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-09T03:01:23Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-09T03:01:24Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-09T03:01:24Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-09T03:01:36Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-09T03:03:49Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-09T03:03:49Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-09T03:04:23Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-09T03:04:23Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-09T03:04:23Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-09T03:04:24Z"
       }
     ],
-    "error": {
-      "stage": "transcribing",
-      "message": "Timing/coverage repair of original chunk 4/5 failed: Gemini transcription chunk 1/1 failed after 16.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 4,
-      "max_attempts": 3,
-      "next_retry_at": "2026-12-10T04:02:33Z",
-      "quarantined": false,
-      "recovery_mode": "periodic_provider",
-      "recovery_interval_hours": 48
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 5,
+      "duration_seconds": 3836,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 38.788,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 17431,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22676,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 177
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 40107,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 35.789,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 16488,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22677,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 177
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 39165,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 75.992,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 38334,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22677,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 177
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 61011,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 37.087,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 17778,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22677,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 177
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 40455,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 5,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 236,
+          "request_seconds": 9.251,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 4068,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 6097,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 177
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 5920
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 10165,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 346,
+      "audio_dispositions": []
     },
-    "transcription": null,
-    "extraction_usage": null
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 752,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 19218,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 19218
+        }
+      ],
+      "thoughts_token_count": 6207,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 26177,
+      "traffic_type": null
+    }
   },
   "outputs": {
     "metadata": "episodes/0542-dune-secret-lairs-on-deck/metadata.json",
-    "summary_json": null,
-    "summary_markdown": null
+    "summary_json": "episodes/0542-dune-secret-lairs-on-deck/summary.json",
+    "summary_markdown": "episodes/0542-dune-secret-lairs-on-deck/summary.md"
   }
 }
