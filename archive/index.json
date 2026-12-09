@@ -6,8 +6,8 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.39",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-09T03:34:28Z",
-    "latest_successful_run_at": "2026-12-09T03:04:24Z",
+    "generated_at": "2026-12-09T04:47:44Z",
+    "latest_successful_run_at": "2026-12-09T04:47:44Z",
     "generated_from": "live-feed",
     "production_mode": true,
     "source": {
@@ -26,7 +26,7 @@
       }
     ],
     "real_episode_count": 158,
-    "real_pick_count": 605,
+    "real_pick_count": 607,
     "last_discovered_episode_date": "2026-12-04T06:00:00Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
     "workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/ffw.yml",
@@ -34,15 +34,15 @@
   },
   "counts": {
     "episodes": 158,
-    "picks": 605,
-    "needs_review": 75,
-    "failed": 3,
+    "picks": 607,
+    "needs_review": 76,
+    "failed": 2,
     "completed": 80
   },
   "status_counts": {
     "complete": 80,
-    "needs_review": 75,
-    "failed": 3
+    "needs_review": 76,
+    "failed": 2
   },
   "latest_episode": {
     "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
@@ -9098,34 +9098,40 @@
       "source_name": "MTG Fast Finance",
       "source_url": "https://www.mtgfastfinance.com/",
       "extraction_profile": "cards_to_watch",
-      "processing_status": "failed",
-      "review_state": "not_applicable",
-      "review_reason": null,
-      "review_triage": null,
-      "pick_count": 0,
+      "processing_status": "needs_review",
+      "review_state": "needs_review",
+      "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+      "review_triage": {
+        "priority": 0,
+        "codes": [
+          "coverage"
+        ],
+        "issues": [
+          {
+            "code": "coverage",
+            "path": "extraction",
+            "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+            "state": "unresolved"
+          },
+          {
+            "code": "coverage",
+            "path": "section",
+            "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+            "state": "unresolved"
+          }
+        ]
+      },
+      "pick_count": 2,
       "directory": "episodes/0476-final-fantasy-x-mtg-kicks-off",
       "outputs": {
         "metadata": "episodes/0476-final-fantasy-x-mtg-kicks-off/metadata.json",
-        "summary_json": null,
-        "summary_markdown": null,
+        "summary_json": "episodes/0476-final-fantasy-x-mtg-kicks-off/summary.json",
+        "summary_markdown": "episodes/0476-final-fantasy-x-mtg-kicks-off/summary.md",
         "effective_summary_json": null,
         "effective_summary_markdown": null
       },
-      "processed_at": "2026-12-07T01:58:00Z",
-      "error": {
-        "stage": "transcribing",
-        "message": "Timing/coverage repair of original chunk 2/7 failed: Gemini transcription chunk 1/1 failed after 27.2s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 4,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-09T01:58:00Z",
-        "quarantined": false,
-        "recovery_mode": "periodic_provider",
-        "recovery_interval_hours": 48
-      },
+      "processed_at": "2026-12-09T04:47:44Z",
+      "error": null,
       "human_reviewed": false,
       "review_revision": null,
       "reviewed_at": null,
