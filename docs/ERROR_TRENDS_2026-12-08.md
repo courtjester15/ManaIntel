@@ -88,3 +88,8 @@ The right conclusion is **real recent availability degradation plus more honest 
 Prioritize repairing model-local fallback control flow, with regressions proving a healthy fallback is attempted while shared optional caps/daily limits and all-model exhaustion still stop work. Then validate a controlled responding alternative on representative short clips and text using the same source evidence before changing broader automatic routing. The five successful December 3.6 calls support that experiment; the failed October migration and November audio timeout argue against a blanket model swap. Keep timing/completeness guards and durable review uncertainty. Preserve terminal attempt history and report “no extraction due to provider failure” distinctly from “source reviewed, no recommendations.”
 
 No runtime change, inference, backfill, source approval, spending or new automation was performed for this audit. The actionable fallback finding is queued separately from the measured historical trend.
+
+
+## Post-audit implementation
+
+The owner authorized the fallback fix and made comparative quality/reliability analysis a prerequisite for each weekly improvement pass. Version 0.5.39 repairs model-local cooldown handling in transcription, extraction and adaptive repair, retaining shared budgets, explicit daily-quota stops and cached source repairs. Global model defaults remain unchanged pending broader matched-source evaluation. The active Monday 23:00 weekly automation and working agreement now require that analysis before choosing work. See the roadmap closeout for production verification; the historical counts and limitations above remain unchanged.

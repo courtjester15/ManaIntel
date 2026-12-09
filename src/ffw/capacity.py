@@ -12,7 +12,15 @@ from .utils import atomic_write_json, load_json
 
 
 class CapacityStopped(RuntimeError):
-    pass
+    def __init__(self, message, *, scope="shared"):
+        super().__init__(message)
+        self.scope = scope
+
+
+def is_daily_quota_error(exc):
+    text = str(exc).lower()
+    return any(word in text for word in ("requestsperday", "per_day", "per day", "daily quota")) and any(
+        word in text for word in ("429", "exhausted", "quota"))
 
 
 def reserve(model: str, now=None, *, check_only=False, minimum_requests=1):
@@ -46,8 +54,10 @@ def reserve(model: str, now=None, *, check_only=False, minimum_requests=1):
     if limit <= 0 or reserve_count < 0:
         raise ValueError("Invalid request budget configuration")
     until = bucket.get("blocked_until")
-    if bucket.get("daily_exhausted") or (until and datetime.fromisoformat(until) > now):
-        raise CapacityStopped("Shared capacity stop: provider limit observed; no further requests permitted.")
+    if bucket.get("daily_exhausted"):
+        raise CapacityStopped("Shared capacity stop: provider limit observed; no further requests permitted.", scope="quota")
+    if until and datetime.fromisoformat(until) > now:
+        raise CapacityStopped("Shared capacity stop: provider limit observed; no further requests permitted.", scope="model")
     if minimum_requests < 1:
         raise ValueError("Minimum request estimate must be positive")
     if bucket["requests"] + minimum_requests > max(0, limit - reserve_count):
@@ -80,9 +90,7 @@ def record_failure(ticket, exc, now=None):
     text = str(exc).lower()
     # A generic 429 can mean minute-level pressure. Do not call it daily
     # exhaustion without evidence; still stop all workflows for a cooldown.
-    if any(word in text for word in ("requestsperday", "per_day", "per day", "daily quota")) and any(
-        word in text for word in ("429", "exhausted", "quota")
-    ):
+    if is_daily_quota_error(exc):
         bucket["daily_exhausted"] = True
     elif any(word in text for word in ("429", "resource_exhausted", "503", "unavailable")):
         bucket["blocked_until"] = ((now or datetime.now(timezone.utc)) + timedelta(minutes=30)).isoformat()

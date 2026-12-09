@@ -364,6 +364,22 @@ def _is_gemini_quota_error(exc: Exception) -> bool:
     return "429" in text or "resource_exhausted" in text or "quota exceeded" in text
 
 
+def _gemini_model_available(model: str, original_error: Exception | None = None) -> bool:
+    """Only a model-local cooldown permits moving to another model."""
+    from .capacity import CapacityStopped, is_daily_quota_error, reserve
+    if original_error is not None and is_daily_quota_error(original_error):
+        raise original_error
+    try:
+        reserve(model, check_only=True)
+    except CapacityStopped as stopped:
+        if stopped.scope == "model":
+            return False
+        if stopped.scope == "quota" and original_error is not None:
+            raise original_error
+        raise
+    return True
+
+
 def _gemini_generate_json(client: Any, types: Any, *, model: str, contents: list[Any], schema: dict[str, Any], observer: Callable[..., None] | None = None, allow_schema_fallback: bool = True) -> dict[str, Any]:
     attempts = [
         {"response_mime_type": "application/json", "response_json_schema": schema},
@@ -574,6 +590,8 @@ class GeminiTranscriber:
         last_error: Exception | None = None
         for model_index, model in enumerate(models):
             observer = getattr(self, "audit_callback", None)
+            if not _gemini_model_available(model):
+                continue
             if self.model_health.skip(model, self.model_name, self.fallback_model_name, observer):
                 continue
             attempts = 1 + self.transient_retries if model_index == 0 else 1
@@ -600,14 +618,13 @@ class GeminiTranscriber:
                     self.model_health.failed(model, exc, observer)
                     last_error = exc
                     transient_errors.append(f"{model} attempt {attempt + 1}: {type(exc).__name__}: {exc}")
-                    # The shared guard may already have stopped this model. Keep
-                    # the actual provider error instead of sleeping and replacing
-                    # it with a generic CapacityStopped on the next reservation.
-                    from .capacity import CapacityStopped, reserve
-                    try:
-                        reserve(model, check_only=True)
-                    except CapacityStopped:
-                        raise exc
+                    # Preserve the provider error without retrying a cooled-down
+                    # model. A distinct fallback still passes its own capacity
+                    # check on the next iteration; shared stops propagate.
+                    if not _gemini_model_available(model, exc):
+                        if model_index + 1 < len(models):
+                            break
+                        raise
                     # Truncated output will not improve by repeating the same chunk/model.
                     if "MAX_TOKENS" in str(exc):
                         break
@@ -619,6 +636,9 @@ class GeminiTranscriber:
                         break
                     if attempt + 1 < attempts and self.retry_delay_seconds:
                         time.sleep(self.retry_delay_seconds * (2 ** attempt))
+        if last_error is None:
+            from .capacity import CapacityStopped
+            raise CapacityStopped("Shared capacity stop: all configured models are unavailable.", scope="model")
         details = "; ".join(transient_errors)
         raise RuntimeError(f"Gemini transcription models exhausted after transient errors: {details}") from last_error
 
@@ -757,50 +777,63 @@ class GeminiTranscriber:
         if split_planned and depth >= 2:
             raise GeminiMalformedJSONError("Repair clip still has material endpoint drift at maximum subdivision depth.")
         if not split_planned:
-            if self._rescue_calls_remaining <= 0:
-                raise RuntimeError("Transcription split recovery call budget exhausted; retry resumes saved clips.")
-            self._rescue_calls_remaining -= 1
-            model = self.model_name
-            if self.model_health.skip(model, model, self.fallback_model_name, observe):
-                model = self.fallback_model_name
-            if not model:
-                raise RuntimeError("Repair provider unavailable; stop optional work.")
-            try:
-                raw = _gemini_generate_json(client, types, model=model, contents=[
-                    f"Transcribe ALL speech in this {duration:.3f} second Magic podcast clip, including the end. "
-                    "Preserve card names, prices and speakers. Use explicit MM:SS.mmm strings relative to this clip, "
-                    "starting at 00:00.000. Keep timestamps aligned to the audible speech; do not compress or summarize.",
-                    types.Part.from_bytes(data=audio.read_bytes(), mime_type="audio/mpeg")],
-                    schema=_clock_transcript_schema(), observer=observe, allow_schema_fallback=False)
+            models = list(dict.fromkeys(filter(None, [self.model_name, self.fallback_model_name])))
+            last_error = None
+            for model_index, model in enumerate(models):
+                if not _gemini_model_available(model):
+                    continue
+                if self.model_health.skip(model, self.model_name, self.fallback_model_name, observe):
+                    continue
+                if self._rescue_calls_remaining <= 0:
+                    raise RuntimeError("Transcription split recovery call budget exhausted; retry resumes saved clips.")
+                self._rescue_calls_remaining -= 1
                 try:
-                    checked = clock_string_segments(raw)
-                except ValueError:
-                    self._reject_timing_payload(episode, 0, depth, model, raw,
-                                                {"clip_seconds": duration, "reason": "invalid_clock_format"}, observe)
-                clocks = [(float(s["start"]), float(s["end"])) for s in checked.get("segments", [])]
-                if clocks and 0 <= clocks[-1][0] < duration < clocks[-1][1] <= duration + 1.0:
-                    checked["segments"][-1]["end"] = duration
-                    checked["_clip_end_trim"] = clocks[-1][1] - duration
-                    observe("clip_end_trimmed", model=model, overrun_seconds=checked["_clip_end_trim"], clip_seconds=duration)
-                    clocks[-1] = (clocks[-1][0], duration)
-                invalid = sum(not (math.isfinite(a) and math.isfinite(b) and 0 <= a <= b <= duration) for a,b in clocks)
-                backward = sum(clocks[i][0] < clocks[i-1][0] - 10 for i in range(1,len(clocks)))
-                missing = missing_recommendation_content(checked)
-                if not clocks or invalid or backward or missing or suspect_timing_chunks(checked, duration):
-                    self._reject_timing_payload(episode, 0, depth, model, raw,
-                        {"clip_seconds": duration, "invalid_bounds": invalid, "backward_jumps": backward,
-                         "segment_count": len(clocks), "missing_recommendation_windows": missing}, observe)
-                checked["_timing_adjustments"] = int(checked.get("_clip_end_trim", 0) > 1.0)
-                self.model_health.succeeded(model)
-                self._save_chunk_checkpoint(episode, 0, 1, fingerprint, checked, model, 0, "-adaptive-" + hashlib.sha256(fingerprint.encode()).hexdigest()[:16])
-                return checked, model
-            except GeminiMalformedJSONError:
-                if depth >= 2:
-                    raise
-                self._save_chunk_checkpoint(episode, 0, 1, fingerprint, {"split_planned": True}, model, 0, "-adaptive-" + hashlib.sha256(fingerprint.encode()).hexdigest()[:16])
-            except Exception as exc:
-                self.model_health.failed(model, exc, observe)
-                raise
+                    raw = _gemini_generate_json(client, types, model=model, contents=[
+                        f"Transcribe ALL speech in this {duration:.3f} second Magic podcast clip, including the end. "
+                        "Preserve card names, prices and speakers. Use explicit MM:SS.mmm strings relative to this clip, "
+                        "starting at 00:00.000. Keep timestamps aligned to the audible speech; do not compress or summarize.",
+                        types.Part.from_bytes(data=audio.read_bytes(), mime_type="audio/mpeg")],
+                        schema=_clock_transcript_schema(), observer=observe, allow_schema_fallback=False)
+                    try:
+                        checked = clock_string_segments(raw)
+                    except ValueError:
+                        self._reject_timing_payload(episode, 0, depth, model, raw,
+                                                    {"clip_seconds": duration, "reason": "invalid_clock_format"}, observe)
+                    clocks = [(float(s["start"]), float(s["end"])) for s in checked.get("segments", [])]
+                    if clocks and 0 <= clocks[-1][0] < duration < clocks[-1][1] <= duration + 1.0:
+                        checked["segments"][-1]["end"] = duration
+                        checked["_clip_end_trim"] = clocks[-1][1] - duration
+                        observe("clip_end_trimmed", model=model, overrun_seconds=checked["_clip_end_trim"], clip_seconds=duration)
+                        clocks[-1] = (clocks[-1][0], duration)
+                    invalid = sum(not (math.isfinite(a) and math.isfinite(b) and 0 <= a <= b <= duration) for a,b in clocks)
+                    backward = sum(clocks[i][0] < clocks[i-1][0] - 10 for i in range(1,len(clocks)))
+                    missing = missing_recommendation_content(checked)
+                    if not clocks or invalid or backward or missing or suspect_timing_chunks(checked, duration):
+                        self._reject_timing_payload(episode, 0, depth, model, raw,
+                            {"clip_seconds": duration, "invalid_bounds": invalid, "backward_jumps": backward,
+                             "segment_count": len(clocks), "missing_recommendation_windows": missing}, observe)
+                    checked["_timing_adjustments"] = int(checked.get("_clip_end_trim", 0) > 1.0)
+                    self.model_health.succeeded(model)
+                    self._save_chunk_checkpoint(episode, 0, 1, fingerprint, checked, model, 0, "-adaptive-" + hashlib.sha256(fingerprint.encode()).hexdigest()[:16])
+                    return checked, model
+                except GeminiMalformedJSONError:
+                    if depth >= 2:
+                        raise
+                    self._save_chunk_checkpoint(episode, 0, 1, fingerprint, {"split_planned": True}, model, 0, "-adaptive-" + hashlib.sha256(fingerprint.encode()).hexdigest()[:16])
+                    break
+                except Exception as exc:
+                    self.model_health.failed(model, exc, observe)
+                    if not _is_transient_gemini_error(exc):
+                        raise
+                    last_error = exc
+                    _gemini_model_available(model, exc)  # Quota/shared stops are terminal.
+                    if model_index + 1 == len(models):
+                        raise
+            else:
+                if last_error is not None:
+                    raise last_error
+                from .capacity import CapacityStopped
+                raise CapacityStopped("Shared capacity stop: all repair models are unavailable.", scope="model")
         observe("repair_clip_subdivided", clip_seconds=duration, depth=depth, child_count=2)
         payloads, models = [], []
         for part in range(2):
@@ -1135,6 +1168,8 @@ class GeminiExtractor:
         last_error: Exception | None = None
         for model_index, model in enumerate(models):
             observer = getattr(self, "audit_callback", None)
+            if not _gemini_model_available(model):
+                continue
             if self.model_health.skip(model, self.model_name, self.fallback_model_name, observer):
                 continue
             attempts = 1 + self.transient_retries if model_index == 0 else 1
@@ -1153,17 +1188,19 @@ class GeminiExtractor:
                     self.model_health.failed(model, exc, observer)
                     last_error = exc
                     transient_errors.append(f"{model} attempt {attempt + 1}: {type(exc).__name__}: {exc}")
+                    if not _gemini_model_available(model, exc):
+                        if model_index + 1 < len(models):
+                            break
+                        raise
                     if _is_gemini_quota_error(exc):
                         break
-                    from .capacity import CapacityStopped, reserve
-                    try:
-                        reserve(model, check_only=True)
-                    except CapacityStopped:
-                        raise exc
                     if self.fallback_model_name and self.model_health.failures.get(model, 0) >= 2:
                         break
                     if attempt + 1 < attempts and self.retry_delay_seconds:
                         time.sleep(self.retry_delay_seconds * (2 ** attempt))
+        if last_error is None:
+            from .capacity import CapacityStopped
+            raise CapacityStopped("Shared capacity stop: all configured models are unavailable.", scope="model")
         details = "; ".join(transient_errors)
         raise RuntimeError(f"Gemini extraction models exhausted after transient errors: {details}") from last_error
 

@@ -4,7 +4,22 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.38. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.39. Next milestone: 0.6 — dependable processing.**
+
+December 8 weekly-review and fallback fix (0.5.39). Pre-change diagnosis uses
+[186 attempts/1,194 calls](ERROR_TRENDS_2026-12-08.md): real 503 degradation is
+separate from stricter review labels. The Monday 23:00 review now requires
+previous-week and longer same-model comparisons, source-quality checks and a
+written diagnosis before selecting work; cadence, thread and existing authority
+are preserved. The same prerequisite is in the working agreement.
+Model-local cooldowns now skip a blocked primary and allow a distinct configured
+fallback in transcription, extraction and adaptive clips. Shared budgets and
+daily exhaustion remain terminal; failed calls count, repair rescue calls stay
+bounded, and saved fallback clips are reused. No primary/default model, source
+approval, prompt or retry-history change. Regression coverage exercises these
+paths using real local capacity accounting and a mocked provider, without live
+inference. Next: verify deployment and assess broader routing through bounded
+matched-source evidence, rather than a blanket model swap. R2 remains open.
 
 December 8 error-trend deep dive: [audit](ERROR_TRENDS_2026-12-08.md).
 Read 186 episode journals/1,194 model calls and 80 historical state revisions.

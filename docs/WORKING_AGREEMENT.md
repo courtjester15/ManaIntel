@@ -40,6 +40,14 @@ State the chosen problem, why it has priority and what success looks like. Routi
 
 The [runbook](RUNBOOK.md) and [Brainstorm recovery notes](BRAINSTORM_REPROCESSING.md) provide operational detail. Current checked-in workflow defaults take precedence over stale model names in historical incident notes.
 
+## Weekly analysis before choosing a fix
+
+The authorized weekly reliability review must evaluate the evidence before selecting or implementing work. Compare the last seven days with the preceding week and trailing 30-day/monthly same-model baselines where telemetry permits. Record counts and denominators for initial, retry and forced attempts; new usable publications, retained old publications, unexplained empties, explicit no-recommendation dispositions and failures. Separate review uncertainty from processing failure, workflow validation, durable persistence and Pages publication.
+
+Inspect per-model errors and raw terminal causes hidden inside composite repair messages. Account for source mix, duration, code/model/prompt changes, repeated work, sample size and missing historical telemetry. Check scoped evaluation regressions and retained evidence for missing final picks, bad clocks, uncertain identity/printing/price association, intent and unsupported speakers. A green job, pick count or successful JSON response does not certify source accuracy. See [the historical audit](ERROR_TRENDS_2026-12-08.md) for the baseline and known traps.
+
+Write the diagnosis, uncertainty, selected bounded action and intended validation first. Attribute findings to provider behavior, internal defects, changed quality rules, reporting artifacts or an unresolved cause, rather than assuming a larger review queue means more bad content. Choose no runtime change when evidence does not warrant one. After work, compare the actual result with that baseline and update the roadmap; do not erase failures through counter resets or approvals.
+
 ## Shipping end to end
 
 1. Synchronize the remote without discarding production archive/state or unrelated local work.

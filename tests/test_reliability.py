@@ -62,7 +62,7 @@ class ReliabilityTests(unittest.TestCase):
         client = types.SimpleNamespace(models=types.SimpleNamespace(generate_content=Mock(
             side_effect=RuntimeError("503 UNAVAILABLE: model experiencing high demand"))))
         sdk = types.SimpleNamespace(GenerateContentConfig=lambda **kwargs: kwargs)
-        for adapter in (self.transcriber(), GeminiExtractor("primary", transient_retries=1)):
+        for adapter in (GeminiTranscriber("primary", 900, transient_retries=1), GeminiExtractor("primary", transient_retries=1)):
             ledger = self.root / (type(adapter).__name__ + "-capacity.json")
             with patch.dict(os.environ, {"FFW_CAPACITY_PATH": str(ledger), "FFW_OPTIONAL_WORK": "false"}), patch("ffw.production.time.sleep") as sleep:
                 method = adapter._transcribe_chunk if isinstance(adapter, GeminiTranscriber) else adapter._generate
