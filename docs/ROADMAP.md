@@ -6,6 +6,23 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.38. Next milestone: 0.6 — dependable processing.**
 
+December 8 error-trend deep dive: [audit](ERROR_TRENDS_2026-12-08.md).
+Read 186 episode journals/1,194 model calls and 80 historical state revisions.
+Same-Lite 503 rates rose from 8/540 in October to 33/491 in November and 12/71
+December 1–8. All fourteen December failed attempts stopped before extraction;
+twelve ended with 503, one with malformed clocks, one saved a bounded repair
+continuation. Initial failures rose 13/30→15/21→6/6, separate from retries and
+forced cleanup. September's green labels hid demonstrated clock defects, but
+its missing request ledger prevents a comparable API error rate. Both real
+availability degradation and more honest quality reporting are supported.
+Current normal primary/fallback are identical. Offline reproduction additionally
+shows model-local cooldown aborting direct transcription/extraction before a
+capacity-allowed distinct fallback; introduced in `6c172311` November 15.
+No provider calls, runtime/default changes, approvals or version bump in this
+audit. Next priority: repair/test fallback control flow while respecting shared
+caps/exhaustion, then bounded matched-source availability/quality evaluation
+before changing automatic model routing. Keep source-quality gates. R2 open.
+
 December 7–8 reliability continuation (0.5.38): [evidence and limits](RELIABILITY_REVIEW_2026-12-07.md).
 The weekly window had 0/4 usable initial attempts, 2/8 retries and 1/5 forced
 attempts; four forced attempts preserved old publications. No unexplained new
