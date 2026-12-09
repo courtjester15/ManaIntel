@@ -54,8 +54,15 @@ def reserve(model: str, now=None, *, check_only=False, minimum_requests=1):
         raise CapacityStopped(f"Shared capacity stop: configured request budget insufficient ({max(0, limit - reserve_count - bucket['requests'])} available; {minimum_requests} required).")
     run_id = os.getenv("GITHUB_RUN_ID", "local")
     run = bucket.setdefault("runs", {}).setdefault(run_id, {"requests": 0})
-    if optional and run["requests"] + minimum_requests > int(os.getenv("FFW_OPTIONAL_RUN_REQUEST_BUDGET", "16")):
-        raise CapacityStopped("Shared capacity stop: optional run request budget reached.")
+    if optional:
+        # A fallback is still work in the same run. GitHub run IDs are unique
+        # across Pacific days, so neither changing models nor crossing midnight
+        # may renew this cap. Local invocations retain the existing daily scope.
+        run_days = ledger["days"].values() if os.getenv("GITHUB_RUN_ID") else [models]
+        run_requests = sum(record.get("runs", {}).get(run_id, {}).get("requests", 0)
+                           for daily_models in run_days for record in daily_models.values())
+        if run_requests + minimum_requests > int(os.getenv("FFW_OPTIONAL_RUN_REQUEST_BUDGET", "16")):
+            raise CapacityStopped("Shared capacity stop: optional run request budget reached.")
     if check_only:
         return None
     bucket["requests"] += 1

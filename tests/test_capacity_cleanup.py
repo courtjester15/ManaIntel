@@ -34,6 +34,39 @@ class CapacityCleanupTests(unittest.TestCase):
         with self.assertRaises(CapacityStopped):
             reserve("lite", self.now, check_only=True)
 
+    def test_optional_cap_counts_failed_primary_and_fallback_together(self):
+        with patch.dict(os.environ, {"FFW_REQUEST_DAILY_BUDGET": "10", "FFW_OPTIONAL_RUN_REQUEST_BUDGET": "2"}):
+            ticket = reserve("lite", self.now)
+            record_failure(ticket, RuntimeError("503 UNAVAILABLE"), self.now)
+            reserve("flash", self.now)
+            before = (self.root / "capacity.json").read_bytes()
+            for model in ("flash", "another-model"):
+                with self.assertRaisesRegex(CapacityStopped, "optional run"):
+                    reserve(model, self.now, check_only=True)
+                with self.assertRaisesRegex(CapacityStopped, "optional run"):
+                    reserve(model, self.now)
+            self.assertEqual(before, (self.root / "capacity.json").read_bytes())
+            # A distinct reviewed run has its own cap; daily accounting persists.
+            with patch.dict(os.environ, {"GITHUB_RUN_ID": "next"}):
+                reserve("flash", self.now)
+            ledger = load_json(self.root / "capacity.json")
+            self.assertEqual(2, ledger["days"]["2026-10-19"]["flash"]["requests"])
+
+    def test_optional_run_cap_survives_midnight_without_blocking_primary_work(self):
+        with patch.dict(os.environ, {"FFW_REQUEST_DAILY_BUDGET": "10", "FFW_OPTIONAL_RUN_REQUEST_BUDGET": "2"}):
+            reserve("lite", self.now)
+            later = self.now + timedelta(minutes=2)
+            before = (self.root / "capacity.json").read_bytes()
+            with self.assertRaisesRegex(CapacityStopped, "optional run"):
+                reserve("flash", later, check_only=True, minimum_requests=2)
+            self.assertEqual(before, (self.root / "capacity.json").read_bytes())
+            reserve("flash", later)
+            with self.assertRaisesRegex(CapacityStopped, "optional run"):
+                reserve("lite", later)
+            with patch.dict(os.environ, {"FFW_OPTIONAL_WORK": "false"}):
+                reserve("lite", later)
+            self.assertEqual(2, len(load_json(self.root / "capacity.json")["days"]))
+
     def test_optional_reserves_primary_and_rolls_at_pacific_midnight(self):
         reserve("lite", self.now)
         reserve("lite", self.now)

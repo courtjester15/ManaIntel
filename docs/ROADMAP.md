@@ -4,7 +4,28 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.37. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.38. Next milestone: 0.6 — dependable processing.**
+
+December 7–8 reliability continuation (0.5.38): [evidence and limits](RELIABILITY_REVIEW_2026-12-07.md).
+The weekly window had 0/4 usable initial attempts, 2/8 retries and 1/5 forced
+attempts; four forced attempts preserved old publications. No unexplained new
+empty extraction. Eight underlying failures involved provider 503s, including
+one hidden by the broad timing-repair category. The first FF542 saved-progress
+continuation saved a clip then hit another 503. Three subsequent production
+attempts also hit Lite 503s. No blind counter reset or unchanged repeat.
+The owner-requested changed-model continuation
+[48217501114](https://github.com/courtjester15/ManaIntel/actions/runs/48217501114)
+used four short repair calls plus extraction on the supported free-tier 3.6
+model and recovered two FF542 picks as needs_review. State `a2512b5`; existing
+repairs/history preserved, lifetime count five. Current 158 episodes/605 picks,
+80 complete, 75 needs_review, three failed. FF476's ordinary eligibility remains
+intact; FF539's saved six-pick correction remains protected.
+A regression exposed the optional run cap resetting per model. The fix makes
+one GitHub run's cap aggregate across models and Pacific days, including failed
+calls, while preserving daily limits/reserve/cooldowns and read-only preflight.
+No global model or prompt switch. Next: observe ordinary outcomes and broaden
+short-clip evidence before changing defaults; source-check FF542 completeness
+and BB678's two late links. R2 and the sustained reliability gate stay open.
 
 December 3 production workflow batch (0.5.37). A scheduled capacity deferral
 and a zero-selection run previously deployed to Pages after changing only
