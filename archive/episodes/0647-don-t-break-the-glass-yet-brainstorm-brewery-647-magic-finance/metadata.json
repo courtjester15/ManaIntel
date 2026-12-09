@@ -27,12 +27,12 @@
     "review_state": "not_applicable",
     "review_reason": null,
     "review_issues": [],
-    "pipeline_version": "0.5.37",
+    "pipeline_version": "0.5.39",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-08T06:45:53Z",
+    "processed_at": "2026-12-09T11:19:02Z",
     "history": [
       {
         "status": "detected",
@@ -65,18 +65,42 @@
       {
         "status": "failed",
         "timestamp": "2026-12-08T06:45:53Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-09T11:16:35Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-09T11:16:36Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-09T11:16:36Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-09T11:16:36Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-09T11:16:43Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-09T11:19:02Z"
       }
     ],
     "error": {
       "stage": "transcribing",
-      "message": "Gemini transcription chunk 2/4 failed after 6.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "message": "Gemini transcription chunk 3/4 failed after 18.9s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "category": "transient_provider",
       "synthetic": false,
       "retryable": true,
       "provider_wide": true,
-      "attempt": 1,
+      "attempt": 2,
       "max_attempts": 3,
-      "next_retry_at": "2026-12-08T12:45:53Z",
+      "next_retry_at": "2026-12-09T17:19:02Z",
       "quarantined": false
     },
     "transcription": null,
