@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.39",
-  "updated_at": "2026-12-09T17:56:57Z",
+  "updated_at": "2026-12-10T08:49:58Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -43464,6 +43464,30 @@
         {
           "status": "failed",
           "timestamp": "2026-12-09T11:19:02Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-10T08:49:43Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-10T08:49:43Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-10T08:49:44Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-10T08:49:44Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-10T08:49:54Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-10T08:49:58Z"
         }
       ],
       "title": "Don’t Break the Glass Yet! | Brainstorm Brewery #647 | Magic Finance",
@@ -43471,22 +43495,24 @@
       "published_at": "2025-05-09T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "pick_count": 0,
       "error": {
         "stage": "transcribing",
-        "message": "Gemini transcription chunk 3/4 failed after 18.9s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "message": "Gemini transcription chunk 3/4 failed after 3.3s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
         "category": "transient_provider",
         "synthetic": false,
         "retryable": true,
         "provider_wide": true,
-        "attempt": 2,
+        "attempt": 3,
         "max_attempts": 3,
-        "next_retry_at": "2026-12-09T17:19:02Z",
-        "quarantined": false
+        "next_retry_at": "2026-12-12T08:49:58Z",
+        "quarantined": false,
+        "recovery_mode": "periodic_provider",
+        "recovery_interval_hours": 48
       },
       "status": "failed",
-      "updated_at": "2026-12-09T11:19:02Z",
+      "updated_at": "2026-12-10T08:49:58Z",
       "output_directory": "episodes/0647-don-t-break-the-glass-yet-brainstorm-brewery-647-magic-finance"
     },
     "tag:soundcloud,2010:tracks/2088575925": {
