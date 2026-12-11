@@ -6,7 +6,7 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.39",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-11T10:13:37Z",
+    "generated_at": "2026-12-11T15:02:26Z",
     "latest_successful_run_at": "2026-12-09T04:47:44Z",
     "generated_from": "live-feed",
     "production_mode": true,
@@ -25,7 +25,7 @@
         "url": "https://www.mtgfastfinance.com/"
       }
     ],
-    "real_episode_count": 158,
+    "real_episode_count": 159,
     "real_pick_count": 607,
     "last_discovered_episode_date": "2026-12-04T06:00:00Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
@@ -33,16 +33,16 @@
     "review_workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/review.yml"
   },
   "counts": {
-    "episodes": 158,
+    "episodes": 159,
     "picks": 607,
     "needs_review": 76,
-    "failed": 2,
+    "failed": 3,
     "completed": 80
   },
   "status_counts": {
     "complete": 80,
     "needs_review": 76,
-    "failed": 2
+    "failed": 3
   },
   "latest_episode": {
     "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
@@ -9293,6 +9293,58 @@
         "quarantined": false,
         "recovery_mode": "periodic_provider",
         "recovery_interval_hours": 48
+      },
+      "human_reviewed": false,
+      "review_revision": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_note": null,
+      "synthetic": false
+    },
+    {
+      "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15662",
+      "episode_number": 646,
+      "title": "King of the Animals | Brainstorm Brewery #646 | Magic Finance",
+      "published_at": "2025-05-02T06:00:00Z",
+      "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_646_King_of_the_Animals.mp3",
+      "episode_url": "https://brainstormbrewery.com/king-of-the-animals-brainstorm-brewery-646-magic-finance/",
+      "duration_seconds": 3453,
+      "hosts": [
+        "Ryan",
+        "Corbin",
+        "Jason",
+        "Marcel"
+      ],
+      "description": "Corbin (@CHosler) and DJ (@CardgardenMTG) weigh in on the 100 humans versus 1 gorilla debate, secret lairs, and more. Check us out on Youtube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+      "source_id": "brainstorm-brewery",
+      "source_name": "Brainstorm Brewery",
+      "source_url": "https://brainstormbrewery.com/",
+      "extraction_profile": "brainstorm_brewery",
+      "processing_status": "failed",
+      "review_state": "not_applicable",
+      "review_reason": null,
+      "review_triage": null,
+      "pick_count": 0,
+      "directory": "episodes/0646-king-of-the-animals-brainstorm-brewery-646-magic-finance",
+      "outputs": {
+        "metadata": "episodes/0646-king-of-the-animals-brainstorm-brewery-646-magic-finance/metadata.json",
+        "summary_json": null,
+        "summary_markdown": null,
+        "effective_summary_json": null,
+        "effective_summary_markdown": null
+      },
+      "processed_at": "2026-12-11T15:02:26Z",
+      "error": {
+        "stage": "transcribing",
+        "message": "Gemini transcription chunk 1/4 failed after 3.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-11T21:02:26Z",
+        "quarantined": false
       },
       "human_reviewed": false,
       "review_revision": null,
