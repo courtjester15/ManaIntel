@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.39",
-  "updated_at": "2026-12-12T10:32:17Z",
+  "updated_at": "2026-12-12T14:48:10Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -43682,6 +43682,30 @@
         {
           "status": "failed",
           "timestamp": "2026-12-11T15:02:26Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-12T14:46:23Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-12T14:46:23Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-12T14:46:25Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-12T14:46:25Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-12T14:46:34Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-12T14:48:10Z"
         }
       ],
       "title": "King of the Animals | Brainstorm Brewery #646 | Magic Finance",
@@ -43689,22 +43713,22 @@
       "published_at": "2025-05-02T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "pick_count": 0,
       "error": {
         "stage": "transcribing",
-        "message": "Gemini transcription chunk 1/4 failed after 3.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "message": "Gemini transcription chunk 2/4 failed after 0.8s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
         "category": "transient_provider",
         "synthetic": false,
         "retryable": true,
         "provider_wide": true,
-        "attempt": 1,
+        "attempt": 2,
         "max_attempts": 3,
-        "next_retry_at": "2026-12-11T21:02:26Z",
+        "next_retry_at": "2026-12-12T20:48:10Z",
         "quarantined": false
       },
       "status": "failed",
-      "updated_at": "2026-12-11T15:02:26Z",
+      "updated_at": "2026-12-12T14:48:10Z",
       "output_directory": "episodes/0646-king-of-the-animals-brainstorm-brewery-646-magic-finance"
     }
   }
