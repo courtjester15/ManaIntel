@@ -6,8 +6,8 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.39",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-13T13:26:39Z",
-    "latest_successful_run_at": "2026-12-13T13:26:38Z",
+    "generated_at": "2026-12-13T19:08:21Z",
+    "latest_successful_run_at": "2026-12-13T19:08:21Z",
     "generated_from": "live-feed",
     "production_mode": true,
     "source": {
@@ -9022,17 +9022,24 @@
       "extraction_profile": "cards_to_watch",
       "processing_status": "needs_review",
       "review_state": "needs_review",
-      "review_reason": "Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+      "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
       "review_triage": {
         "priority": 0,
         "codes": [
-          "coverage"
+          "coverage",
+          "printing"
         ],
         "issues": [
           {
             "code": "coverage",
             "path": "extraction",
-            "reason": "Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+            "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+            "state": "unresolved"
+          },
+          {
+            "code": "printing",
+            "path": "extraction",
+            "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
             "state": "unresolved"
           }
         ]
@@ -9046,7 +9053,7 @@
         "effective_summary_json": null,
         "effective_summary_markdown": null
       },
-      "processed_at": "2026-11-29T07:25:55Z",
+      "processed_at": "2026-12-13T19:08:21Z",
       "error": null,
       "human_reviewed": false,
       "review_revision": null,

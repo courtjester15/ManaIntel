@@ -22,21 +22,27 @@
   "processing": {
     "status": "needs_review",
     "review_state": "needs_review",
-    "review_reason": "Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+    "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
     "review_issues": [
       {
         "code": "coverage",
         "path": "extraction",
-        "reason": "Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+        "state": "unresolved"
+      },
+      {
+        "code": "printing",
+        "path": "extraction",
+        "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
         "state": "unresolved"
       }
     ],
-    "pipeline_version": "0.5.36",
+    "pipeline_version": "0.5.39",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-11-29T07:25:55Z",
+    "processed_at": "2026-12-13T19:08:21Z",
     "history": [
       {
         "status": "detected",
@@ -137,6 +143,50 @@
       {
         "status": "needs_review",
         "timestamp": "2026-11-29T07:25:55Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-13T19:08:02Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-13T19:08:02Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-13T19:08:04Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-13T19:08:04Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-13T19:08:17Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-13T19:08:17Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-13T19:08:17Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-13T19:08:21Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-13T19:08:21Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-13T19:08:21Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-13T19:08:21Z"
       }
     ],
     "error": null,
@@ -306,7 +356,7 @@
     "extraction_usage": {
       "cache_tokens_details": null,
       "cached_content_token_count": null,
-      "candidates_token_count": 756,
+      "candidates_token_count": 760,
       "candidates_tokens_details": null,
       "prompt_token_count": 38179,
       "prompt_tokens_details": [
@@ -318,7 +368,7 @@
       "thoughts_token_count": null,
       "tool_use_prompt_token_count": null,
       "tool_use_prompt_tokens_details": null,
-      "total_token_count": 38935,
+      "total_token_count": 38939,
       "traffic_type": null
     }
   },
