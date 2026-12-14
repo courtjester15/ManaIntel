@@ -364,3 +364,9 @@ invalidate the saved review's expectation.
 ### Model-local cooldown and fallback
 
 Since 0.5.39, normal transcription, extraction and adaptive repair clips can move to a distinct configured fallback when the primary is cooling down. Each actual attempt still reserves capacity and consumes the shared optional-run allowance; repair fallbacks also consume the rescue-call allowance. Preflight skips an already-cooled model without sending a request. Explicit daily quota exhaustion and shared budget stops do not authorize another model attempt. If no model is available, stop without a call; preserve an observed original provider error when alternatives are also cooling down. Malformed-clock refinement, source-bound checkpoint reuse, permanent-error stops and all publication/source-quality gates remain in force. This control-flow repair does not change the configured model defaults.
+
+The main archive workflow sets `FFW_REPAIR_FALLBACK_MODEL` to Gemini 3.6 Flash
+from 0.5.40. This setting applies to adaptive timing-repair clips. If it is empty
+or matches the selected primary, the repair path uses the regular transcription
+fallback when distinct. Existing validated repair checkpoints remain reusable.
+Inspect the model and outcome in the per-call repair events during ordinary runs.

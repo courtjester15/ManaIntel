@@ -89,6 +89,8 @@ env:
   FFW_AI_PROVIDER: gemini
   FFW_TRANSCRIPTION_MODEL: ${{ inputs.ai_model || 'gemini-3.5-flash-lite' }}
   FFW_TRANSCRIPTION_FALLBACK_MODEL: gemini-3.5-flash-lite
+  # Use the distinct model only for validated, short adaptive repair clips.
+  FFW_REPAIR_FALLBACK_MODEL: gemini-3.6-flash
   # Production is intentionally Gemini free-tier only. The dormant OpenAI
   # adapter remains available for a future explicit, paid opt-in.
   FFW_TRANSCRIPTION_PROVIDER_FALLBACK: ""
@@ -174,6 +176,7 @@ jobs:
           echo "Provider: $FFW_AI_PROVIDER"
           echo "Transcription model: $FFW_TRANSCRIPTION_MODEL"
           echo "Transcription fallback model: $FFW_TRANSCRIPTION_FALLBACK_MODEL"
+          echo "Adaptive repair fallback model: $FFW_REPAIR_FALLBACK_MODEL"
           echo "Cross-provider transcription fallback: ${FFW_TRANSCRIPTION_PROVIDER_FALLBACK:-disabled}"
           echo "Audio chunk seconds: $FFW_AUDIO_CHUNK_SECONDS"
           echo "Extraction model: $FFW_EXTRACTION_MODEL"

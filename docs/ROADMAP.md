@@ -4,7 +4,7 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.39. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.40. Next milestone: 0.6 — dependable processing.**
 
 December 13 repair fallback pilot: test Flash Lite and Gemini 3.6 Flash on the
 same source-checked short repair clips from FF539 and BB678. The earlier
@@ -13,7 +13,21 @@ demonstrated availability on four clips without settling recommendation
 coverage. The pilot uses the production repair prompt and timing guards, at
 most four requests under existing capacity controls, and compares known card
 mentions and their timing windows. It persists only scores and accounting.
-Keep model routing conditional on results from both shows.
+[Pilot run 49204812452](https://github.com/courtjester15/ManaIntel/actions/runs/49204812452)
+spent four calls and persisted its scores. Both models returned two responses.
+3.6 passed both repair validations and all four name/time checks. Lite passed
+one repair validation, with two mentions outside their reference windows, and
+its BB678 response failed the repair timing/content guard. 3.6 calls took 23–36
+seconds versus 10–11 seconds for Lite. The sample measures short clips and four
+known mentions. It leaves episode completeness and outage recovery rates open.
+
+0.5.40 enables 3.6 for adaptive short repairs in the main archive workflow.
+Routine transcription, extraction and nightly cleanup retain their previous
+model routing. Existing repair checkpoints, request limits and review gates
+stay in use. Observe normal processing and count actual fallback use and the
+resulting episode outcomes. A retained FF542 model transcript continues beyond
+the published boundary and introduces Cool but Rude around 30:20. Verify the
+audio and its purchase context before treating it as an omitted recommendation.
 
 December 8 weekly-review and fallback fix (0.5.39). Pre-change diagnosis uses
 [186 attempts/1,194 calls](ERROR_TRENDS_2026-12-08.md): real 503 degradation is
@@ -501,9 +515,9 @@ One improvement batch is active at a time. Production defects interrupt this ord
 | ID | Priority | State | Next concrete result |
 | --- | --- | --- | --- |
 | R1 | Shipped | Complete | Read-only health-report CLI, [baseline](HEALTH_REPORT.md), and reports in processing-workflow summaries/artifacts. Source/version/configuration cohorts, separate experiment/retry denominators, deployment evidence and backlog. |
-| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 75 scoped assertions across both shows and an offline replay tool with shared-case comparisons. BB653's name has a narrow transcript-and-printing correction. Next: check BB678's two late clocks against source audio. |
+| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 75 scoped assertions across both shows. Next: audio-check FF542 after Mind Stone for a possible omitted pick and BB678's two remaining late starts. |
 | R3 | Shipped | Recovery clarity follow-up | Status distinguishes temporary provider outage, observed provider capacity refusal and local budget stops; shows remaining attempts and eligible-after/since times. Exhausted retries cannot promise scheduled recovery. |
-| R4 | Next | Offline comparison ready | November replay exposes uneven coverage and unresolved omissions or clocks. Next: expand independent R2 evidence before a bounded paired model/prompt comparison. |
+| R4 | Next | Repair fallback rollout | The December 13 paired pilot supports 3.6 for short adaptive clips. Observe ordinary fallback use and resulting episode outcomes before expanding routing. |
 | R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. The 0.5.37 production no-op persisted its journal and skipped Pages; watch the first ordinary scheduled equivalent. For historical work, inspect FF 495 and the bounded BB 663 review continuation before the older boundary cohort. |
 | 0.7 work | Partial delivery | Review workspace 0.5.27; prioritized queue 0.5.30 | Effective-evidence categories, source/issue/search filters, shared links and direct listening/correction actions. Human approvals excluded; mixed/unknown reasons retained. Next: visual/playback verification, then bounded source checks from the queue. |
 | Card history | Shipped in 0.5.25 | Implemented; browser visual QA pending | Pick history in card details groups verified identities across shows, preserving variants, uncertainty, speaker/price context and listening links. Summary links open history directly. Follow with Mentioned again/watchlist after visual verification and usage evidence. |

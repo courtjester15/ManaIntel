@@ -479,10 +479,15 @@ class GeminiTranscriber:
         retry_delay_seconds: float = 30.0,
         request_timeout_seconds: float = 180.0,
         checkpoint_root: Path | None = None,
+        *,
+        repair_fallback_model_name: str | None = None,
     ) -> None:
         self.model_name = model_name
         self.chunk_seconds = chunk_seconds
         self.fallback_model_name = fallback_model_name if fallback_model_name != model_name else None
+        self.repair_fallback_model_name = (
+            repair_fallback_model_name if repair_fallback_model_name != model_name else None
+        ) or self.fallback_model_name
         self.transient_retries = max(0, transient_retries)
         self.retry_delay_seconds = max(0.0, retry_delay_seconds)
         self.request_timeout_seconds = max(1.0, request_timeout_seconds)
@@ -506,6 +511,7 @@ class GeminiTranscriber:
     def _checkpoint_fingerprint(
         self, episode: EpisodeCandidate, audio_files: list[Path], prompt: str,
     ) -> str:
+        # Adaptive repair routing can change without discarding already validated clips.
         audio = []
         for path in audio_files:
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -777,12 +783,13 @@ class GeminiTranscriber:
         if split_planned and depth >= 2:
             raise GeminiMalformedJSONError("Repair clip still has material endpoint drift at maximum subdivision depth.")
         if not split_planned:
-            models = list(dict.fromkeys(filter(None, [self.model_name, self.fallback_model_name])))
+            fallback = self.repair_fallback_model_name
+            models = [self.model_name, fallback] if fallback else [self.model_name]
             last_error = None
             for model_index, model in enumerate(models):
                 if not _gemini_model_available(model):
                     continue
-                if self.model_health.skip(model, self.model_name, self.fallback_model_name, observe):
+                if self.model_health.skip(model, self.model_name, fallback, observe):
                     continue
                 if self._rescue_calls_remaining <= 0:
                     raise RuntimeError("Transcription split recovery call budget exhausted; retry resumes saved clips.")
@@ -1268,6 +1275,7 @@ def production_adapters(settings: Settings) -> tuple[Any, Any, Any, Any, Any]:
             settings.gemini_retry_delay_seconds,
             settings.gemini_request_timeout_seconds,
             settings.work_dir / "chunk-checkpoints",
+            repair_fallback_model_name=settings.repair_fallback_model,
         )
         transcriber = gemini_transcriber
         if provider_fallback == "openai" and os.getenv("OPENAI_API_KEY"):

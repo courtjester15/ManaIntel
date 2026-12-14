@@ -4,8 +4,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-VERSION = "0.5.39"
-PIPELINE_VERSION = "0.5.39"
+VERSION = "0.5.40"
+PIPELINE_VERSION = "0.5.40"
 SCHEMA_VERSION = "1.1.0"
 TRANSCRIPTION_PROMPT_VERSION = "source-recommendations-v2-hybrid-boundaries"
 PROMPT_VERSION = "source-recommendations-v5-evidence-guards"
@@ -60,6 +60,7 @@ class Settings:
     targeted_verification_enabled: bool = True
     targeted_verification_max_picks: int = 2
     repository_url: str = "https://github.com/courtjester15/ManaIntel"
+    repair_fallback_model: str | None = None
 
     @classmethod
     def load(cls, root: Path | None = None) -> "Settings":
@@ -107,4 +108,5 @@ class Settings:
             targeted_verification_enabled=os.getenv("FFW_TARGETED_VERIFICATION_ENABLED", "true").strip().lower() not in {"0", "false", "no", "off"},
             targeted_verification_max_picks=max(0, int(os.getenv("FFW_TARGETED_VERIFICATION_MAX_PICKS", "2"))),
             repository_url=os.getenv("FFW_REPOSITORY_URL", "https://github.com/courtjester15/ManaIntel"),
+            repair_fallback_model=os.getenv("FFW_REPAIR_FALLBACK_MODEL") or None,
         )

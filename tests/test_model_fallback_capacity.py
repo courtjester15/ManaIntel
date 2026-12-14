@@ -6,7 +6,8 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from ffw.capacity import CapacityStopped, record_failure, reserve
-from ffw.production import GeminiExtractor, GeminiTranscriber
+from ffw.config import Settings
+from ffw.production import GeminiExtractor, GeminiTranscriber, production_adapters
 from ffw.utils import load_json
 from tests.test_reliability import candidate
 from tests.workspace import workspace_temp
@@ -46,6 +47,28 @@ class ModelFallbackCapacityTests(unittest.TestCase):
                 raise error
             return SimpleNamespace(text=json.dumps(self.payload), usage_metadata=None)
         return SimpleNamespace(models=SimpleNamespace(generate_content=Mock(side_effect=generate)))
+
+    def test_configured_repair_fallback_routes_only_adaptive_clips_and_keeps_checkpoints(self):
+        episode = candidate()
+        audio = self.root / "clip.mp3"
+        audio.write_bytes(b"source")
+        with self.environment("repair-routing", FFW_TRANSCRIPTION_MODEL="primary",
+                              FFW_TRANSCRIPTION_FALLBACK_MODEL="primary",
+                              FFW_EXTRACTION_MODEL="primary", FFW_EXTRACTION_FALLBACK_MODEL="primary",
+                              FFW_REPAIR_FALLBACK_MODEL="repair-fallback", FFW_AI_PROVIDER="gemini"):
+            settings = Settings.load(self.root)
+            _, _, _, adapter, extractor = production_adapters(settings)
+            original = GeminiTranscriber("primary", settings.audio_chunk_seconds)
+            self.assertIsNone(adapter.fallback_model_name)
+            self.assertIsNone(extractor.fallback_model_name)
+            fingerprint = adapter._checkpoint_fingerprint(episode, [audio], "prompt")
+            self.assertEqual(original._checkpoint_fingerprint(episode, [audio], "prompt"), fingerprint)
+            client = self.client(RuntimeError("503 UNAVAILABLE"))
+            args = (client, self.sdk, episode, audio, 10, fingerprint, 0, Mock())
+            self.assertEqual("repair-fallback", adapter._repair_clip(*args)[1])
+            self.assertEqual("repair-fallback", adapter._repair_clip(*args)[1])
+            self.assertEqual(["primary", "repair-fallback"],
+                             [call.kwargs["model"] for call in client.models.generate_content.call_args_list])
 
     def test_503_uses_distinct_fallback_once_and_keeps_cooldown_and_checkpoint(self):
         for kind in ("transcription", "extraction", "repair"):
