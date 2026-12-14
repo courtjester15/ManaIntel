@@ -7,13 +7,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 
 from ffw.models import EpisodeCandidate, utc_now
 from ffw.production import GeminiExtractor, GeminiTranscriber
 from ffw.utils import atomic_write_json, load_json
 from ffw.audit import safe_message
-from ffw.capacity import reserve
+from ffw.capacity import CapacityStopped, is_daily_quota_error, reserve
 from ffw.extraction_quality import assess_extraction_quality, QUALITY_INSTRUCTIONS
 
 
@@ -42,6 +43,13 @@ FF = "mtg-fast-finance"
 BB = "brainstorm-brewery"
 SOURCE_CLIPS = ((FF, 539, 1360, 225), (FF, 504, 1350, 450),
                 (BB, 678, 1350, 450), (FF, 507, 720, 225))
+# Audio windows and expected mention bounds from the November 26 source audit.
+REPAIR_CLIPS = (
+    (FF, 539, 890, 225, (("Divining Top", 30, 37), ("Esper Sentinel", 30, 37),
+                        ("Odds and Ends", 156, 165))),
+    (BB, 678, 3040, 205, (("Ulamog the Defiler", 14, 19),)),
+)
+REQUEST_CAPS = {"source": 8, "extraction": 10, "repair": 2 * len(REPAIR_CLIPS)}
 INDEPENDENT_CLIPS = ((FF, 538, 1495, 95), (BB, 678, 3040, 390),
                      (FF, 539, 890, 490), (BB, 651, 1510, 240))
 CASES = (("mtg-fast-finance", 539), ("mtg-fast-finance", 537),
@@ -75,14 +83,18 @@ def retained(root, source, number):
     return matches[0]
 
 
+def download_clip(episode, audio, start, duration):
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(start),
+        "-i", episode["audio_url"], "-t", str(duration), "-vn", "-ac", "1", "-ar", "16000",
+        "-b:a", "32k", str(audio)], check=True, timeout=180)
+
+
 def source_clip(asr, model_name, episode, output, start, duration):
     import numpy as np
 
     number = episode["episode_number"]
     audio = output.parent / f"clip-{number}.mp3"
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(start),
-        "-i", episode["audio_url"], "-t", str(duration), "-vn", "-ac", "1", "-ar", "16000",
-        "-b:a", "32k", str(audio)], check=True, timeout=180)
+    download_clip(episode, audio, start, duration)
     # Pass PCM directly to avoid PyAV decoder version coupling.
     pcm = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(audio),
         "-f", "f32le", "-ac", "1", "-ar", "16000", "pipe:1"], timeout=90)
@@ -120,16 +132,89 @@ def independent(output, clips=INDEPENDENT_CLIPS):
         source_clip(model, "small.en", episode, output, start, duration)
 
 
+def repair_anchor_scores(segments, anchors):
+    def words(parts):
+        return " ".join(re.findall(r"[a-z0-9]+", " ".join(s["text"] for s in parts).casefold()))
+
+    full = f" {words(segments)} "
+    scores = []
+    for name, start, end in anchors:
+        near = words(s for s in segments if s["end"] >= start - 5 and s["start"] <= end + 5)
+        needle = f" {name.casefold()} "
+        scores.append({"anchor": name, "present": needle in full, "near_source_window": needle in f" {near} "})
+    return scores
+
+
+def compare_repairs(output, journal, observe):
+    from google import genai
+    from google.genai import types
+
+    episodes = load_json(Path("archive/index.json"))["episodes"]
+    clips = []
+    for source, number, start, duration, anchors in REPAIR_CLIPS:
+        episode, = (e for e in episodes if e["episode_number"] == number and e["source_id"] == source)
+        audio = output.parent / f"repair-{number}.mp3"
+        download_clip(episode, audio, start, duration)
+        clips.append((candidate(episode), start, duration, anchors, audio))
+
+    # Depth 2 evaluates one original short clip with the production repair prompt
+    # and validation. It rules out spending additional calls on split retries.
+    unavailable = set()
+    with genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(
+            timeout=180_000, retry_options={"attempts": 1})) as client:
+        for ep, start, duration, anchors, audio in clips:
+            for model in MODELS:
+                result = {"source_id": ep.source_id, "episode": ep.episode_number, "episode_guid": ep.guid,
+                          "clip_start": start, "clip_duration": duration, "model": model}
+                journal["results"].append(result)
+                if model in unavailable:
+                    result["outcome"] = "skipped_after_provider_failure"
+                    continue
+
+                def observe_clip(event, **details):
+                    observe(event, episode=ep.episode_number, clip_start=start, **details)
+                    if event == "repair_timing_rejected":
+                        result["rejected"] = True
+
+                worker = GeminiTranscriber(model, duration)
+                first_call = len(journal["calls"])
+                try:
+                    reserve(model, check_only=True)
+                    payload, _ = worker._repair_clip(client, types, ep, audio, duration, audio.stem, 2, observe_clip)
+                except CapacityStopped as exc:
+                    result.update(outcome="capacity_stop", scope=exc.scope)
+                    if exc.scope != "model":
+                        return
+                    unavailable.add(model)
+                except Exception as exc:
+                    calls = journal["calls"][first_call:]
+                    provider_failure = any(c.get("http_status") or c.get("exception_class") in {
+                        "ReadTimeout", "ConnectTimeout", "ConnectError"} for c in calls)
+                    result.update(outcome="provider_failure" if provider_failure else "invalid_response",
+                                  exception_class=type(exc).__name__)
+                    if not calls:
+                        raise
+                    if is_daily_quota_error(exc):
+                        return
+                    if provider_failure:
+                        unavailable.add(model)
+                else:
+                    result.update(outcome="validated", segment_count=len(payload["segments"]),
+                                  last_segment_end=payload["segments"][-1]["end"],
+                                  anchors=repair_anchor_scores(payload["segments"], anchors))
+
+
 def run(phase, root, output):
     output.mkdir(parents=True, exist_ok=True)
     journal = {"kind": "bounded_quality_evaluation", "phase": phase, "started_at": utc_now(),
                "run_id": os.getenv("GITHUB_RUN_ID", "local"), "calls": [], "results": [],
                "notice": "Machine source checks and scoped comparisons; not human approval or full-episode certification."}
-    cap = 8 if phase == "source" else 10
+    cap = REQUEST_CAPS[phase]
     def observe(event, **details):
         if event == "model_call":
             journal["calls"].append({k: details.get(k) for k in
-                ("model", "outcome", "request_seconds", "finish_reason")})
+                ("model", "outcome", "request_seconds", "finish_reason", "http_status",
+                 "exception_class", "episode", "clip_start")})
     def save():
         journal["finished_at"] = utc_now()
         atomic_write_json(output / "journal.json", journal)
@@ -140,7 +225,9 @@ def run(phase, root, output):
             if len(journal["calls"]) >= cap:
                 raise RuntimeError("Evaluation aggregate call cap reached")
             reserve(model, check_only=True)
-        if phase == "source":
+        if phase == "repair":
+            compare_repairs(output, journal, observe)
+        elif phase == "source":
             from faster_whisper import WhisperModel
             asr = WhisperModel("tiny.en", device="cpu", compute_type="int8", download_root=".ffw-work/asr-models")
             index = load_json(Path("archive/index.json"))
@@ -194,7 +281,7 @@ def run(phase, root, output):
                         break
         journal["status"] = "finished"
     except Exception as exc:
-        journal.update(status="failed", error=safe_message(exc))
+        journal.update(status="failed", error=type(exc).__name__ if phase == "repair" else safe_message(exc))
         raise
     finally:
         save()
@@ -202,7 +289,7 @@ def run(phase, root, output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("source", "extraction", "independent"), required=True)
+    parser.add_argument("--phase", choices=(*REQUEST_CAPS, "independent"), required=True)
     parser.add_argument("--retained", type=Path, default=Path(".ffw-work/quality-retained"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--clip", nargs=4, metavar=("SOURCE", "EPISODE", "START", "DURATION"),
@@ -229,7 +316,7 @@ def main(argv=None):
         except ValueError as exc:
             parser.error(str(exc))
     else:
-        with request_cap(8 if args.phase == "source" else 10):
+        with request_cap(REQUEST_CAPS[args.phase]):
             run(args.phase, args.retained, args.output or Path(".ffw-work/quality/reports"))
 
 

@@ -6,6 +6,15 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.39. Next milestone: 0.6 — dependable processing.**
 
+December 13 repair fallback pilot: test Flash Lite and Gemini 3.6 Flash on the
+same source-checked short repair clips from FF539 and BB678. The earlier
+comparison stopped after one 3.6 timeout, and FF542's December recovery
+demonstrated availability on four clips without settling recommendation
+coverage. The pilot uses the production repair prompt and timing guards, at
+most four requests under existing capacity controls, and compares known card
+mentions and their timing windows. It persists only scores and accounting.
+Keep model routing conditional on results from both shows.
+
 December 8 weekly-review and fallback fix (0.5.39). Pre-change diagnosis uses
 [186 attempts/1,194 calls](ERROR_TRENDS_2026-12-08.md): real 503 degradation is
 separate from stricter review labels. The Monday 23:00 review now requires

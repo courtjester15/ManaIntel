@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import patch, Mock
 from ffw.capacity import CapacityStopped
 from tests.workspace import workspace_temp
-from tools.quality_comparison import BB, FF, main, request_cap
+from tools.quality_comparison import BB, FF, main, repair_anchor_scores, request_cap
 
 
 class QualityBudgetTests(unittest.TestCase):
@@ -29,6 +29,21 @@ class QualityBudgetTests(unittest.TestCase):
                 with self.assertRaisesRegex(CapacityStopped, "daily"):
                     capacity.reserve("lite")
                 self.assertEqual("ticket", capacity.reserve("lite"))
+
+
+class RepairAnchorTests(unittest.TestCase):
+    def test_names_split_across_segments_and_late_mentions_score_separately(self):
+        segments = [
+            {"start": 30, "end": 32, "text": "Esper"},
+            {"start": 32, "end": 34, "text": "Sentinel, another pick"},
+            {"start": 90, "end": 92, "text": "Odds and Ends"},
+        ]
+        self.assertEqual([
+            {"anchor": "Esper Sentinel", "present": True, "near_source_window": True},
+            {"anchor": "Odds and Ends", "present": True, "near_source_window": False},
+            {"anchor": "Divining Top", "present": False, "near_source_window": False},
+        ], repair_anchor_scores(segments, [("Esper Sentinel", 30, 37), ("Odds and Ends", 20, 30),
+                                            ("Divining Top", 30, 37)]))
 
 
 class IndependentClipTests(unittest.TestCase):
