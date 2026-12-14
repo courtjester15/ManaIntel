@@ -1,0 +1,138 @@
+{
+  "kind": "bounded_quality_evaluation",
+  "phase": "repair",
+  "started_at": "2026-12-14T03:22:44Z",
+  "run_id": "49204812452",
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "success",
+      "request_seconds": 10.014,
+      "finish_reason": "STOP",
+      "http_status": null,
+      "exception_class": null,
+      "episode": 539,
+      "clip_start": 890
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "outcome": "success",
+      "request_seconds": 36.119,
+      "finish_reason": "STOP",
+      "http_status": null,
+      "exception_class": null,
+      "episode": 539,
+      "clip_start": 890
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "success",
+      "request_seconds": 11.077,
+      "finish_reason": "STOP",
+      "http_status": null,
+      "exception_class": null,
+      "episode": 678,
+      "clip_start": 3040
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "outcome": "success",
+      "request_seconds": 22.74,
+      "finish_reason": "STOP",
+      "http_status": null,
+      "exception_class": null,
+      "episode": 678,
+      "clip_start": 3040
+    }
+  ],
+  "results": [
+    {
+      "source_id": "mtg-fast-finance",
+      "episode": 539,
+      "episode_guid": "tag:soundcloud,2010:tracks/2436385896",
+      "clip_start": 890,
+      "clip_duration": 225,
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "validated",
+      "segment_count": 58,
+      "last_segment_end": 224.91,
+      "anchors": [
+        {
+          "anchor": "Divining Top",
+          "present": true,
+          "near_source_window": false
+        },
+        {
+          "anchor": "Esper Sentinel",
+          "present": true,
+          "near_source_window": false
+        },
+        {
+          "anchor": "Odds and Ends",
+          "present": true,
+          "near_source_window": true
+        }
+      ]
+    },
+    {
+      "source_id": "mtg-fast-finance",
+      "episode": 539,
+      "episode_guid": "tag:soundcloud,2010:tracks/2436385896",
+      "clip_start": 890,
+      "clip_duration": 225,
+      "model": "gemini-3.6-flash",
+      "outcome": "validated",
+      "segment_count": 44,
+      "last_segment_end": 225.0,
+      "anchors": [
+        {
+          "anchor": "Divining Top",
+          "present": true,
+          "near_source_window": true
+        },
+        {
+          "anchor": "Esper Sentinel",
+          "present": true,
+          "near_source_window": true
+        },
+        {
+          "anchor": "Odds and Ends",
+          "present": true,
+          "near_source_window": true
+        }
+      ]
+    },
+    {
+      "source_id": "brainstorm-brewery",
+      "episode": 678,
+      "episode_guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15751",
+      "clip_start": 3040,
+      "clip_duration": 205,
+      "model": "gemini-3.5-flash-lite",
+      "rejected": true,
+      "outcome": "invalid_response",
+      "exception_class": "GeminiMalformedJSONError"
+    },
+    {
+      "source_id": "brainstorm-brewery",
+      "episode": 678,
+      "episode_guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15751",
+      "clip_start": 3040,
+      "clip_duration": 205,
+      "model": "gemini-3.6-flash",
+      "outcome": "validated",
+      "segment_count": 22,
+      "last_segment_end": 200.5,
+      "anchors": [
+        {
+          "anchor": "Ulamog the Defiler",
+          "present": true,
+          "near_source_window": true
+        }
+      ]
+    }
+  ],
+  "notice": "Machine source checks and scoped comparisons; not human approval or full-episode certification.",
+  "status": "finished",
+  "finished_at": "2026-12-14T03:24:09Z"
+}
