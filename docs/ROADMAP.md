@@ -29,6 +29,15 @@ resulting episode outcomes. A retained FF542 model transcript continues beyond
 the published boundary and introduces Cool but Rude around 30:20. Verify the
 audio and its purchase context before treating it as an omitted recommendation.
 
+0.5.40 closeout: implementation `46bbe1f` passed 328 Python tests, 11 review
+journeys, committed-archive preflight, validation, staged fidelity and
+[Pages deployment](https://github.com/courtjester15/ManaIntel/actions/runs/49205279340).
+All 75 scoped evaluation assertions passed. Served verification at 22:27 EST
+matched all three catalogs (160 episodes, 613 picks, zero findings). The pilot
+persisted four requests and the release ran deploy-only. The production fallback
+encountered no live episode work during rollout. Next: observe its first use in
+ordinary processing and independently check the FF542 and BB678 source windows.
+
 December 8 weekly-review and fallback fix (0.5.39). Pre-change diagnosis uses
 [186 attempts/1,194 calls](ERROR_TRENDS_2026-12-08.md): real 503 degradation is
 separate from stricter review labels. The Monday 23:00 review now requires
