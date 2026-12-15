@@ -4,7 +4,24 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.40. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.41. Next milestone: 0.6 — dependable processing.**
+
+December 14 weekly analysis and target-validation guard (0.5.41):
+[comparison and evidence](RELIABILITY_REVIEW_2026-12-14.md). Last/prior week:
+3/17 versus 3/18 new usable results, 12 versus 11 failed attempts, and Lite
+503s 12/39 versus 9/69 (30-day 38/326). All twelve current episode failures
+were transcription 503s; three retained publications are not new extractions.
+A separate BB730 six-pick extraction was lost to downstream target validation
+before its later successful re-extraction. Price-target shape/source wording
+now validates before publication using the same archive contract. Invalid
+candidates remain private for review, do not get successful state, and cannot
+blindly retry; forced replacements preserve existing source bytes. Unknown
+numeric bounds remain allowed when raw source wording exists. No price guesses,
+source approvals, model/budget changes or live recovery calls. Seventy-five
+scoped assertions pass. Next: deployment verification, ordinary fallback-use
+observation and independent FF542/BB678 source checks. One media-install job
+also hit an external Ubuntu repository 403 before episode processing; track
+separately if repeated. R2 remains open.
 
 December 13 repair fallback pilot: test Flash Lite and Gemini 3.6 Flash on the
 same source-checked short repair clips from FF539 and BB678. The earlier

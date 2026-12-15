@@ -25,7 +25,7 @@ from .utils import atomic_write_json, atomic_write_text, episode_slug, load_json
 from .verification import GeminiPickVerifier
 from .review_issues import collect_review_issues, published_version_regression
 from .extraction_quality import assess_extraction_quality, classify_issue_severity
-from .validation import validate_archive
+from .validation import target_issues, validate_archive
 from .recovery import renew_provider_outage
 
 PERMANENT_PROVIDER_ERROR_PATTERNS = (
@@ -943,6 +943,10 @@ class Pipeline:
             key = recommendation_key(pick)
             if pick.get("id") in identities or key in recommendations:
                 raise ValueError("Duplicate recommendation identity in extraction; manual review required. Rejected candidate retained privately.")
+            for target_name in ("entry_target", "exit_target"):
+                defects = target_issues(pick.get(target_name), target_name)
+                if defects:
+                    raise ValueError(defects[0][1] + " Manual review required. Rejected candidate retained privately.")
             identities.add(pick.get("id"))
             recommendations.add(key)
             if not pick.get("card") or not pick.get("recommendation"):

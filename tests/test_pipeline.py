@@ -109,6 +109,41 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(first, repeat)
         self.assertNotEqual(first, changed)
 
+    def test_invalid_targets_cannot_publish_or_consume_blind_retries(self):
+        from copy import deepcopy
+        from unittest.mock import patch
+        from ffw.archive import rebuild_catalog
+        from ffw.pipeline import classify_failure
+        for forced in (False, True):
+            for target in ({"raw": None, "currency": "USD", "minimum": 5, "maximum": 5}, "five dollars"):
+                with self.subTest(forced=forced, target=target):
+                    root = workspace_temp(self)
+                    settings = Settings(root, root / "archive", root / "state/episodes.json", root / ".ffw-work")
+                    pipeline = Pipeline.mock(settings)
+                    candidate = pipeline.feed.episodes()[0]
+                    if forced:
+                        pipeline.process_episode(candidate, force=True)
+                    files = list(settings.archive_dir.glob("episodes/*/summary.json"))
+                    before = files[0].read_bytes() if forced else None
+                    original = pipeline.extractor.extract
+                    def invalid(item, transcript):
+                        result = deepcopy(original(item, transcript))
+                        result["recommendations"][0]["exit_target"] = target
+                        return result
+                    with patch.object(pipeline.extractor, "extract", side_effect=invalid):
+                        result = pipeline.process_episode(candidate, force=True)
+                    self.assertEqual("failed", result.status)
+                    self.assertFalse(classify_failure(result.message)[1])
+                    rejected = list((settings.work_dir / "reprocess-reports").glob("*.rejected.json"))
+                    self.assertEqual(1, len(rejected))
+                    self.assertEqual(target, load_json(rejected[0])["recommendations"][0]["exit_target"])
+                    if forced:
+                        self.assertEqual(before, files[0].read_bytes())
+                    else:
+                        self.assertFalse(list(settings.archive_dir.glob("episodes/*/summary.json")))
+                    rebuild_catalog(settings.archive_dir)
+                    self.assertEqual([], validate_archive(settings.archive_dir, settings.state_file))
+
     def test_duplicate_candidate_is_retained_and_cannot_publish_or_erase_baseline(self):
         from copy import deepcopy
         from unittest.mock import patch

@@ -12,6 +12,21 @@ from .utils import load_json, recommendation_key, stable_pick_id
 from .publication import catalog_findings, expected_publication
 
 
+def target_issues(target: Any, name: str) -> list[tuple[str, str]]:
+    """Source wording is required for every non-null price target."""
+    if target is None:
+        return []
+    if not isinstance(target, dict):
+        return [("malformed_target", f"{name} must be an object or null.")]
+    issues = []
+    raw = target.get("raw")
+    if not isinstance(raw, str) or not raw.strip():
+        issues.append(("target_without_source_text", f"{name} requires raw source wording."))
+    if set(target) != {"raw", "currency", "minimum", "maximum"}:
+        issues.append(("malformed_target", f"{name} has unexpected fields."))
+    return issues
+
+
 @dataclass(frozen=True)
 class ValidationIssue:
     severity: str
@@ -137,10 +152,8 @@ def validate_archive(
                 issues.append(ValidationIssue("error", "invalid_timestamp", pick_path, f"Invalid timestamp: {timestamp}"))
             for target_name in ("entry_target", "exit_target"):
                 target = pick.get(target_name)
-                if target is not None and not target.get("raw"):
-                    issues.append(ValidationIssue("error", "target_without_source_text", pick_path, f"{target_name} requires raw source wording."))
-                if target is not None and set(target) != {"raw", "currency", "minimum", "maximum"}:
-                    issues.append(ValidationIssue("error", "malformed_target", pick_path, f"{target_name} has unexpected fields."))
+                for code, message in target_issues(target, target_name):
+                    issues.append(ValidationIssue("error", code, pick_path, message))
             certainty = pick.get("printing_certainty")
             if certainty not in {None, "confirmed", "likely", "ambiguous"}:
                 issues.append(ValidationIssue("error", "invalid_printing_certainty", pick_path, f"Invalid printing certainty: {certainty}"))
