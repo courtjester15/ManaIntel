@@ -23,6 +23,21 @@ observation and independent FF542/BB678 source checks. One media-install job
 also hit an external Ubuntu repository 403 before episode processing; track
 separately if repeated. R2 remains open.
 
+0.5.41 closeout: implementation `cceda0b`;
+[production 49460990879](https://github.com/courtjester15/ManaIntel/actions/runs/49460990879)
+passed all 330 Python tests, 11 review journeys, committed-archive preflight,
+validation, staged fidelity and Pages. All 75 scoped assertions pass. Served
+verification at December 15 04:13 UTC matched all three catalogs: 160 episodes,
+613 picks, 81 complete, 76 needs_review, three failed and zero findings. The
+watcher's transient GitHub connection error was checked separately; both jobs
+and the overall run finished successfully. No episode attempts, provider calls,
+price/source corrections or approvals in this pass. The contract is enforced
+before publication without weakening downstream validation. Raw rejected
+candidates remain under existing private retention. Cleanup preview/apply
+reclaimed nothing and incident evidence stays protected. Next: observe ordinary
+repair fallback use and guard outcomes, independently check FF542/BB678, and
+track repeated media-repository failures. No owner decision required; R2 open.
+
 December 13 repair fallback pilot: test Flash Lite and Gemini 3.6 Flash on the
 same source-checked short repair clips from FF539 and BB678. The earlier
 comparison stopped after one 3.6 timeout, and FF542's December recovery

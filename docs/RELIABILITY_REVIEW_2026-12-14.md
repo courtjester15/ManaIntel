@@ -1,6 +1,6 @@
 # December 14 weekly reliability review
 
-Analysis cutoff December 15 04:04:38 UTC (December 14, 23:04 EST). Applied publication/source-review workflows. No inference calls or source approvals in this pass.
+Analysis cutoff December 15 04:04:38 UTC (December 14, 23:04 EST). Applied publication/source-review workflows. Attempt/request counts refer to episode journals; separate quality-pilot accounting is excluded. No inference calls or source approvals in this pass.
 
 ## Pre-change comparison
 
@@ -40,3 +40,19 @@ All 75 scoped assertions pass. FF539's six-pick saved correction and unknown spe
 Current production baseline is 160 episodes, 613 picks, 81 complete, 76 needs_review and three failed. The fix changes no published recommendations or reviews, and performs no recovery attempt. Local targeted pipeline/archive tests and live archive validation pass; 75 scoped assertions pass. The full local suite's three child-Git checks hit the known GIT_CONFIG_VALUE_0 desktop issue and pass separately. Production verification is recorded in the roadmap closeout.
 
 Next: observe the first actual adaptive-fallback use, independently check the FF542/BB678 windows, and investigate repeated media-install repository failures if they continue. Preserve ordinary recovery cooldowns and lifetime counters. No model expansion, quota increase, new account or owner decision is warranted. R2 and sustained 0.6 reliability remain open.
+
+
+0.5.41 closeout: implementation `cceda0b`;
+[production 49460990879](https://github.com/courtjester15/ManaIntel/actions/runs/49460990879)
+passed all 330 Python tests, 11 review journeys, committed-archive preflight,
+validation, staged fidelity and Pages. All 75 scoped assertions pass. Served
+verification at December 15 04:13 UTC matched all three catalogs: 160 episodes,
+613 picks, 81 complete, 76 needs_review, three failed and zero findings. The
+watcher's transient GitHub connection error was checked separately; both jobs
+and the overall run finished successfully. No episode attempts, provider calls,
+price/source corrections or approvals in this pass. The contract is enforced
+before publication without weakening downstream validation. Raw rejected
+candidates remain under existing private retention. Cleanup preview/apply
+reclaimed nothing and incident evidence stays protected. Next: observe ordinary
+repair fallback use and guard outcomes, independently check FF542/BB678, and
+track repeated media-repository failures. No owner decision required; R2 open.
