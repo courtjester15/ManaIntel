@@ -23,8 +23,8 @@
     "extraction_profile": "brainstorm_brewery"
   },
   "processing": {
-    "status": "failed",
-    "review_state": "not_applicable",
+    "status": "complete",
+    "review_state": "approved",
     "review_reason": null,
     "review_issues": [],
     "pipeline_version": "0.5.41",
@@ -32,7 +32,7 @@
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-15T14:58:47Z",
+    "processed_at": "2026-12-17T23:39:22Z",
     "history": [
       {
         "status": "detected",
@@ -161,28 +161,217 @@
       {
         "status": "failed",
         "timestamp": "2026-12-15T14:58:47Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-17T23:37:37Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-17T23:37:37Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-17T23:37:38Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-17T23:37:38Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-17T23:37:43Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-17T23:39:17Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-17T23:39:17Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-17T23:39:22Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-17T23:39:22Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-17T23:39:22Z"
+      },
+      {
+        "status": "complete",
+        "timestamp": "2026-12-17T23:39:22Z"
       }
     ],
-    "error": {
-      "stage": "transcribing",
-      "message": "Gemini transcription chunk 3/4 failed after 2.5s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 5,
-      "max_attempts": 3,
-      "next_retry_at": "2026-12-17T14:58:47Z",
-      "quarantined": false,
-      "recovery_mode": "periodic_provider",
-      "recovery_interval_hours": 48
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 4,
+      "duration_seconds": 2896,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 32.222,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 14859,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22699,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 37558,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 118.825,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 180
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 20354
+              }
+            ],
+            "cached_content_token_count": 20534,
+            "candidates_token_count": 21322,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22700,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 44022,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 29.885,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 14398,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22700,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 37098,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 196,
+          "request_seconds": 8.02,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 3635,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 5092,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 4892
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 8727,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 3,
+      "audio_dispositions": []
     },
-    "transcription": null,
-    "extraction_usage": null
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1316,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 17454,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 17454
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 18770,
+      "traffic_type": null
+    }
   },
   "outputs": {
     "metadata": "episodes/0647-don-t-break-the-glass-yet-brainstorm-brewery-647-magic-finance/metadata.json",
-    "summary_json": null,
-    "summary_markdown": null
+    "summary_json": "episodes/0647-don-t-break-the-glass-yet-brainstorm-brewery-647-magic-finance/summary.json",
+    "summary_markdown": "episodes/0647-don-t-break-the-glass-yet-brainstorm-brewery-647-magic-finance/summary.md"
   }
 }
