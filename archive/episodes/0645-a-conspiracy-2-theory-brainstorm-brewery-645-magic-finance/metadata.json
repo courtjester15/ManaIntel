@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15659",
+    "episode_number": 645,
+    "title": "A Conspiracy 2 Theory | Brainstorm Brewery #645 | Magic Finance",
+    "published_at": "2025-04-25T06:00:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3",
+    "episode_url": "https://brainstormbrewery.com/a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance/",
+    "duration_seconds": 3527,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Corbin (@CHosler), Cass (@devotedDruid), DJ (@CardgardenMTG), and Jason (@jasonEAlt) talk about the only real currency, hot takes on what magic is and more. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.41",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-17T05:50:00Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-17T05:49:45Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-17T05:49:45Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-17T05:49:56Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-17T05:50:00Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 1/4 failed after 3.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-17T11:50:00Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0645-a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
