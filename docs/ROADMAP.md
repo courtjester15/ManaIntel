@@ -9,7 +9,13 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 0.5.42 publishes historical picks as static HTML for both shows, with
 per-show JSON and a dataset guide generated from the dashboard catalogs.
 The Picks view can copy filtered, sorted rows with spreadsheet columns.
-Verify served exports with `python -m ffw.pick_exports --url https://courtjester15.github.io/ManaIntel/`.
+Release `3ede23d` passed tests, review journeys, catalog fidelity and
+[Pages deployment](https://github.com/courtjester15/ManaIntel/actions/runs/50223638078).
+Served HTTP checks verified 617 picks from 162 episodes (297 MTG Fast Finance,
+320 Brainstorm Brewery), all export files, and both clipboard scripts. The
+network viewer truncated its default response for the combined page. A request
+accepting gzip returned the full page, which matched after removing the
+viewer's injected styles. This release ran deploy-only.
 Next: resume R2's independent source checks.
 
 December 14 weekly analysis and target-validation guard (0.5.41):
