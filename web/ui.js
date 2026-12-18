@@ -10,7 +10,19 @@ window.ManaUI = {
       return decoder.value;
     });
   },
-  async copyText(button, value, successLabel, fallback) {
+  async copyText(button, value, successLabel, fallback, html) {
+    if (html && navigator.clipboard?.write && typeof ClipboardItem === "function") {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/plain": new Blob([value], { type: "text/plain" }),
+          "text/html": new Blob([html], { type: "text/html" }),
+        })]);
+        button.textContent = successLabel;
+        return;
+      } catch {
+        // Try plain text if the clipboard blocks rich content.
+      }
+    }
     try {
       await navigator.clipboard.writeText(value);
       button.textContent = successLabel;

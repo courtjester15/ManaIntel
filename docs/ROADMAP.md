@@ -4,7 +4,13 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.41. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.42. Next milestone: 0.6 — dependable processing.**
+
+0.5.42 publishes historical picks as static HTML for both shows, with
+per-show JSON and a dataset guide generated from the dashboard catalogs.
+The Picks view can copy filtered, sorted rows with spreadsheet columns.
+Verify served exports with `python -m ffw.pick_exports --url https://courtjester15.github.io/ManaIntel/`.
+Next: resume R2's independent source checks.
 
 December 14 weekly analysis and target-validation guard (0.5.41):
 [comparison and evidence](RELIABILITY_REVIEW_2026-12-14.md). Last/prior week:

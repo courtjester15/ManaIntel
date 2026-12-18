@@ -416,7 +416,8 @@ function episodeRows() {
 function renderPicks() {
   return `
     <div class="toolbar"><label class="search"><input id="pick-search" type="search" aria-label="Search picks" placeholder="Search card, printing, host, recommendation…" value="${escapeHtml(state.query)}"></label><select id="pick-source" aria-label="Filter by source"><option value="all">All sources</option>${sourceFilterOptions(state.cards, state.pickSource)}</select><select id="pick-status" aria-label="Filter by review status"><option value="all">All review states</option>${["approved", "pending", "needs_review"].map((value) => `<option value="${value}" ${state.status === value ? "selected" : ""}>${value === "failed" ? "unfinished" : label(value)}</option>`).join("")}</select></div>
-    <div class="browse-summary"><span id="browse-count" role="status"></span><button class="link-button" type="button" data-reset-filters>Reset filters</button><span class="table-hint">Scroll the table sideways for more details.</span></div>
+    <div class="browse-summary"><span id="browse-count" role="status"></span><button class="link-button" type="button" data-reset-filters>Reset filters</button><button class="link-button" id="copy-picks" type="button">Copy table</button><span class="table-hint">Scroll the table sideways for more details.</span></div>
+    <textarea id="copy-picks-fallback" aria-label="Tab-separated picks" rows="4" readonly hidden></textarea>
     <div id="pick-table" role="table" aria-label="Podcast recommendations"></div>`;
 }
 
@@ -443,30 +444,49 @@ function filteredPicks() {
 function renderPickTable() {
   const container = document.querySelector("#pick-table");
   if (!container) return;
+  const rows = filteredPicks();
+  const columns = [
+    { label: "Card", sortKey: "card", type: "action", action: "details", value: cardName },
+    { label: "Version", sortKey: "printing", html: (pick) => versionDisplay(pick, "—"), value: (pick) => [pick.printing || "—", finishLabel(pick)].filter(Boolean).join(" · "), title: (pick) => pick.printing_certainty ? `${label(pick.printing_certainty)} printing` : "Printing not stated" },
+    { label: "Entry", sortKey: "entry", align: "money", value: (pick) => pick.entry_target?.raw || "—" },
+    { label: "Exit", sortKey: "exit", align: "money", value: (pick) => pick.exit_target?.raw || "—" },
+    { label: "Hold", sortKey: "hold", align: "center", value: (pick) => pick.hold || "—" },
+    { label: "Episode", sortKey: "episode_number", align: "center", type: "action", action: "episode", value: (pick) => `${sourceAbbreviation(pick)} ${pick.episode.episode_number || "?"}`, title: (pick) => `${sourceName(pick)} · ${pick.episode.title}` },
+    { label: "Published", sortKey: "published_at", align: "center", value: (pick) => formatDate(pick.episode.published_at) },
+    { label: "Review", sortKey: "review_status", align: "center", html: pickReviewBadge, value: (pick) => label(pick.human_reviewed ? "human_reviewed" : pick.review_status) },
+    { label: "Listen", align: "center", type: "anchor", href: (pick) => pickSummaryUrl(pick), value: (pick) => pick.timestamp || "Listen" },
+  ];
 
   renderStandardTable(container, {
     tableClass: "ms-table--picks",
-    rows: filteredPicks(),
+    rows,
     sort: state.pickSort,
     emptyText: "No matching picks. Try a different card, host, or review filter.",
     getRowId: (pick) => pick.id,
     getRowLabel: (pick) => `Open details for ${cardName(pick)}`,
     columns: [
-      { label: "Card", sortKey: "card", type: "action", action: "details", value: (pick) => cardName(pick) },
-      { label: "Version", sortKey: "printing", html: (pick) => versionDisplay(pick, "—"), title: (pick) => pick.printing_certainty ? `${label(pick.printing_certainty)} printing` : "Printing not stated" },
-      { label: "Entry", sortKey: "entry", align: "money", value: (pick) => pick.entry_target?.raw || "—" },
-      { label: "Exit", sortKey: "exit", align: "money", value: (pick) => pick.exit_target?.raw || "—" },
-      { label: "Hold", sortKey: "hold", align: "center", value: (pick) => pick.hold || "—" },
-      { label: "Episode", sortKey: "episode_number", align: "center", type: "action", action: "episode", value: (pick) => `${sourceAbbreviation(pick)} ${pick.episode.episode_number || "?"}`, title: (pick) => `${sourceName(pick)} · ${pick.episode.title}` },
-      { label: "Published", sortKey: "published_at", align: "center", value: (pick) => formatDate(pick.episode.published_at) },
-      { label: "Review", sortKey: "review_status", align: "center", html: (pick) => pickReviewBadge(pick) },
-      { label: "Listen", align: "center", type: "anchor", href: (pick) => pickSummaryUrl(pick), value: (pick) => pick.timestamp || "Listen" },
+      ...columns,
       { label: "Details", align: "actions", type: "action", action: "details", value: () => "Details" },
     ],
     onRowClick: (pick) => showPick(pick.id),
     onAction: (action, pick) => { if (action === "details") showPick(pick.id); else if (action === "episode") showEpisode(pick.episode.guid); },
     onSort: (key) => { toggleSort("pickSort", key); renderPickTable(); },
   });
+  const copy = document.querySelector("#copy-picks");
+  const fallback = document.querySelector("#copy-picks-fallback");
+  copy.disabled = !rows.length;
+  copy.textContent = "Copy table";
+  fallback.hidden = true;
+  copy.onclick = () => {
+    const headers = columns.map((column) => column.label);
+    const cells = rows.map((pick) => columns.map((column) =>
+      String(column.value(pick)).replace(/[\t\r\n]+/g, " ").trim()
+    ));
+    const tsv = [headers, ...cells].map((row) => row.join("\t")).join("\r\n");
+    const body = cells.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
+    const html = `<table><thead><tr>${headers.map((header) => `<th>${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+    return ManaUI.copyText(copy, tsv, "Table copied", fallback, html);
+  };
   updateBrowseCount();
 }
 

@@ -199,6 +199,10 @@ Compare the intended deployed commit; concurrent source/publication changes may
 require resynchronizing and checking again. This verifies retained-data fidelity,
 not source accuracy, browser appearance or playback.
 
+To verify the JavaScript-free Picks pages, both source JSON feeds, and the
+dataset guide against the same catalogs served by the dashboard, run
+`python -m ffw.pick_exports --url https://courtjester15.github.io/ManaIntel/`.
+
 Always read archive/report JSON as bytes with `json.loads(path.read_bytes())` or
 use `path.read_text(encoding="utf-8")`. Windows locale-default reads and console
 decoding caused the [November 15 false alarm](PUBLICATION_FIDELITY_2026-11-15.md).

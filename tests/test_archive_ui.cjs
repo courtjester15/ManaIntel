@@ -43,6 +43,28 @@ function reviewEpisode(guid, priority, codes, extra = {}) {
       card: '<Invented card>', reason: `Check ${code} <warning>`, pick_id: 'pick-a', start_seconds: 600 })) }, ...extra };
 }
 
+test('Copy table formats the visible picks in sorted rows with spreadsheet columns', async () => {
+  const h = harness();
+  h.c.picks = [
+    pick('z', 'z', {card: 'Zulu', foil: true, entry_target: {raw: '12\tUSD'}}),
+    pick('a', 'a', {card: 'Alpha & Co'}),
+    pick('hidden', 'hidden', {card: 'Hidden', episode: {source_id: 'mtg-fast-finance'}}),
+  ];
+  let copied;
+  h.c.ManaUI = {copyText(_button, text, _label, _fallback, html) { copied = {text, html}; }};
+  h.run('state.route="picks"; state.cards=picks; state.pickSource="brainstorm-brewery"; state.pickSort={key:"card", direction:"asc"}; renderPickTable()');
+  await h.node('#copy-picks').onclick();
+  const [headers, alpha, zulu] = copied.text.split('\r\n').map(row => row.split('\t'));
+  assert.deepEqual(headers, ['Card', 'Version', 'Entry', 'Exit', 'Hold', 'Episode', 'Published', 'Review', 'Listen']);
+  assert.equal(alpha.length, headers.length);
+  assert.equal(alpha[0], 'Alpha & Co');
+  assert.deepEqual(zulu.slice(0, 3), ['Zulu', 'showcase · Foil', '12 USD']);
+  assert.match(copied.html, /<table>.*<td>Alpha &amp; Co<\/td>.*<td>Zulu<\/td>.*<\/table>/);
+  assert.doesNotMatch(copied.text, /Hidden/);
+  h.run('state.query="no results"; renderPickTable()');
+  assert.equal(h.node('#copy-picks').disabled, true);
+});
+
 test('review queue ranks consequential mixed warnings and excludes approval and failed attempts', () => {
   const h = harness();
   h.c.episodes = [reviewEpisode('identity', 2, ['identity']), reviewEpisode('mixed', 0, ['coverage', 'printing']),

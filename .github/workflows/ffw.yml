@@ -425,6 +425,7 @@ jobs:
           mkdir -p _site/archive
           cp web/index.html web/ui.js web/app.js web/table.js web/audio-player.js web/styles.css web/summary.html web/summary.js web/review.html web/review.js _site/
           cp -R archive/. _site/archive/
+          python -m ffw.pick_exports --site-dir _site
 
       - name: Verify staged publication fidelity
         if: ${{ steps.pages_gate.outputs.ready == 'true' }}

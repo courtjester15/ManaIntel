@@ -24,7 +24,9 @@ class WorkflowTests(unittest.TestCase):
             steps = next(iter(workflow["jobs"].values()))["steps"]
             names = [step.get("name") for step in steps]
             guard = names.index("Verify staged publication fidelity")
-            self.assertLess(names.index("Build clean Pages artifact"), guard)
+            build = names.index("Build clean Pages artifact")
+            self.assertLess(build, guard)
+            self.assertIn("python -m ffw.pick_exports --site-dir _site", steps[build]["run"])
             self.assertLess(guard, names.index("Upload Pages artifact"))
             self.assertIn("verify-publication --site-dir _site", steps[guard]["run"])
             self.assertNotEqual("true", steps[guard].get("continue-on-error"))
