@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "tag:soundcloud,2010:tracks/2459351604",
+    "episode_number": 543,
+    "title": "MTG Fast Finance Ep 543: Stars Wars x MTG, A New Hope?",
+    "published_at": "2026-12-18T02:27:08Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-543-stars",
+    "duration_seconds": 2593,
+    "hosts": [
+      "MTG Fast Finance"
+    ],
+    "description": "The boys jump in with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their quick takes on the announcement of Star Wars x Magic the Gathering for 2027.\n\nIntro/Outro Music by Skylarka",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.42",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-18T05:20:58Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-18T05:18:59Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-18T05:18:59Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-18T05:19:05Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-18T05:20:58Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Timing/coverage repair of original chunk 1/3 failed: Gemini transcription chunk 1/1 failed after 52.3s: RuntimeError: Transcription split recovery call budget exhausted; retry resumes saved clips.",
+      "category": "repair_progress_saved",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": false,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-18T11:20:58Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0543-stars-wars-x-mtg-a-new-hope/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}

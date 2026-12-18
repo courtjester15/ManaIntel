@@ -4,9 +4,9 @@
   "notice": "Automated transcription and extraction may contain errors. Verify against source audio.",
   "metadata": {
     "project": "ManaIntel",
-    "pipeline_version": "0.5.41",
+    "pipeline_version": "0.5.42",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-17T23:39:22Z",
+    "generated_at": "2026-12-18T05:20:58Z",
     "latest_successful_run_at": "2026-12-17T23:39:22Z",
     "generated_from": "live-feed",
     "production_mode": true,
@@ -25,78 +25,67 @@
         "url": "https://www.mtgfastfinance.com/"
       }
     ],
-    "real_episode_count": 162,
+    "real_episode_count": 163,
     "real_pick_count": 617,
-    "last_discovered_episode_date": "2026-12-11T06:06:00Z",
+    "last_discovered_episode_date": "2026-12-18T02:27:08Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
     "workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/ffw.yml",
     "review_workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/review.yml"
   },
   "counts": {
-    "episodes": 162,
+    "episodes": 163,
     "picks": 617,
     "needs_review": 76,
-    "failed": 4,
+    "failed": 5,
     "completed": 82
   },
   "status_counts": {
+    "failed": 5,
     "complete": 82,
-    "needs_review": 76,
-    "failed": 4
+    "needs_review": 76
   },
   "latest_episode": {
-    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36677",
-    "episode_number": 730,
-    "title": "In a Galaxy Far, Far Away but Very Soon | Brainstorm Brewery #730 | Magic Finance",
-    "published_at": "2026-12-11T06:06:00Z",
-    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_730_Very_Soon.mp3",
-    "episode_url": "https://brainstormbrewery.com/in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance/",
-    "duration_seconds": 2536,
+    "guid": "tag:soundcloud,2010:tracks/2459351604",
+    "episode_number": 543,
+    "title": "MTG Fast Finance Ep 543: Stars Wars x MTG, A New Hope?",
+    "published_at": "2026-12-18T02:27:08Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-543-stars",
+    "duration_seconds": 2593,
     "hosts": [
-      "Ryan",
-      "Corbin",
-      "Jason",
-      "Marcel"
+      "MTG Fast Finance"
     ],
-    "description": "Liz (@devotedDruid), DJ (@CardgardenMTG) and Corbin (@CHosler) are all back to talk about a week PACKED full of news, universes beyond, and drama. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
-    "source_id": "brainstorm-brewery",
-    "source_name": "Brainstorm Brewery",
-    "source_url": "https://brainstormbrewery.com/",
-    "extraction_profile": "brainstorm_brewery",
-    "processing_status": "complete",
-    "review_state": "approved",
-    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
-    "review_triage": {
-      "priority": 0,
-      "codes": [
-        "coverage"
-      ],
-      "issues": [
-        {
-          "code": "coverage",
-          "path": "extraction",
-          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
-          "state": "unresolved"
-        },
-        {
-          "code": "coverage",
-          "path": "section",
-          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
-          "state": "unresolved"
-        }
-      ]
-    },
-    "pick_count": 6,
-    "directory": "episodes/0730-in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance",
+    "description": "The boys jump in with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their quick takes on the announcement of Star Wars x Magic the Gathering for 2027.\n\nIntro/Outro Music by Skylarka",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch",
+    "processing_status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_triage": null,
+    "pick_count": 0,
+    "directory": "episodes/0543-stars-wars-x-mtg-a-new-hope",
     "outputs": {
-      "metadata": "episodes/0730-in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance/metadata.json",
-      "summary_json": "episodes/0730-in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance/summary.json",
-      "summary_markdown": "episodes/0730-in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance/summary.md",
+      "metadata": "episodes/0543-stars-wars-x-mtg-a-new-hope/metadata.json",
+      "summary_json": null,
+      "summary_markdown": null,
       "effective_summary_json": null,
       "effective_summary_markdown": null
     },
-    "processed_at": "2026-12-13T13:26:38Z",
-    "error": null,
+    "processed_at": "2026-12-18T05:20:58Z",
+    "error": {
+      "stage": "transcribing",
+      "message": "Timing/coverage repair of original chunk 1/3 failed: Gemini transcription chunk 1/1 failed after 52.3s: RuntimeError: Transcription split recovery call budget exhausted; retry resumes saved clips.",
+      "category": "repair_progress_saved",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": false,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-18T11:20:58Z",
+      "quarantined": false
+    },
     "human_reviewed": false,
     "review_revision": null,
     "reviewed_at": null,
@@ -500,6 +489,55 @@
     }
   ],
   "episodes": [
+    {
+      "guid": "tag:soundcloud,2010:tracks/2459351604",
+      "episode_number": 543,
+      "title": "MTG Fast Finance Ep 543: Stars Wars x MTG, A New Hope?",
+      "published_at": "2026-12-18T02:27:08Z",
+      "audio_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3",
+      "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-543-stars",
+      "duration_seconds": 2593,
+      "hosts": [
+        "MTG Fast Finance"
+      ],
+      "description": "The boys jump in with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their quick takes on the announcement of Star Wars x Magic the Gathering for 2027.\n\nIntro/Outro Music by Skylarka",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "source_url": "https://www.mtgfastfinance.com/",
+      "extraction_profile": "cards_to_watch",
+      "processing_status": "failed",
+      "review_state": "not_applicable",
+      "review_reason": null,
+      "review_triage": null,
+      "pick_count": 0,
+      "directory": "episodes/0543-stars-wars-x-mtg-a-new-hope",
+      "outputs": {
+        "metadata": "episodes/0543-stars-wars-x-mtg-a-new-hope/metadata.json",
+        "summary_json": null,
+        "summary_markdown": null,
+        "effective_summary_json": null,
+        "effective_summary_markdown": null
+      },
+      "processed_at": "2026-12-18T05:20:58Z",
+      "error": {
+        "stage": "transcribing",
+        "message": "Timing/coverage repair of original chunk 1/3 failed: Gemini transcription chunk 1/1 failed after 52.3s: RuntimeError: Transcription split recovery call budget exhausted; retry resumes saved clips.",
+        "category": "repair_progress_saved",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": false,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-18T11:20:58Z",
+        "quarantined": false
+      },
+      "human_reviewed": false,
+      "review_revision": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_note": null,
+      "synthetic": false
+    },
     {
       "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36677",
       "episode_number": 730,

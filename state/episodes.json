@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
-  "pipeline_version": "0.5.41",
-  "updated_at": "2026-12-17T23:39:22Z",
+  "pipeline_version": "0.5.42",
+  "updated_at": "2026-12-18T05:20:58Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -44428,6 +44428,65 @@
       "status": "failed",
       "updated_at": "2026-12-17T05:50:00Z",
       "output_directory": "episodes/0645-a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance"
+    },
+    "tag:soundcloud,2010:tracks/2459351604": {
+      "guid": "tag:soundcloud,2010:tracks/2459351604",
+      "history": [
+        {
+          "status": "detected",
+          "timestamp": "2026-12-18T05:18:58Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-18T05:18:58Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-18T05:18:58Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-18T05:18:58Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-18T05:18:59Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-18T05:18:59Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-18T05:19:05Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-18T05:20:58Z"
+        }
+      ],
+      "title": "MTG Fast Finance Ep 543: Stars Wars x MTG, A New Hope?",
+      "episode_number": 543,
+      "published_at": "2026-12-18T02:27:08Z",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "attempt_count": 1,
+      "pick_count": 0,
+      "error": {
+        "stage": "transcribing",
+        "message": "Timing/coverage repair of original chunk 1/3 failed: Gemini transcription chunk 1/1 failed after 52.3s: RuntimeError: Transcription split recovery call budget exhausted; retry resumes saved clips.",
+        "category": "repair_progress_saved",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": false,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-18T11:20:58Z",
+        "quarantined": false
+      },
+      "status": "failed",
+      "updated_at": "2026-12-18T05:20:58Z",
+      "output_directory": "episodes/0543-stars-wars-x-mtg-a-new-hope"
     }
   }
 }
