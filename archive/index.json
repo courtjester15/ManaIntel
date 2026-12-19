@@ -6,8 +6,8 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.42",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-19T05:09:37Z",
-    "latest_successful_run_at": "2026-12-19T05:09:37Z",
+    "generated_at": "2026-12-19T23:03:36Z",
+    "latest_successful_run_at": "2026-12-19T23:03:35Z",
     "generated_from": "live-feed",
     "production_mode": true,
     "source": {
@@ -26,7 +26,7 @@
       }
     ],
     "real_episode_count": 164,
-    "real_pick_count": 621,
+    "real_pick_count": 624,
     "last_discovered_episode_date": "2026-12-18T06:00:00Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
     "workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/ffw.yml",
@@ -34,15 +34,15 @@
   },
   "counts": {
     "episodes": 164,
-    "picks": 621,
-    "needs_review": 76,
-    "failed": 5,
+    "picks": 624,
+    "needs_review": 77,
+    "failed": 4,
     "completed": 83
   },
   "status_counts": {
-    "failed": 5,
+    "needs_review": 77,
     "complete": 83,
-    "needs_review": 76
+    "failed": 4
   },
   "latest_episode": {
     "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36682",
@@ -63,32 +63,65 @@
     "source_name": "Brainstorm Brewery",
     "source_url": "https://brainstormbrewery.com/",
     "extraction_profile": "brainstorm_brewery",
-    "processing_status": "failed",
-    "review_state": "not_applicable",
-    "review_reason": null,
-    "review_triage": null,
-    "pick_count": 0,
+    "processing_status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+    "review_triage": {
+      "priority": 0,
+      "codes": [
+        "coverage",
+        "identity"
+      ],
+      "issues": [
+        {
+          "code": "coverage",
+          "path": "extraction",
+          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+          "state": "unresolved"
+        },
+        {
+          "code": "identity",
+          "path": "extraction",
+          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+          "state": "unresolved"
+        },
+        {
+          "code": "coverage",
+          "path": "section",
+          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+          "state": "unresolved"
+        },
+        {
+          "code": "identity",
+          "path": "recommendations/0",
+          "reason": "Card name has no exact match in Scryfall.",
+          "state": "unresolved",
+          "pick_id": "pick-148d2f71eebb711c",
+          "card": "Cards on the Commander ban list",
+          "start_seconds": 2246
+        },
+        {
+          "code": "identity",
+          "path": "recommendations/2",
+          "reason": "Card name has no exact match in Scryfall.",
+          "state": "unresolved",
+          "pick_id": "pick-992d375cfcdc8c06",
+          "card": "Zada set",
+          "start_seconds": 2487
+        }
+      ]
+    },
+    "pick_count": 3,
     "directory": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance",
     "outputs": {
       "metadata": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/metadata.json",
-      "summary_json": null,
-      "summary_markdown": null,
+      "summary_json": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/summary.json",
+      "summary_markdown": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/summary.md",
       "effective_summary_json": null,
       "effective_summary_markdown": null
     },
-    "processed_at": "2026-12-18T23:42:48Z",
-    "error": {
-      "stage": "transcribing",
-      "message": "Gemini transcription chunk 3/3 failed after 5.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 1,
-      "max_attempts": 3,
-      "next_retry_at": "2026-12-19T05:42:48Z",
-      "quarantined": false
-    },
+    "processed_at": "2026-12-19T23:03:35Z",
+    "error": null,
     "human_reviewed": false,
     "review_revision": null,
     "reviewed_at": null,
@@ -97,6 +130,246 @@
     "synthetic": false
   },
   "recent_picks": [
+    {
+      "card": "Zada set",
+      "printing": "Secret Lair Zada set (SLZ)",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "watch list / pick up expensive cards on discount",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "at dust / under $10",
+        "currency": "USD",
+        "minimum": null,
+        "maximum": 10.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "wait like almost a year to get it",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "The entire set is a watch list as cards disseminate into the market.",
+        "Opportunities to pick up expensive cards from this set that get reprinted at dust."
+      ],
+      "caveats": [
+        "The time to buy the packs came and went; you have to wait almost a year to get them."
+      ],
+      "confidence": "medium",
+      "start_seconds": 2487,
+      "end_seconds": 2582,
+      "evidence_excerpt": "All right, my pick of the week is a whole set. I think you should look at every card in the Zada set as it comes out.",
+      "review_status": "needs_review",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-992d375cfcdc8c06",
+      "timestamp": "00:41:27",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3#t=2487",
+      "card_resolution": {
+        "raw_name": "Zada set",
+        "normalized_name": "zada set",
+        "status": "suggested",
+        "canonical_name": "Raise the Palisade",
+        "scryfall_id": "8d01551d-1e1e-4522-852f-9248a0deb1f2",
+        "oracle_id": "f55a3781-fe33-4301-9bb5-6a54b9c13c4f",
+        "scryfall_uri": "https://scryfall.com/card/ltc/23/es/alzar-la-empalizada-(raise-the-palisade)?utm_source=api",
+        "image_uri": "https://cards.scryfall.io/normal/front/8/d/8d01551d-1e1e-4522-852f-9248a0deb1f2.jpg?1782819784",
+        "card_face_images": [],
+        "method": "fuzzy",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-19T23:03:36Z"
+      },
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36682",
+        "episode_number": 730,
+        "title": "Commander is KayFade | Brainstorm Brewery #730 | Magic Finance",
+        "published_at": "2026-12-18T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/commander-is-kayfade-brainstorm-brewery-730-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "needs_review",
+      "human_reviewed": false
+    },
+    {
+      "card": "Hinterland Sanctifier",
+      "printing": "Foundations starter collection and Foundations Jumpstart",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "stash / buy copies",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "cheap card",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "two years from now",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Cheap card that can be stashed in large quantities.",
+        "Only obtainable through Foundations starter collection and Foundations Jumpstart."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 2410,
+      "end_seconds": 2480,
+      "evidence_excerpt": "Henterland Sanctifier, currently only obtainable through the Foundations starter collection and Foundations Jumpstart. It's a one mana one two soul sister. And it's a rabbit.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Corbin"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Henterland Sanctifier",
+        "candidate_card": "Hinterland Sanctifier",
+        "decision": "corrected",
+        "accepted": true,
+        "explanation": "The speaker explicitly mentions 'Hinterland Sanctifier', which matches the Scryfall spelling candidate provided."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-8c97e254cf609182",
+      "timestamp": "00:40:10",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3#t=2410",
+      "card_resolution": {
+        "raw_name": "Hinterland Sanctifier",
+        "normalized_name": "hinterland sanctifier",
+        "status": "verified",
+        "canonical_name": "Hinterland Sanctifier",
+        "scryfall_id": "632df69e-6377-43d0-bba5-65518a320aa5",
+        "oracle_id": "d812fc6d-b96d-4986-b171-9f3feee603dc",
+        "scryfall_uri": "https://scryfall.com/card/fdn/730/hinterland-sanctifier?utm_source=api",
+        "image_uri": "https://cards.scryfall.io/normal/front/6/3/632df69e-6377-43d0-bba5-65518a320aa5.jpg?1783908887",
+        "card_face_images": [],
+        "method": "exact",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-19T23:03:36Z"
+      },
+      "resolved_card": "Hinterland Sanctifier",
+      "oracle_id": "d812fc6d-b96d-4986-b171-9f3feee603dc",
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36682",
+        "episode_number": 730,
+        "title": "Commander is KayFade | Brainstorm Brewery #730 | Magic Finance",
+        "published_at": "2026-12-18T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/commander-is-kayfade-brainstorm-brewery-730-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "needs_review",
+      "human_reviewed": false
+    },
+    {
+      "card": "Cards on the Commander ban list",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [],
+      "recommendation": "wait to buy / watch list",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "now is not the time to buy them, but a couple months from now",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "a couple months from now",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Treat them as a watch list.",
+        "Wait a couple months to find cards you want to go deep on or be ahead of the curve if they get unbanned."
+      ],
+      "caveats": [
+        "Now is not the time to buy them."
+      ],
+      "confidence": "medium",
+      "start_seconds": 2246,
+      "end_seconds": 2285,
+      "evidence_excerpt": "And that is, in fact, cards on the Commander ban list. I think that something like Primeval Titan... now is not the time to buy them, but a couple months from now...",
+      "review_status": "needs_review",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Gordon"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Cards on the Commander ban list",
+        "candidate_card": null,
+        "decision": "ambiguous",
+        "accepted": false,
+        "explanation": "The speakers mention cards on the Commander ban list in general and give examples like Primeval Titan and Iona, but do not audibly single out one specific card name for the pick of the week."
+      },
+      "id": "pick-148d2f71eebb711c",
+      "timestamp": "00:37:26",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3#t=2246",
+      "card_resolution": {
+        "raw_name": "Cards on the Commander ban list",
+        "normalized_name": "cards on the commander ban list",
+        "status": "not_found",
+        "canonical_name": null,
+        "scryfall_id": null,
+        "oracle_id": null,
+        "scryfall_uri": null,
+        "image_uri": null,
+        "card_face_images": [],
+        "method": "fuzzy",
+        "resolver_version": "scryfall-named-v1",
+        "resolved_at": "2026-12-19T23:03:35Z"
+      },
+      "episode": {
+        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36682",
+        "episode_number": 730,
+        "title": "Commander is KayFade | Brainstorm Brewery #730 | Magic Finance",
+        "published_at": "2026-12-18T06:00:00Z",
+        "episode_url": "https://brainstormbrewery.com/commander-is-kayfade-brainstorm-brewery-730-magic-finance/",
+        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3",
+        "source_id": "brainstorm-brewery",
+        "source_name": "Brainstorm Brewery"
+      },
+      "processing_status": "needs_review",
+      "human_reviewed": false
+    },
     {
       "card": "Rinoa, Angel Wing",
       "printing": "Scene box / collector booster non-foil",
@@ -337,231 +610,6 @@
       },
       "processing_status": "complete",
       "human_reviewed": false
-    },
-    {
-      "card": "Aang, Swift Savior",
-      "printing": "Neon Ink",
-      "printing_certainty": "confirmed",
-      "foil": null,
-      "hosts": [],
-      "recommendation": "buy",
-      "mentioned_price": "$700",
-      "entry_target": {
-        "raw": "500 to 700",
-        "currency": "USD",
-        "minimum": 500.0,
-        "maximum": 700.0
-      },
-      "hold": "1.5 to 3 years",
-      "exit_target": {
-        "raw": "double up",
-        "currency": null,
-        "minimum": null,
-        "maximum": null
-      },
-      "reasoning": [
-        "Extremely low remaining near-mint inventory of only six copies.",
-        "Unique neon ink treatment that has not been repeated in other sets.",
-        "Strong historic sales of over 100 copies since December."
-      ],
-      "caveats": [
-        "Ideal entry point was previously 500, but remaining copies are higher at 700."
-      ],
-      "confidence": "high",
-      "start_seconds": 708,
-      "end_seconds": 882,
-      "evidence_excerpt": "With just six listings left, yeah, you should have bought it 500, but if you're late to that game... I think this is very, very safe money.",
-      "review_status": "approved",
-      "review_reason": null,
-      "attribution_check": {
-        "method": "named_source_evidence",
-        "proposed_hosts": [
-          "Cliff Dagel"
-        ],
-        "accepted_hosts": [],
-        "unresolved": true
-      },
-      "id": "pick-231dded70e873c89",
-      "timestamp": "00:11:48",
-      "listen_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3#t=708",
-      "card_resolution": {
-        "raw_name": "Aang, Swift Savior",
-        "normalized_name": "aang, swift savior",
-        "status": "verified",
-        "canonical_name": "Aang, Swift Savior // Aang and La, Ocean's Fury",
-        "scryfall_id": "82866a0e-485a-4f7e-8c49-f7d9ff3f4ad4",
-        "oracle_id": "cbf09050-39d0-463b-96db-9e22011ae0d8",
-        "scryfall_uri": "https://scryfall.com/card/tla/204/aang-swift-savior-aang-and-la-oceans-fury?utm_source=api",
-        "image_uri": null,
-        "card_face_images": [
-          {
-            "name": "Aang, Swift Savior",
-            "image_uri": "https://cards.scryfall.io/normal/front/8/2/82866a0e-485a-4f7e-8c49-f7d9ff3f4ad4.jpg?1783904937"
-          },
-          {
-            "name": "Aang and La, Ocean's Fury",
-            "image_uri": "https://cards.scryfall.io/normal/back/8/2/82866a0e-485a-4f7e-8c49-f7d9ff3f4ad4.jpg?1783904937"
-          }
-        ],
-        "method": "normalized",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-12-19T05:09:37Z"
-      },
-      "resolved_card": "Aang, Swift Savior // Aang and La, Ocean's Fury",
-      "oracle_id": "cbf09050-39d0-463b-96db-9e22011ae0d8",
-      "episode": {
-        "guid": "tag:soundcloud,2010:tracks/2459351604",
-        "episode_number": 543,
-        "title": "MTG Fast Finance Ep 543: Stars Wars x MTG, A New Hope?",
-        "published_at": "2026-12-18T02:27:08Z",
-        "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-543-stars",
-        "audio_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3",
-        "source_id": "mtg-fast-finance",
-        "source_name": "MTG Fast Finance"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
-    },
-    {
-      "card": "Jeska's Will",
-      "printing": null,
-      "printing_certainty": null,
-      "foil": null,
-      "hosts": [],
-      "recommendation": "pick of the week",
-      "mentioned_price": "43",
-      "entry_target": {
-        "raw": "43",
-        "currency": "$",
-        "minimum": 43.0,
-        "maximum": 43.0
-      },
-      "hold": null,
-      "exit_target": {
-        "raw": "60s and 70s",
-        "currency": "$",
-        "minimum": 60.0,
-        "maximum": 70.0
-      },
-      "reasoning": [
-        "CEDH and EDH Commander All-Star with no real reprint in a while, and other staples like this go into the 60s and 70s."
-      ],
-      "caveats": [],
-      "confidence": "high",
-      "start_seconds": 2394,
-      "end_seconds": 2506,
-      "evidence_excerpt": "I want to talk about Jessica's will. ... TCG player, it is available for purchase for ... $43. And I think that is the cheapest this card is going to be",
-      "review_status": "approved",
-      "review_reason": null,
-      "automated_verification": {
-        "method": "focused_audio_scryfall",
-        "model": "gemini-3.5-flash-lite",
-        "original_card": "Jeskai's Will",
-        "candidate_card": "Jeska's Will",
-        "decision": "corrected",
-        "accepted": true,
-        "explanation": "The speaker explicitly names 'Jeska's Will' in the podcast clip."
-      },
-      "name_verification_resolution": {
-        "method": "focused_audio_scryfall",
-        "original_review_reason": "Card name has no exact match in Scryfall.",
-        "identity_resolved": true,
-        "other_review_required": false
-      },
-      "id": "pick-8bea4cc6303fc4fe",
-      "timestamp": "00:39:54",
-      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_730_Very_Soon.mp3#t=2394",
-      "card_resolution": {
-        "raw_name": "Jeska's Will",
-        "normalized_name": "jeska's will",
-        "status": "verified",
-        "canonical_name": "Jeska's Will",
-        "scryfall_id": "99e0c371-1024-4432-9fd9-3bc29c8d38e4",
-        "oracle_id": "0fd114c4-092b-4e28-b0dc-ef529f3bc73e",
-        "scryfall_uri": "https://scryfall.com/card/mkc/156/jeskas-will?utm_source=api",
-        "image_uri": "https://cards.scryfall.io/normal/front/9/9/99e0c371-1024-4432-9fd9-3bc29c8d38e4.jpg?1783912996",
-        "card_face_images": [],
-        "method": "exact",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-12-13T13:26:39Z"
-      },
-      "resolved_card": "Jeska's Will",
-      "oracle_id": "0fd114c4-092b-4e28-b0dc-ef529f3bc73e",
-      "episode": {
-        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36677",
-        "episode_number": 730,
-        "title": "In a Galaxy Far, Far Away but Very Soon | Brainstorm Brewery #730 | Magic Finance",
-        "published_at": "2026-12-11T06:06:00Z",
-        "episode_url": "https://brainstormbrewery.com/in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance/",
-        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_730_Very_Soon.mp3",
-        "source_id": "brainstorm-brewery",
-        "source_name": "Brainstorm Brewery"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
-    },
-    {
-      "card": "Seasoned Pyromancer",
-      "printing": null,
-      "printing_certainty": null,
-      "foil": null,
-      "hosts": [],
-      "recommendation": "pick of the week",
-      "mentioned_price": "5.50",
-      "entry_target": {
-        "raw": "4 to 550",
-        "currency": "$",
-        "minimum": 4.0,
-        "maximum": 5.5
-      },
-      "hold": null,
-      "exit_target": {
-        "raw": "5",
-        "currency": "$",
-        "minimum": 5.0,
-        "maximum": null
-      },
-      "reasoning": [
-        "Very powerful, good shot in standard with two and a half years in standard to go, and mythic from a set with no time to be opened."
-      ],
-      "caveats": [],
-      "confidence": "medium",
-      "start_seconds": 2356,
-      "end_seconds": 2390,
-      "evidence_excerpt": "season cryomancer has gone from 450 to 550, ... $5 is a pretty sound floor for season cryomancer with upside from here",
-      "review_status": "approved",
-      "review_reason": null,
-      "id": "pick-bf3aa05dd51ec9c6",
-      "timestamp": "00:39:16",
-      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_730_Very_Soon.mp3#t=2356",
-      "card_resolution": {
-        "raw_name": "Seasoned Pyromancer",
-        "normalized_name": "seasoned pyromancer",
-        "status": "verified",
-        "canonical_name": "Seasoned Pyromancer",
-        "scryfall_id": "1427f615-8430-426e-a669-f9fe12033ac4",
-        "oracle_id": "02238355-9c84-4ae0-b850-269f460144a8",
-        "scryfall_uri": "https://scryfall.com/card/2x2/123/seasoned-pyromancer?utm_source=api",
-        "image_uri": "https://cards.scryfall.io/normal/front/1/4/1427f615-8430-426e-a669-f9fe12033ac4.jpg?1783921882",
-        "card_face_images": [],
-        "method": "exact",
-        "resolver_version": "scryfall-named-v1",
-        "resolved_at": "2026-12-13T13:26:39Z"
-      },
-      "resolved_card": "Seasoned Pyromancer",
-      "oracle_id": "02238355-9c84-4ae0-b850-269f460144a8",
-      "episode": {
-        "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36677",
-        "episode_number": 730,
-        "title": "In a Galaxy Far, Far Away but Very Soon | Brainstorm Brewery #730 | Magic Finance",
-        "published_at": "2026-12-11T06:06:00Z",
-        "episode_url": "https://brainstormbrewery.com/in-a-galaxy-far-far-away-but-very-soon-brainstorm-brewery-730-magic-finance/",
-        "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_730_Very_Soon.mp3",
-        "source_id": "brainstorm-brewery",
-        "source_name": "Brainstorm Brewery"
-      },
-      "processing_status": "complete",
-      "human_reviewed": false
     }
   ],
   "episodes": [
@@ -584,32 +632,65 @@
       "source_name": "Brainstorm Brewery",
       "source_url": "https://brainstormbrewery.com/",
       "extraction_profile": "brainstorm_brewery",
-      "processing_status": "failed",
-      "review_state": "not_applicable",
-      "review_reason": null,
-      "review_triage": null,
-      "pick_count": 0,
+      "processing_status": "needs_review",
+      "review_state": "needs_review",
+      "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+      "review_triage": {
+        "priority": 0,
+        "codes": [
+          "coverage",
+          "identity"
+        ],
+        "issues": [
+          {
+            "code": "coverage",
+            "path": "extraction",
+            "reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+            "state": "unresolved"
+          },
+          {
+            "code": "identity",
+            "path": "extraction",
+            "reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+            "state": "unresolved"
+          },
+          {
+            "code": "coverage",
+            "path": "section",
+            "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+            "state": "unresolved"
+          },
+          {
+            "code": "identity",
+            "path": "recommendations/0",
+            "reason": "Card name has no exact match in Scryfall.",
+            "state": "unresolved",
+            "pick_id": "pick-148d2f71eebb711c",
+            "card": "Cards on the Commander ban list",
+            "start_seconds": 2246
+          },
+          {
+            "code": "identity",
+            "path": "recommendations/2",
+            "reason": "Card name has no exact match in Scryfall.",
+            "state": "unresolved",
+            "pick_id": "pick-992d375cfcdc8c06",
+            "card": "Zada set",
+            "start_seconds": 2487
+          }
+        ]
+      },
+      "pick_count": 3,
       "directory": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance",
       "outputs": {
         "metadata": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/metadata.json",
-        "summary_json": null,
-        "summary_markdown": null,
+        "summary_json": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/summary.json",
+        "summary_markdown": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/summary.md",
         "effective_summary_json": null,
         "effective_summary_markdown": null
       },
-      "processed_at": "2026-12-18T23:42:48Z",
-      "error": {
-        "stage": "transcribing",
-        "message": "Gemini transcription chunk 3/3 failed after 5.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 1,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-19T05:42:48Z",
-        "quarantined": false
-      },
+      "processed_at": "2026-12-19T23:03:35Z",
+      "error": null,
       "human_reviewed": false,
       "review_revision": null,
       "reviewed_at": null,

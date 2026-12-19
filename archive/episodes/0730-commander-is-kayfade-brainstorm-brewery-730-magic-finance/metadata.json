@@ -23,16 +23,41 @@
     "extraction_profile": "brainstorm_brewery"
   },
   "processing": {
-    "status": "failed",
-    "review_state": "not_applicable",
-    "review_reason": null,
-    "review_issues": [],
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/0",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/2",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      }
+    ],
     "pipeline_version": "0.5.42",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-18T23:42:48Z",
+    "processed_at": "2026-12-19T23:03:35Z",
     "history": [
       {
         "status": "detected",
@@ -65,26 +90,178 @@
       {
         "status": "failed",
         "timestamp": "2026-12-18T23:42:48Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-19T23:00:45Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-19T23:00:45Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-19T23:00:46Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-19T23:00:46Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-19T23:00:51Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-19T23:03:24Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-19T23:03:24Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-19T23:03:35Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-19T23:03:35Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-19T23:03:35Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-19T23:03:35Z"
       }
     ],
-    "error": {
-      "stage": "transcribing",
-      "message": "Gemini transcription chunk 3/3 failed after 5.0s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 1,
-      "max_attempts": 3,
-      "next_retry_at": "2026-12-19T05:42:48Z",
-      "quarantined": false
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 3,
+      "duration_seconds": 2647,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 12.917,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 3751,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22683,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 184
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 26434,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 24.773,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 10823,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22684,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 184
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 33507,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 847,
+          "request_seconds": 35.857,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 18477,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 21356,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 21172
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 184
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 39833,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 7,
+      "audio_dispositions": []
     },
-    "transcription": null,
-    "extraction_usage": null
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1056,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 10399,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 10399
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 11455,
+      "traffic_type": null
+    }
   },
   "outputs": {
     "metadata": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/metadata.json",
-    "summary_json": null,
-    "summary_markdown": null
+    "summary_json": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/summary.json",
+    "summary_markdown": "episodes/0730-commander-is-kayfade-brainstorm-brewery-730-magic-finance/summary.md"
   }
 }

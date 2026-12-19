@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Automated transcription and extraction; verify against the linked source audio.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36682",
+    "episode_number": 730,
+    "title": "Commander is KayFade | Brainstorm Brewery #730 | Magic Finance",
+    "published_at": "2026-12-18T06:00:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3",
+    "episode_url": "https://brainstormbrewery.com/commander-is-kayfade-brainstorm-brewery-730-magic-finance/",
+    "duration_seconds": 2647,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Liz (@devotedDruid), DJ (@CardgardenMTG) and Corbin (@CHosler) are weighing in on the latest Commander bans. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/0",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/2",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      }
+    ],
+    "pipeline_version": "0.5.42",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-19T23:03:35Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-18T23:41:55Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-18T23:41:55Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-18T23:41:55Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-18T23:41:55Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-18T23:41:57Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-18T23:41:57Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-18T23:42:05Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-18T23:42:48Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-19T23:00:45Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-19T23:00:45Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-19T23:00:46Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-19T23:00:46Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-19T23:00:51Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-19T23:03:24Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-19T23:03:24Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-19T23:03:35Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-19T23:03:35Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-19T23:03:35Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-19T23:03:35Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 3,
+      "duration_seconds": 2647,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 12.917,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 3751,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22683,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 184
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 26434,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 24.773,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 10823,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22684,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 184
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 33507,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 847,
+          "request_seconds": 35.857,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 18477,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 21356,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 21172
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 184
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 39833,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 7,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1056,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 10399,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 10399
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 11455,
+      "traffic_type": null
+    }
+  },
+  "section": {
+    "located": true,
+    "start_seconds": 2008,
+    "end_seconds": 2626,
+    "label": "Breaking Bulk / Pick of the Week",
+    "confidence": "medium",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+    "start_signal": "explicit_section_marker",
+    "end_signal": null
+  },
+  "recommendations": [
+    {
+      "card": "Cards on the Commander ban list",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [],
+      "recommendation": "wait to buy / watch list",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "now is not the time to buy them, but a couple months from now",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "a couple months from now",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Treat them as a watch list.",
+        "Wait a couple months to find cards you want to go deep on or be ahead of the curve if they get unbanned."
+      ],
+      "caveats": [
+        "Now is not the time to buy them."
+      ],
+      "confidence": "medium",
+      "start_seconds": 2246,
+      "end_seconds": 2285,
+      "evidence_excerpt": "And that is, in fact, cards on the Commander ban list. I think that something like Primeval Titan... now is not the time to buy them, but a couple months from now...",
+      "review_status": "needs_review",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Gordon"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Cards on the Commander ban list",
+        "candidate_card": null,
+        "decision": "ambiguous",
+        "accepted": false,
+        "explanation": "The speakers mention cards on the Commander ban list in general and give examples like Primeval Titan and Iona, but do not audibly single out one specific card name for the pick of the week."
+      },
+      "id": "pick-148d2f71eebb711c",
+      "timestamp": "00:37:26",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3#t=2246"
+    },
+    {
+      "card": "Hinterland Sanctifier",
+      "printing": "Foundations starter collection and Foundations Jumpstart",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "stash / buy copies",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "cheap card",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "two years from now",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Cheap card that can be stashed in large quantities.",
+        "Only obtainable through Foundations starter collection and Foundations Jumpstart."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 2410,
+      "end_seconds": 2480,
+      "evidence_excerpt": "Henterland Sanctifier, currently only obtainable through the Foundations starter collection and Foundations Jumpstart. It's a one mana one two soul sister. And it's a rabbit.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Corbin"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Henterland Sanctifier",
+        "candidate_card": "Hinterland Sanctifier",
+        "decision": "corrected",
+        "accepted": true,
+        "explanation": "The speaker explicitly mentions 'Hinterland Sanctifier', which matches the Scryfall spelling candidate provided."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-8c97e254cf609182",
+      "timestamp": "00:40:10",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3#t=2410"
+    },
+    {
+      "card": "Zada set",
+      "printing": "Secret Lair Zada set (SLZ)",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "watch list / pick up expensive cards on discount",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "at dust / under $10",
+        "currency": "USD",
+        "minimum": null,
+        "maximum": 10.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "wait like almost a year to get it",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "The entire set is a watch list as cards disseminate into the market.",
+        "Opportunities to pick up expensive cards from this set that get reprinted at dust."
+      ],
+      "caveats": [
+        "The time to buy the packs came and went; you have to wait almost a year to get them."
+      ],
+      "confidence": "medium",
+      "start_seconds": 2487,
+      "end_seconds": 2582,
+      "evidence_excerpt": "All right, my pick of the week is a whole set. I think you should look at every card in the Zada set as it comes out.",
+      "review_status": "needs_review",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-992d375cfcdc8c06",
+      "timestamp": "00:41:27",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_731_Commander_Is_Kayfade.mp3#t=2487"
+    }
+  ]
+}
