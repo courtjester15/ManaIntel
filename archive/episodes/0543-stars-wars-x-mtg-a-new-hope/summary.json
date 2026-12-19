@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Automated transcription and extraction; verify against the linked source audio.",
+  "episode": {
+    "guid": "tag:soundcloud,2010:tracks/2459351604",
+    "episode_number": 543,
+    "title": "MTG Fast Finance Ep 543: Stars Wars x MTG, A New Hope?",
+    "published_at": "2026-12-18T02:27:08Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-543-stars",
+    "duration_seconds": 2593,
+    "hosts": [
+      "MTG Fast Finance"
+    ],
+    "description": "The boys jump in with all the latest in Magic the Gathering card price action for the week, including meta updates, cards to watch and their quick takes on the announcement of Star Wars x Magic the Gathering for 2027.\n\nIntro/Outro Music by Skylarka",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch"
+  },
+  "processing": {
+    "status": "complete",
+    "review_state": "approved",
+    "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+        "state": "diagnostic"
+      }
+    ],
+    "pipeline_version": "0.5.42",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-19T05:09:37Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-18T05:18:58Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-18T05:18:59Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-18T05:18:59Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-18T05:19:05Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-18T05:20:58Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-19T05:07:57Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-19T05:07:57Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-19T05:07:58Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-19T05:07:58Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-19T05:08:04Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-19T05:09:27Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-19T05:09:27Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-19T05:09:36Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-19T05:09:37Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-19T05:09:37Z"
+      },
+      {
+        "status": "complete",
+        "timestamp": "2026-12-19T05:09:37Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 3,
+      "duration_seconds": 2593,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 32.072,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 16397,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22685,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 186
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 39082,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 19.991,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 11083,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22686,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 186
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 33769,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 3,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 793,
+          "request_seconds": 7.914,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 3139,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 20030,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 186
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 19844
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 23169,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 30,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1580,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 15933,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 15933
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 17513,
+      "traffic_type": null
+    }
+  },
+  "section": {
+    "located": true,
+    "start_seconds": 383,
+    "end_seconds": 1588,
+    "label": "Cards to Watch",
+    "confidence": "medium",
+    "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+    "start_signal": "explicit_section_marker",
+    "end_signal": null
+  },
+  "recommendations": [
+    {
+      "card": "Aang, Swift Savior",
+      "printing": "Neon Ink",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$700",
+      "entry_target": {
+        "raw": "500 to 700",
+        "currency": "USD",
+        "minimum": 500.0,
+        "maximum": 700.0
+      },
+      "hold": "1.5 to 3 years",
+      "exit_target": {
+        "raw": "double up",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Extremely low remaining near-mint inventory of only six copies.",
+        "Unique neon ink treatment that has not been repeated in other sets.",
+        "Strong historic sales of over 100 copies since December."
+      ],
+      "caveats": [
+        "Ideal entry point was previously 500, but remaining copies are higher at 700."
+      ],
+      "confidence": "high",
+      "start_seconds": 708,
+      "end_seconds": 882,
+      "evidence_excerpt": "With just six listings left, yeah, you should have bought it 500, but if you're late to that game... I think this is very, very safe money.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-231dded70e873c89",
+      "timestamp": "00:11:48",
+      "listen_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3#t=708"
+    },
+    {
+      "card": "Flashback",
+      "printing": "Regular non-foil",
+      "printing_certainty": "confirmed",
+      "foil": false,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$5.50",
+      "entry_target": {
+        "raw": "5 to 5.50",
+        "currency": "USD",
+        "minimum": 5.0,
+        "maximum": 5.5
+      },
+      "hold": "6 to 12 months",
+      "exit_target": {
+        "raw": "10",
+        "currency": "USD",
+        "minimum": 10.0,
+        "maximum": 10.0
+      },
+      "reasoning": [
+        "Very popular card in standard with high format versatility and legal in standard until January 2029.",
+        "Already in 100,000 decks on EDHREC.",
+        "Pairs exceptionally well with other standard staples."
+      ],
+      "caveats": [
+        "High reprint risk as a rare in standard sets or via a Secret Lair.",
+        "Foil extended arts may be a safer alternative against regular printing reprints."
+      ],
+      "confidence": "medium",
+      "start_seconds": 965,
+      "end_seconds": 1266,
+      "evidence_excerpt": "I'm picking this to go from 550 to 10 bucks... sometime in the next 6 to 12 months, $5 to it being a $10 card seems pretty easy.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-255c7159247ee310",
+      "timestamp": "00:16:05",
+      "listen_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3#t=965"
+    },
+    {
+      "card": "Shang Chi, Master of Kung Fu",
+      "printing": "Borderless foil comic book cover",
+      "printing_certainty": "confirmed",
+      "foil": true,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$75 to $80",
+      "entry_target": {
+        "raw": "70 to 80",
+        "currency": "USD",
+        "minimum": 70.0,
+        "maximum": 80.0
+      },
+      "hold": "2 years",
+      "exit_target": {
+        "raw": "75 to 150",
+        "currency": "USD",
+        "minimum": 75.0,
+        "maximum": 150.0
+      },
+      "reasoning": [
+        "No non-foil version exists for this specific comic book cover treatment.",
+        "Selling very strongly with over 800 copies sold and only 62 listings left.",
+        "Extremely heavily played across EDH and cEDH green creature decks."
+      ],
+      "caveats": [
+        "Potential future reprints in future Marvel-themed product lines."
+      ],
+      "confidence": "high",
+      "start_seconds": 1266,
+      "end_seconds": 1469,
+      "evidence_excerpt": "This in my mind is a very easy 75 to 150 in the say a two-year period. This card is played all over the place.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-bf90ca2a26156fcb",
+      "timestamp": "00:21:06",
+      "listen_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3#t=1266"
+    },
+    {
+      "card": "Rinoa, Angel Wing",
+      "printing": "Scene box / collector booster non-foil",
+      "printing_certainty": "likely",
+      "foil": false,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$10",
+      "entry_target": {
+        "raw": "10",
+        "currency": "USD",
+        "minimum": 10.0,
+        "maximum": 10.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "25",
+        "currency": "USD",
+        "minimum": 25.0,
+        "maximum": 25.0
+      },
+      "reasoning": [
+        "Benefits from potential Rebel type hype as players look at Rebel synergies.",
+        "Final Fantasy IP means it is unlikely to receive a direct reprint outside of its original printing sources.",
+        "Low inventory of non-foil copies on TCGplayer."
+      ],
+      "caveats": [
+        "The card's mechanics actually trigger off flyers rather than tribal Rebels directly, creating speculative risk."
+      ],
+      "confidence": "low",
+      "start_seconds": 1469,
+      "end_seconds": 1588,
+      "evidence_excerpt": "You can get these for around $10 and I think she's going to hit 25 just on the hype from rebels.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cliff Dagel"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Rinoa, the Angel Wing",
+        "candidate_card": "Rinoa, Angel Wing",
+        "decision": "confirmed",
+        "accepted": true,
+        "explanation": "The speaker explicitly names the card 'Rinoa, the Angel Wing' and discusses its attributes and source from Final Fantasy 8, which matches the Scryfall spelling candidate 'Rinoa, Angel Wing'."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-a8c0700836c0d568",
+      "timestamp": "00:24:29",
+      "listen_url": "https://feeds.soundcloud.com/stream/2459351604-user-519789566-mtg-fast-finance-ep-543-stars.mp3#t=1469"
+    }
+  ]
+}
