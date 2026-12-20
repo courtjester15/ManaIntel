@@ -213,6 +213,7 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-12-19T05:07:57Z — mtg-fast-finance 543: **complete**; retry; automatically retained transcript; 4 picks; 12 observed model calls; 3 checkpoints reused; archive validation=success. [Details](attempts/b5494c820c4d4ce7b08de583225f41af.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/50447045256)
 - 2026-12-19T23:00:45Z — brainstorm-brewery 730: **needs_review**; retry; 3 picks; 18 observed model calls; 2 checkpoints reused; archive validation=success. [Details](attempts/26ecdc25059b4465b1cd28713e15e90c.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/50550954120)
 - 2026-12-20T04:56:51Z — mtg-fast-finance 474: **failed**; retry; automatically retained transcript; 0 picks; 10 observed model calls; 0 checkpoints reused; archive validation=success; Timing repair progress saved; bounded continuation required for remaining chunks.. [Details](attempts/b056e5becbd94fe88b6e49cf3c1065d5.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/50583275569)
+- 2026-12-20T23:32:13Z — brainstorm-brewery 646: **failed**; retry; 0 picks; 3 observed model calls; 1 checkpoints reused; 1 failed model calls; 0 unavailable-model skips; archive validation=success; Gemini transcription chunk 4/4 failed after 3.1s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status'. [Details](attempts/56e81445e9d74bc1a3f2381d7590320b.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/50695126632)
 
 ## Workflow outcomes
 
@@ -490,3 +491,4 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2026-12-19T23:03:44Z — run 50550954120/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/50550954120-1.json)
 - 2026-12-20T04:58:15Z — run 50583275569/1: preflight=success; pipeline=success; exit=1; validation=success; selected=1; . [Details](runs/50583275569-1.json)
 - 2026-12-20T10:10:59Z — run 50611621020/1: preflight=success; pipeline=skipped; exit=None; validation=skipped; selected=see queue note; Primary gate=true; queue=no eligible validated repair cohort. [Details](runs/50611621020-1.json)
+- 2026-12-20T23:33:16Z — run 50695126632/1: preflight=success; pipeline=success; exit=1; validation=success; selected=1; . [Details](runs/50695126632-1.json)
