@@ -24,12 +24,12 @@
     "review_state": "not_applicable",
     "review_reason": null,
     "review_issues": [],
-    "pipeline_version": "0.5.41",
+    "pipeline_version": "0.5.42",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-17T01:25:16Z",
+    "processed_at": "2026-12-21T05:37:13Z",
     "history": [
       {
         "status": "detected",
@@ -86,19 +86,45 @@
       {
         "status": "failed",
         "timestamp": "2026-12-17T01:25:16Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-21T05:36:46Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-21T05:36:46Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-21T05:36:49Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-21T05:36:49Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-21T05:37:04Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-21T05:37:13Z"
       }
     ],
     "error": {
       "stage": "transcribing",
-      "message": "Gemini transcription chunk 1/6 failed after 2.8s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "message": "Gemini transcription chunk 1/6 failed after 7.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "category": "transient_provider",
       "synthetic": false,
       "retryable": true,
       "provider_wide": true,
-      "attempt": 2,
+      "attempt": 3,
       "max_attempts": 3,
-      "next_retry_at": "2026-12-17T07:25:16Z",
-      "quarantined": false
+      "next_retry_at": "2026-12-23T05:37:13Z",
+      "quarantined": false,
+      "recovery_mode": "periodic_provider",
+      "recovery_interval_hours": 48
     },
     "transcription": null,
     "extraction_usage": null
