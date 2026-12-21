@@ -6,8 +6,8 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.42",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-21T05:37:13Z",
-    "latest_successful_run_at": "2026-12-19T23:03:35Z",
+    "generated_at": "2026-12-21T11:52:09Z",
+    "latest_successful_run_at": "2026-12-21T11:52:09Z",
     "generated_from": "live-feed",
     "production_mode": true,
     "source": {
@@ -9474,17 +9474,24 @@
       "extraction_profile": "cards_to_watch",
       "processing_status": "needs_review",
       "review_state": "needs_review",
-      "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+      "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
       "review_triage": {
         "priority": 0,
         "codes": [
-          "coverage"
+          "coverage",
+          "printing"
         ],
         "issues": [
           {
             "code": "coverage",
             "path": "extraction",
-            "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+            "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+            "state": "unresolved"
+          },
+          {
+            "code": "printing",
+            "path": "extraction",
+            "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
             "state": "unresolved"
           },
           {
@@ -9504,7 +9511,7 @@
         "effective_summary_json": null,
         "effective_summary_markdown": null
       },
-      "processed_at": "2026-12-07T08:04:39Z",
+      "processed_at": "2026-12-21T11:52:09Z",
       "error": null,
       "human_reviewed": false,
       "review_revision": null,

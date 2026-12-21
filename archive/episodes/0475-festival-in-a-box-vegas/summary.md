@@ -89,4 +89,4 @@
 
 ---
 
-Schema 1.1.0 · Pipeline 0.5.37 · Prompt source-recommendations-v5-evidence-guards
+Schema 1.1.0 · Pipeline 0.5.42 · Prompt source-recommendations-v5-evidence-guards
