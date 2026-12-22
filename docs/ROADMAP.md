@@ -6,6 +6,39 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.42. Next milestone: 0.6 — dependable processing.**
 
+December 21 weekly review (no runtime change). At 04:23 UTC December 22,
+last/prior week and trailing 30 days yielded 3/16, 3/17 and 17/68 new
+validated usable results; failures were 12/16, 12/17 and 41/68. This week
+initial/retry/forced usable counts were 0/4, 3/11 and 0/1, versus 1/5,
+1/8 and 1/4 the prior week. One forced attempt preserved prior output
+(three in the prior week). No unexplained empty extractions. No new
+confirmed-empty disposition observed among the usable results.
+
+Lite 503s were 10/81, 12/39 and 36/287 respectively. This week's one
+3.6 call failed with 503; the 30-day 3.6 total is one failure in six calls.
+These are episode-journal calls, excluding pilots. All 12 terminal episode
+failures stopped during transcription: ten had a 503, one hit split budget
+(FF543, subsequently recovered), and one saved timing progress (FF474,
+which later hit a repair 503). Repeated episodes and changed workloads
+limit causal interpretation; fewer Lite 503s per call did not improve usable
+throughput. No broader routing change is justified by one fallback call.
+
+BB647 (4 picks), FF543 (4) and BB730 (3, needs review) had validated usable
+results and observed publish and deploy success (50184737960, 50447045256,
+50550954120). BB730's three-pick replacement is not a coverage certification.
+FF475's forced attempt retained its three-pick baseline. No recovery was
+forced in this review. Preserve FF474's repairs and current outage eligibility;
+reinspect saved progress before a bounded continuation. FF539's saved
+correction stands. FF542's possible later pick and BB678's two late links
+still require independent source evidence; do not change clocks or approve
+claims on transcript agreement alone.
+
+All 75 scoped assertions pass. Live fidelity matched all three catalogs at
+04:24 UTC: 164 episodes, 624 picks, 83 complete, 77 needs review and four
+failed, zero findings. No source approval, new calls or deploy-only rerun.
+Next: observe ordinary cooldown recovery and independently check the open
+source windows; R2 remains open. Evidence retained in protected local scratch.
+
 0.5.42 publishes historical picks as static HTML for both shows, with
 per-show JSON and a dataset guide generated from the dashboard catalogs.
 The Picks view can copy filtered, sorted rows with spreadsheet columns.
