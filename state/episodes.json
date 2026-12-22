@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.42",
-  "updated_at": "2026-12-21T11:52:09Z",
+  "updated_at": "2026-12-22T02:11:56Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -44526,6 +44526,30 @@
         {
           "status": "failed",
           "timestamp": "2026-12-17T05:50:00Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-22T02:08:13Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-22T02:08:13Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-22T02:08:15Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-22T02:08:15Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-22T02:08:26Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-22T02:11:56Z"
         }
       ],
       "title": "A Conspiracy 2 Theory | Brainstorm Brewery #645 | Magic Finance",
@@ -44533,22 +44557,22 @@
       "published_at": "2025-04-25T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 1,
+      "attempt_count": 2,
       "pick_count": 0,
       "error": {
         "stage": "transcribing",
-        "message": "Gemini transcription chunk 1/4 failed after 3.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "message": "Gemini transcription chunk 4/4 failed after 60.6s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
         "category": "transient_provider",
         "synthetic": false,
         "retryable": true,
         "provider_wide": true,
-        "attempt": 1,
+        "attempt": 2,
         "max_attempts": 3,
-        "next_retry_at": "2026-12-17T11:50:00Z",
+        "next_retry_at": "2026-12-22T08:11:56Z",
         "quarantined": false
       },
       "status": "failed",
-      "updated_at": "2026-12-17T05:50:00Z",
+      "updated_at": "2026-12-22T02:11:56Z",
       "output_directory": "episodes/0645-a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance"
     },
     "tag:soundcloud,2010:tracks/2459351604": {
