@@ -29,7 +29,7 @@
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-21T05:37:13Z",
+    "processed_at": "2026-12-23T05:58:54Z",
     "history": [
       {
         "status": "detected",
@@ -110,18 +110,42 @@
       {
         "status": "failed",
         "timestamp": "2026-12-21T05:37:13Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-23T05:58:33Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-23T05:58:34Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-23T05:58:36Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-23T05:58:36Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-23T05:58:50Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-23T05:58:54Z"
       }
     ],
     "error": {
       "stage": "transcribing",
-      "message": "Gemini transcription chunk 1/6 failed after 7.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "message": "Gemini transcription chunk 1/6 failed after 3.3s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "category": "transient_provider",
       "synthetic": false,
       "retryable": true,
       "provider_wide": true,
-      "attempt": 3,
+      "attempt": 4,
       "max_attempts": 3,
-      "next_retry_at": "2026-12-23T05:37:13Z",
+      "next_retry_at": "2026-12-25T05:58:54Z",
       "quarantined": false,
       "recovery_mode": "periodic_provider",
       "recovery_interval_hours": 48
