@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.42",
-  "updated_at": "2026-12-23T05:58:54Z",
+  "updated_at": "2026-12-23T11:30:39Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -42946,6 +42946,42 @@
         {
           "status": "needs_review",
           "timestamp": "2026-12-09T03:04:24Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-23T11:30:30Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-23T11:30:30Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-23T11:30:30Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-23T11:30:30Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-23T11:30:37Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-12-23T11:30:37Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-12-23T11:30:37Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-23T11:30:39Z"
+        },
+        {
+          "status": "needs_review",
+          "timestamp": "2026-12-23T11:30:39Z"
         }
       ],
       "title": "MTG Fast Finance Ep 542: Dune Secret Lairs On Deck",
@@ -42953,11 +42989,11 @@
       "published_at": "2026-12-03T01:47:24Z",
       "source_id": "mtg-fast-finance",
       "source_name": "MTG Fast Finance",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "pick_count": 2,
       "error": null,
       "status": "needs_review",
-      "updated_at": "2026-12-09T03:04:24Z",
+      "updated_at": "2026-12-23T11:30:39Z",
       "output_directory": "episodes/0542-dune-secret-lairs-on-deck",
       "transcription": {
         "provider": "Gemini",
@@ -43167,7 +43203,21 @@
           "reason": "Unclear speaker identity due to missing transcript speaker labels and lack of named handoffs.",
           "state": "unresolved"
         }
-      ]
+      ],
+      "last_attempt_error": {
+        "stage": "extracting",
+        "message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 6,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-30T11:30:39Z",
+        "quarantined": false,
+        "recovery_mode": "periodic_provider",
+        "recovery_interval_hours": 168
+      }
     },
     "brainstorm-brewery:https://brainstormbrewery.com/?p=36668": {
       "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36668",
