@@ -1,0 +1,27 @@
+# Nightly engineering operating queue
+
+Owner-authorized nightly launches: 22:00, 22:20, 22:40, 23:00 and 23:20 America/New_York. Each uses a fresh project session on GPT-6.2 Sol, low reasoning. These are launch intervals, not task deadlines. Aim to leave a safe checkpoint by 23:30; finish an essential validation/persistence step safely rather than abandoning it. Local Codex automation requires the computer/app to be available. Existing cloud episode schedules remain separate.
+
+The comparative reliability/source-quality review stays weekly, Monday 23:00, in a fresh project session. Nightly work reads its findings and does a quick current-state/evidence/regression check before acting; do not repeat the full historical audit five times a night. The weekly review still follows WORKING_AGREEMENT.md's full analysis prerequisite. Consider twice weekly only if a concrete monitoring need warrants it.
+
+## Recover context and finish work
+
+Read AGENTS.md, WORKING_AGREEMENT.md, ROADMAP.md, this queue and ENGINEERING_DIGEST.md. Recover the applicable GitHub issue/PR, current branch/head, active work and last verification. GitHub issues/PRs and committed docs are the durable record; local checkpoints supplement them. Prefer completing and reconciling existing work over creating additional PRs. Reuse its issue/PR where appropriate. Follow ManaIntel's standing direct production deployment authorization and data/review gates; do not import ManaSpec's release rules blindly.
+
+Each run chooses one measurable bounded slice after inspecting evidence. Advance another unblocked item if necessary, or investigate a recurring blocker. Do not repeat unchanged provider failures or manufacture changes. Broader code cleanup, dependency maintenance, accessibility, performance and architecture work must serve the two-show static archive. Research external products only when it answers a concrete product decision. No speculative feature expansion, new spending, accounts or sources.
+
+## Exclusive writer rule
+
+Before repository edits or remote mutations, acquire the canonical shared lock at C:\Dev\ManaIntel\.tmp\manaintel-engineering.lock with an atomic directory creation that fails if it exists (PowerShell New-Item without -Force, with -ErrorAction Stop). Put .active and an owner record inside it with chat/run identity, task, branch and start time. Hold it through writes, pushes and final checkpoint. All nightly and weekly workers use this same path, including workers in other worktrees. Separate worktrees alone do not protect dependent PR stacks.
+
+If held, perform read-only investigation/verification on an isolated disposable copy, or finish quietly. Do not edit the canonical workspace or touch the same issue/branch/PR stack. Never remove a lock merely because it is old; verify its owning run has finished before recovering it. Release only your own lock by removing its known owner/protection files and the now-empty directory. Do not recursively delete evidence. The .active marker protects it from scratch cleanup.
+
+This lock coordinates local Codex workers; it does not replace checking GitHub Actions production writers and synchronizing archive/state before a push. Do not race scheduled cloud writes.
+
+## Durable handoff and weekly digest
+
+Before finishing, record the task/issue/PR, branch/head, what changed, actual checks/deployment outcome, unresolved uncertainty and one concrete next step. Update this queue or the issue/PR with concise evidence; no checkpoint should exist only in local scratch. Record verified outcome, not intentions. Maintain ENGINEERING_DIGEST.md once weekly with completed work, outstanding PRs, recurring blockers, architectural decisions and next priorities.
+
+Current priority: inspect fresh production evidence and the last weekly analysis, then resume R2 independent checks of FF542's possible later recommendation and BB678's two late links. Reinspect retained progress before any recovery. Preserve all saved reviews and source uncertainty. If local media/browser dependencies repeatedly block progress, investigate a bounded alternative automated test/reading path; a synthetic headless Chromium pilot may test UI behavior but cannot certify source audio. Existing Node journeys and scoped evaluation assertions remain useful.
+
+Keep the free-tier request budgets, primary reserve, cooldowns, lifetime counters, new-release priority, checkpoint binding and source-review requirements. Never auto-approve ambiguous picks. Use only the in-app browser for browser interaction; no native desktop or external-browser control. Follow scratch preview/apply rules.

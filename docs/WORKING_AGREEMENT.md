@@ -87,3 +87,8 @@ Documentation-only edits, generated backfill and time passing do not earn versio
 ## Durable handoff
 
 After a pass, update the roadmap with item/state, result and evidence/commit, remaining uncertainty and next action. Mark milestones complete only when their gates are met. When progress depends on naturally accumulating evidence, record that dependency and choose independent useful work; do not manufacture live runs to satisfy a release checklist.
+
+
+## Fresh nightly sessions
+
+The owner authorizes nightly fresh-session engineering launches using the schedule, exclusive writer protocol and durable handoff in [NIGHTLY_ENGINEERING.md](NIGHTLY_ENGINEERING.md). Keep the full comparative reliability/source-quality review weekly; nightly work implements its findings after checking current evidence. Maintain [ENGINEERING_DIGEST.md](ENGINEERING_DIGEST.md) weekly. Existing data, free-tier, source-review and deployment gates continue to apply.
