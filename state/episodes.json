@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.42",
-  "updated_at": "2026-12-24T06:03:09Z",
+  "updated_at": "2026-12-24T11:30:38Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -42196,6 +42196,50 @@
         {
           "status": "needs_review",
           "timestamp": "2026-12-09T04:47:44Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-24T11:30:17Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-24T11:30:17Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-24T11:30:19Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-24T11:30:19Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-24T11:30:33Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-12-24T11:30:33Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-12-24T11:30:33Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2026-12-24T11:30:38Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2026-12-24T11:30:38Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2026-12-24T11:30:38Z"
+        },
+        {
+          "status": "needs_review",
+          "timestamp": "2026-12-24T11:30:38Z"
         }
       ],
       "title": "MTG Fast Finance EP 476: Final Fantasy x MTG Kicks Off",
@@ -42203,11 +42247,11 @@
       "published_at": "2025-05-15T23:11:18Z",
       "source_id": "mtg-fast-finance",
       "source_name": "MTG Fast Finance",
-      "attempt_count": 5,
+      "attempt_count": 6,
       "pick_count": 2,
       "error": null,
       "status": "needs_review",
-      "updated_at": "2026-12-09T04:47:44Z",
+      "updated_at": "2026-12-24T11:30:38Z",
       "output_directory": "episodes/0476-final-fantasy-x-mtg-kicks-off",
       "transcription": {
         "provider": "Gemini",
@@ -42435,7 +42479,7 @@
       "extraction_usage": {
         "cache_tokens_details": null,
         "cached_content_token_count": null,
-        "candidates_token_count": 706,
+        "candidates_token_count": 373,
         "candidates_tokens_details": null,
         "prompt_token_count": 14278,
         "prompt_tokens_details": [
@@ -42447,23 +42491,29 @@
         "thoughts_token_count": null,
         "tool_use_prompt_token_count": null,
         "tool_use_prompt_tokens_details": null,
-        "total_token_count": 14984,
+        "total_token_count": 14651,
         "traffic_type": null
       },
       "extraction_model": "gemini-3.5-flash-lite",
-      "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+      "review_reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
       "review_issues": [
         {
           "code": "coverage",
           "path": "extraction",
-          "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness.",
+          "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+          "state": "unresolved"
+        },
+        {
+          "code": "printing",
+          "path": "extraction",
+          "reason": "Forced reprocessing omitted published recommendations or changed their known printing identities or host attribution; the previous recommendations were retained for review. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Fewer than four MTG Fast Finance recommendations; verify section completeness. Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
           "state": "unresolved"
         },
         {
           "code": "coverage",
           "path": "section",
           "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
-          "state": "diagnostic"
+          "state": "unresolved"
         }
       ]
     },
