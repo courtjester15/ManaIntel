@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.42",
-  "updated_at": "2026-12-23T11:30:39Z",
+  "updated_at": "2026-12-24T00:20:33Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -44648,6 +44648,50 @@
         {
           "status": "failed",
           "timestamp": "2026-12-22T02:11:56Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-24T00:19:30Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-24T00:19:30Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-24T00:19:31Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-24T00:19:31Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-24T00:19:40Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-12-24T00:20:17Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-12-24T00:20:17Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2026-12-24T00:20:33Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2026-12-24T00:20:33Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2026-12-24T00:20:33Z"
+        },
+        {
+          "status": "needs_review",
+          "timestamp": "2026-12-24T00:20:33Z"
         }
       ],
       "title": "A Conspiracy 2 Theory | Brainstorm Brewery #645 | Magic Finance",
@@ -44655,23 +44699,173 @@
       "published_at": "2025-04-25T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 2,
-      "pick_count": 0,
-      "error": {
-        "stage": "transcribing",
-        "message": "Gemini transcription chunk 4/4 failed after 60.6s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 2,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-22T08:11:56Z",
-        "quarantined": false
+      "attempt_count": 3,
+      "pick_count": 10,
+      "error": null,
+      "status": "needs_review",
+      "updated_at": "2026-12-24T00:20:33Z",
+      "output_directory": "episodes/0645-a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance",
+      "transcription": {
+        "provider": "Gemini",
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "chunk_count": 4,
+        "duration_seconds": 3527,
+        "usage": [
+          {
+            "chunk": 1,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 53.773,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 23196,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22693,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22499
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 194
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 45889,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 2,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 44.377,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 19615,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22694,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 194
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 42309,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 3,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 50.599,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 20945,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22694,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 194
+                },
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 43639,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 4,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 827,
+            "request_seconds": 36.337,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 17463,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 20871,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 194
+                },
+                {
+                  "modality": "AUDIO",
+                  "token_count": 20677
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 38334,
+              "traffic_type": null
+            }
+          }
+        ],
+        "timing_adjustments": 0,
+        "audio_dispositions": []
       },
-      "status": "failed",
-      "updated_at": "2026-12-22T02:11:56Z",
-      "output_directory": "episodes/0645-a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance"
+      "extraction_usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 3129,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 23493,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 23493
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 26622,
+        "traffic_type": null
+      },
+      "extraction_model": "gemini-3.5-flash-lite",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "review_issues": [
+        {
+          "code": "identity",
+          "path": "recommendations/7",
+          "reason": "Card name has no exact match in Scryfall.",
+          "state": "unresolved"
+        }
+      ]
     },
     "tag:soundcloud,2010:tracks/2459351604": {
       "guid": "tag:soundcloud,2010:tracks/2459351604",

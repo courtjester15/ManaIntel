@@ -1,0 +1,776 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Automated transcription and extraction; verify against the linked source audio.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15659",
+    "episode_number": 645,
+    "title": "A Conspiracy 2 Theory | Brainstorm Brewery #645 | Magic Finance",
+    "published_at": "2025-04-25T06:00:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3",
+    "episode_url": "https://brainstormbrewery.com/a-conspiracy-2-theory-brainstorm-brewery-645-magic-finance/",
+    "duration_seconds": 3527,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Corbin (@CHosler), Cass (@devotedDruid), DJ (@CardgardenMTG), and Jason (@jasonEAlt) talk about the only real currency, hot takes on what magic is and more. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "identity",
+        "path": "recommendations/7",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      }
+    ],
+    "pipeline_version": "0.5.42",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-24T00:20:33Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-17T05:49:44Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-17T05:49:45Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-17T05:49:45Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-17T05:49:56Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-17T05:50:00Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-22T02:08:13Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-22T02:08:13Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-22T02:08:15Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-22T02:08:15Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-22T02:08:26Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-22T02:11:56Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-24T00:19:30Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-24T00:19:30Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-24T00:19:31Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-24T00:19:31Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-24T00:19:40Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-24T00:20:17Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-24T00:20:17Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-24T00:20:33Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-24T00:20:33Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-24T00:20:33Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-24T00:20:33Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 4,
+      "duration_seconds": 3527,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 53.773,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 23196,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22693,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 194
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 45889,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 44.377,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 19615,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22694,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 194
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 42309,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 50.599,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 20945,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22694,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 194
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 43639,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 827,
+          "request_seconds": 36.337,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 17463,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 20871,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 194
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 20677
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 38334,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 0,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 3129,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 23493,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 23493
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 26622,
+      "traffic_type": null
+    }
+  },
+  "section": {
+    "located": true,
+    "start_seconds": 2175,
+    "end_seconds": 3505,
+    "label": "Breaking Bulk / Pick of the Week",
+    "confidence": "high",
+    "review_reason": null,
+    "start_signal": "explicit_section_marker",
+    "end_signal": "explicit_section_end"
+  },
+  "recommendations": [
+    {
+      "card": "Stalwart Shield-Bearers",
+      "printing": "Rise of the Eldrazi",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$3",
+      "entry_target": {
+        "raw": "$3",
+        "currency": "USD",
+        "minimum": 3.0,
+        "maximum": 3.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Toughness Matters meta is returning with cards like Fellow Tharr and Betour making players look at big defenders."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 2195,
+      "end_seconds": 2245,
+      "evidence_excerpt": "I am looking at an old magic card that got real good with the Tarcir stuff. It is from Rise of the Eldrazi and it is a white common.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Jason"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-75ca191a48f417af",
+      "timestamp": "00:36:35",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=2195"
+    },
+    {
+      "card": "Molten Tributary",
+      "printing": null,
+      "printing_certainty": "ambiguous",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$1",
+      "entry_target": {
+        "raw": "$1",
+        "currency": "USD",
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Card is played in standard and sees high demand in buylists.",
+        "Self-sustards in control mirrors by going back into the deck."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 2341,
+      "end_seconds": 2363,
+      "evidence_excerpt": "Card is like a dollar retail and it's like over $2 on bilist... We're playing with this card in standard. It is very good.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cass"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Marine River Regent",
+        "candidate_card": "Molten Tributary",
+        "decision": "corrected",
+        "accepted": true,
+        "explanation": "The speaker actually said 'Molten Tributary' instead of 'Marine River Regent'."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-d08948f4fb772aa8",
+      "timestamp": "00:39:01",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=2341"
+    },
+    {
+      "card": "Disruptive Student",
+      "printing": "Urza's Saga",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$1",
+      "entry_target": {
+        "raw": "$1",
+        "currency": "USD",
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Spiked towards the end of last year to $1.50 market price."
+      ],
+      "caveats": [
+        "Most recent sales are under 50 cents, indicating potential direct data artifact."
+      ],
+      "confidence": "low",
+      "start_seconds": 2442,
+      "end_seconds": 2590,
+      "evidence_excerpt": "Disruptive student is a three mana one-one blue creature... At the end of last year, it went from not at all worth picking to $1.50 market price",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-d3315fbe59dcff13",
+      "timestamp": "00:40:42",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=2442"
+    },
+    {
+      "card": "Deadly Plot",
+      "printing": "Foundations",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Instant speed reanimation to the battlefield is strong.",
+        "Double entendre name (deadly plot / cemetery plot)."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 2613,
+      "end_seconds": 2715,
+      "evidence_excerpt": "It's a black uncommon from foundations... Choose one. Destroy creature or planeswalker or return a zombie creature card from your graveyard to the battlefield tapped.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "DJ"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-87d146c43f259f39",
+      "timestamp": "00:43:33",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=2613"
+    },
+    {
+      "card": "Profane Transfusion",
+      "printing": null,
+      "printing_certainty": "ambiguous",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "watch",
+      "mentioned_price": "$1",
+      "entry_target": {
+        "raw": "$1",
+        "currency": "USD",
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "High synergy card in the Taval commander deck."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 3021,
+      "end_seconds": 3072,
+      "evidence_excerpt": "Profane Transfusion. How's that card still $1? I don't get it... it's a high synergy card in the Taval deck... So, Profane transfusion is a card to watch, I would say.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Jason"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-c39408184b7385cd",
+      "timestamp": "00:50:21",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=3021"
+    },
+    {
+      "card": "Platinum Angel",
+      "printing": null,
+      "printing_certainty": "ambiguous",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Prevents you from losing, allowing you to take as much damage from Taval as you want.",
+        "Unlikely to be reprinted soon due to recent white flash version in Foundations."
+      ],
+      "caveats": [],
+      "confidence": "high",
+      "start_seconds": 3060,
+      "end_seconds": 3130,
+      "evidence_excerpt": "Platinum Angel means you cannot lose, so you can take as much damage from Taval as you want... I don't think Platinum Angel itself will be reprinted soon.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Jason"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-205810edb8eb5a57",
+      "timestamp": "00:51:00",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=3060"
+    },
+    {
+      "card": "Will of the Mardu",
+      "printing": "Tarkir Dragonstorm Commander",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$6 to $7",
+      "entry_target": {
+        "raw": "$6 to $7",
+        "currency": "USD",
+        "minimum": 6.0,
+        "maximum": 7.0
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "$10",
+        "currency": "USD",
+        "minimum": 10.0,
+        "maximum": 10.0
+      },
+      "reasoning": [
+        "Unlikely to be reprinted anytime soon due to being named Will of the Maru."
+      ],
+      "caveats": [],
+      "confidence": "high",
+      "start_seconds": 3165,
+      "end_seconds": 3195,
+      "evidence_excerpt": "Will of the Maru from Tarkir Dragonstorm Commander is like $6 to $7 right now, and I think it's going to be $10 card.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Corbin"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Will of the Maru",
+        "candidate_card": "Will of the Mardu",
+        "decision": "corrected",
+        "accepted": true,
+        "explanation": "The speaker says \"Will of the Mardu\" and the correct Scryfall spelling is provided as Will of the Mardu."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-5df1229c57b42cdc",
+      "timestamp": "00:52:45",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=3165"
+    },
+    {
+      "card": "Netheroy, Apex of Death",
+      "printing": "Ikoria",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$2.50",
+      "entry_target": {
+        "raw": "$2.50",
+        "currency": "USD",
+        "minimum": 2.5,
+        "maximum": 2.5
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Brings back creatures with zero power, including those with negative power mechanics."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 3261,
+      "end_seconds": 3319,
+      "evidence_excerpt": "Netheroy, Apex of Death... now Netheroy is $2.50 roughly... It's sold out at two bucks on card kingdom most versions.",
+      "review_status": "needs_review",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Corbin"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-cf5dec8968f34b7e",
+      "timestamp": "00:54:21",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=3261"
+    },
+    {
+      "card": "Scourge of the Skyclaves",
+      "printing": null,
+      "printing_certainty": "ambiguous",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": null,
+      "entry_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Works with Netheroy due to negative power scaling."
+      ],
+      "caveats": [],
+      "confidence": "medium",
+      "start_seconds": 3330,
+      "end_seconds": 3390,
+      "evidence_excerpt": "Scourge of the Skyclaves has star star where its power and toughness are equal to 20 minus the highest life total among players. The point is having negative power works for Netheroy.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Corbin"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-33fa11c0f26c60e1",
+      "timestamp": "00:55:30",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=3330"
+    },
+    {
+      "card": "Torpor Orb",
+      "printing": null,
+      "printing_certainty": "ambiguous",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$14.64",
+      "entry_target": {
+        "raw": "$14.64",
+        "currency": "USD",
+        "minimum": 14.64,
+        "maximum": 14.64
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "null",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "reasoning": [
+        "Supply of the card is dwindling.",
+        "One of the best cards in modern against current metagame threats."
+      ],
+      "caveats": [],
+      "confidence": "high",
+      "start_seconds": 3394,
+      "end_seconds": 3450,
+      "evidence_excerpt": "Torpor Orb... TCG player direct net after fees on a new frexia copy is $14.64... Get your torpor orbs before they get expensive again.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "Cast"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-292599839091975e",
+      "timestamp": "00:56:34",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_645_A_Conspiracy_2_theroy.mp3#t=3394"
+    }
+  ]
+}
