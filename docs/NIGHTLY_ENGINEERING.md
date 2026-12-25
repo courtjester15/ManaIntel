@@ -25,3 +25,27 @@ Before finishing, record the task/issue/PR, branch/head, what changed, actual ch
 Current priority: inspect fresh production evidence and the last weekly analysis, then resume R2 independent checks of FF542's possible later recommendation and BB678's two late links. Reinspect retained progress before any recovery. Preserve all saved reviews and source uncertainty. If local media/browser dependencies repeatedly block progress, investigate a bounded alternative automated test/reading path; a synthetic headless Chromium pilot may test UI behavior but cannot certify source audio. Existing Node journeys and scoped evaluation assertions remain useful.
 
 Keep the free-tier request budgets, primary reserve, cooldowns, lifetime counters, new-release priority, checkpoint binding and source-review requirements. Never auto-approve ambiguous picks. Use only the in-app browser for browser interaction; no native desktop or external-browser control. Follow scratch preview/apply rules.
+
+## December 25 nightly checkpoint
+
+Direct master handoff from production `bb250f0`; the GitHub inventory showed
+no open issues or PRs. Archive validation passed, all 75 scoped assertions
+passed, and all three served catalogs matched at 23:32 UTC (165 episodes,
+634 picks, zero findings).
+
+Scheduled [FF472](https://github.com/courtjester15/ManaIntel/actions/runs/51692113981)
+ended on a Lite transcription 503. Scheduled
+[BB646](https://github.com/courtjester15/ManaIntel/actions/runs/51735570752)
+hit a Lite repair 503 followed by a 3.6 repair 504. Both validated,
+persisted their attempt records and successfully deployed Pages. The
+[cleanup run](https://github.com/courtjester15/ManaIntel/actions/runs/51778463820)
+found no eligible validated repair cohort. The November 16 queued dispatch
+43799681206 still had no jobs or timestamp movement at review.
+
+R2 evidence check: the retained independent BB678 reading starts at 50:40
+and therefore cannot support changes to either earlier link. FF542's
+possible later recommendation still needs independent audio context. The
+local independent reader lacks ffmpeg and faster-whisper. Next: use the
+existing targeted reader on an analysis host with those dependencies for
+BB678 at 45:00 through 50:40, then check FF542 around 30:20 for purchase
+context. No provider calls or review changes from this pass.
