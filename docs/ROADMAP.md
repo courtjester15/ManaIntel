@@ -986,3 +986,10 @@ No extraction/review decisions changed. Corrected the prior false punctuation
 alarm and pinned the diagnosis/reports. Scratch preview/apply reclaimed 0 MiB;
 new staged copies removed. Next: review-queue prioritization as independent work;
 R2 source verification and visual/playback QA remain outstanding.
+
+December 25 early engineering: independent-reader dependencies now import and
+packaged ffmpeg executes locally. The bounded BB678 45:00–50:40 source check
+stopped before audio processing on Hugging Face model vocabulary HTTP 403;
+no inference calls, source corrections or approvals. See NIGHTLY_ENGINEERING.md
+for reusable isolated setup and exact snapshot. Next: resolve authorized model
+access on an analysis host, then finish the source check; do not repeat installs.

@@ -49,3 +49,32 @@ local independent reader lacks ffmpeg and faster-whisper. Next: use the
 existing targeted reader on an analysis host with those dependencies for
 BB678 at 45:00 through 50:40, then check FF542 around 30:20 for purchase
 context. No provider calls or review changes from this pass.
+
+### Independent reader follow-up, December 25
+
+Installed isolated dependencies under `.ffw-work/independent-reader-deps`
+(faster-whisper 1.2.1, CTranslate2 4.9.5, imageio-ffmpeg 0.8.2).
+The packaged ffmpeg executable runs and `from faster_whisper import WhisperModel`
+succeeds on this machine. Missing packages and Windows execution are therefore
+not the current blocker. No global Python or system PATH changes were made.
+
+The targeted BB678 2700/340-second run stopped before audio processing:
+Hugging Face returned HTTP 403 downloading `vocabulary.txt` for the
+`Systran/faster-whisper-small.en` snapshot
+`d1d751a5f8271d482d14ca55d9e2deeebbae577f` through its resolve-cache endpoint.
+No independent reading was produced, no Gemini calls were spent, and no archive
+or review was changed. Do not reinstall or repeat the unchanged download.
+Next: establish an authorized accessible model download on an analysis host,
+then run the saved source window; keep model access separate from source quality.
+
+To reuse the installed reader in PowerShell, set process-local paths:
+
+```powershell
+$env:PYTHONPATH='.ffw-work/independent-reader-deps;src;.ffw-work/pythondeps'
+$env:PATH="${PWD}\.ffw-work\independent-reader-deps\bin;$env:PATH"
+python tools/quality_comparison.py --phase independent --clip brainstorm-brewery 678 2700 340
+```
+
+The bin directory contains the imageio-packaged ffmpeg copied as `ffmpeg.exe`.
+This command requires model access to be resolved first. Partial model downloads
+remain private in `.ffw-work/asr-models`; they are not source evidence.
