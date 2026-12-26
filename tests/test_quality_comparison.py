@@ -61,6 +61,34 @@ class IndependentClipTests(unittest.TestCase):
         transcribe.assert_called_once_with(model, "small.en", episode, output, 2700, 340)
         provider_comparison.assert_not_called()
 
+    def test_local_snapshot_preflight_and_offline_model_loading(self):
+        root = workspace_temp(self)
+        model_dir = root / "snapshot"
+        model_dir.mkdir()
+        output = root / "reports"
+        episode = {"source_id": BB, "episode_number": 678}
+        whisper = SimpleNamespace(WhisperModel=Mock())
+        argv = ["--phase", "independent", "--clip", BB, "678", "2700", "340",
+                "--output", str(output), "--independent-model-dir", str(model_dir)]
+        with (patch.dict("sys.modules", {"faster_whisper": whisper}),
+              patch("tools.quality_comparison.load_json", return_value={"episodes": [episode]}),
+              patch("tools.quality_comparison.source_clip") as transcribe):
+            with redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit):
+                main(argv)
+            self.assertIn("missing config.json, model.bin, tokenizer.json, vocabulary.txt", stderr.getvalue())
+            whisper.WhisperModel.assert_not_called()
+            transcribe.assert_not_called()
+            self.assertFalse(output.exists())
+
+            for name in ("config.json", "model.bin", "tokenizer.json", "vocabulary.txt"):
+                (model_dir / name).touch()
+            main(argv)
+            whisper.WhisperModel.assert_called_once_with(
+                str(model_dir.resolve()), device="cpu", compute_type="int8",
+                download_root=".ffw-work/asr-models", local_files_only=True)
+            transcribe.assert_called_once_with(
+                whisper.WhisperModel.return_value, "small.en/local/snapshot", episode, output, 2700, 340)
+
     def test_cli_rejects_the_wrong_phase_invalid_clocks_and_missing_episode(self):
         for argv, message in (
                 (["--phase", "source", "--clip", BB, "678", "2700", "340"], "requires --phase independent"),

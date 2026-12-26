@@ -999,3 +999,9 @@ picks, needs review); live catalog fidelity, archive validation and 75
 scoped assertions passed. R2 remains open: both missing pinned model files
 returned HTTP 403 via alternate upstream routes. Use an authorized host with
 the complete snapshot for BB678 45:00–50:40. See NIGHTLY_ENGINEERING.md.
+
+December 25 nightly reader handoff: the R2 tool can use a complete local
+small.en snapshot and fails early on missing model files. The partial snapshot
+still lacks tokenizer.json and vocabulary.txt. See NIGHTLY_ENGINEERING.md for
+the command and validation. Next: run the BB678 window on an authorized host
+with the complete snapshot.

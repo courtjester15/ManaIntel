@@ -113,7 +113,7 @@ def source_clip(asr, model_name, episode, output, start, duration):
     return audio
 
 
-def independent(output, clips=INDEPENDENT_CLIPS):
+def independent(output, clips=INDEPENDENT_CLIPS, model_dir=None):
     """Read source windows without accessing credentials or durable state."""
     episodes = load_json(Path("archive/index.json"))["episodes"]
     selected = []
@@ -124,12 +124,22 @@ def independent(output, clips=INDEPENDENT_CLIPS):
             raise ValueError(f"Expected one archived episode for {source}/{number}; found {len(matches)}.")
         selected.append((matches[0], start, duration))
 
+    model_name = "small.en"
+    if model_dir is not None:
+        required = ("config.json", "model.bin", "tokenizer.json", "vocabulary.txt")
+        missing = [name for name in required if not (model_dir / name).is_file()]
+        if missing:
+            raise ValueError(f"Incomplete local small.en snapshot at {model_dir}: missing {', '.join(missing)}")
+        model_name = f"small.en/local/{model_dir.resolve().name}"
+
     from faster_whisper import WhisperModel
 
+    model = WhisperModel(str(model_dir.resolve()) if model_dir is not None else "small.en",
+                         device="cpu", compute_type="int8", download_root=".ffw-work/asr-models",
+                         local_files_only=model_dir is not None)
     output.mkdir(parents=True, exist_ok=True)
-    model = WhisperModel("small.en", device="cpu", compute_type="int8", download_root=".ffw-work/asr-models")
     for episode, start, duration in selected:
-        source_clip(model, "small.en", episode, output, start, duration)
+        source_clip(model, model_name, episode, output, start, duration)
 
 
 def repair_anchor_scores(segments, anchors):
@@ -294,9 +304,13 @@ def main(argv=None):
     parser.add_argument("--output", type=Path)
     parser.add_argument("--clip", nargs=4, metavar=("SOURCE", "EPISODE", "START", "DURATION"),
                         help="One independent source window. Use whole seconds for start and duration.")
+    parser.add_argument("--independent-model-dir", type=Path,
+                        help="Use a complete local Systran faster-whisper-small.en snapshot.")
     args = parser.parse_args(argv)
     if args.clip and args.phase != "independent":
         parser.error("--clip requires --phase independent")
+    if args.independent_model_dir is not None and args.phase != "independent":
+        parser.error("--independent-model-dir requires --phase independent")
     if args.phase == "independent":
         output_root = Path(".ffw-work/quality-independent")
         if args.clip:
@@ -312,7 +326,7 @@ def main(argv=None):
         else:
             clips = INDEPENDENT_CLIPS
         try:
-            independent(args.output or output_root / "reports", clips)
+            independent(args.output or output_root / "reports", clips, args.independent_model_dir)
         except ValueError as exc:
             parser.error(str(exc))
     else:

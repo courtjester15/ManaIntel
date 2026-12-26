@@ -94,3 +94,21 @@ No independent reading, episode dispatch, provider inference or review
 change resulted. Next: use an authorized analysis host with a complete
 snapshot for BB678 45:00–50:40, then FF542 around 30:20. Skip further
 unchanged downloads on this host. This checkpoint is documentation only.
+
+### December 25 22:20 nightly checkpoint
+
+Master baseline d31b3ae, no open issues or PRs. The independent reader now
+accepts an explicit complete local small.en snapshot. It checks all four
+required files before loading the model or downloading source audio, and marks
+local-snapshot provenance in the resulting report. On an authorized analysis
+host, use the existing targeted command with
+`--independent-model-dir <complete-snapshot-directory>`. Supply the pinned
+snapshot listed above and use a separate output directory if retaining an
+earlier reading of the same window.
+
+Six focused tests passed. The real partial snapshot was rejected for its two
+missing files before audio processing. Archive validation and 75 scoped
+assertions passed. The prior BB732 run's publish and Pages jobs succeeded, and
+all three live catalogs matched 166 episodes and 640 picks at 03:20 UTC.
+No source audio was decoded, and source review remains open. Next: run BB678
+45:00–50:40 with the complete pinned snapshot, then check FF542 around 30:20.
