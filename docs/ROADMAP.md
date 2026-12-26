@@ -1005,3 +1005,10 @@ small.en snapshot and fails early on missing model files. The partial snapshot
 still lacks tokenizer.json and vocabulary.txt. See NIGHTLY_ENGINEERING.md for
 the command and validation. Next: run the BB678 window on an authorized host
 with the complete snapshot.
+
+December 25 BB678 source-clock follow-up: recovered the exact pinned local
+model and decoded the 45:00-50:40 source window. Independent ASR locates both
+named picks earlier than their published starts. See NIGHTLY_ENGINEERING.md
+for anchors, method and verification. Next: bracket the handoffs for a
+time-only correction while preserving existing saved reviews, then check
+FF542 near 30:20.

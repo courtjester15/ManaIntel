@@ -119,3 +119,29 @@ Pages in deploy-only mode. All three served catalogs matched 166 episodes and
 640 picks at 03:22:44 UTC. Local discovery passed 330 of 333 tests initially.
 The three nested Git tests failed under sandbox Git configuration and passed
 on rerun with working subprocess access. No production episode was processed.
+
+### December 25 22:40 nightly checkpoint
+
+Master baseline `6afc44a`, no open issues or PRs. The two missing small.en
+metadata files were recovered from ordinary Git blobs at the pinned revision
+using Windows certificate trust and a no-checkout clone with Git LFS smudging
+disabled. The tokenizer, vocabulary and cached config match the pinned tree
+blob IDs, and the cached weights match its LFS SHA-256. This resolves the
+local model-access blocker without another weights download.
+
+BB678 local ASR decoded the full 340 seconds from 45:00 through 50:40. It
+places the Pick of the Week transition around 48:40, the Academy Manufactor
+name around 49:04 (published start 51:53), and the Argothian Enchantress
+name around 50:07 (published start 53:21). These are approximate speech
+anchors and support a source-clock discrepancy. They do not establish
+precise handoff boundaries, the full second pick ending or speaker
+identity. No timestamps or saved reviews were edited. Preserve the private
+reading at .ffw-work/quality-independent/bb678-pinned-dec25. Next: bracket
+both handoffs against the source before preparing a time-only correction,
+then use the recovered snapshot for FF542 near 30:20.
+
+Archive validation, 75 scoped assertions and 11 review journeys passed.
+The last production run 51889671637 had successful publish and Pages jobs.
+At 03:40 UTC all three live catalogs matched 166 episodes and 640 picks.
+No episode dispatch, cloud inference or new Pages deployment was needed for
+this evidence checkpoint.
