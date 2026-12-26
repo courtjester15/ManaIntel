@@ -78,3 +78,19 @@ python tools/quality_comparison.py --phase independent --clip brainstorm-brewery
 The bin directory contains the imageio-packaged ffmpeg copied as `ffmpeg.exe`.
 This command requires model access to be resolved first. Partial model downloads
 remain private in `.ffw-work/asr-models`; they are not source evidence.
+
+### December 25 22:00 nightly checkpoint
+
+Master fast-forwarded to production `eaad6d8`; no open issues or PRs.
+Scheduled [run 51867529519](https://github.com/courtjester15/ManaIntel/actions/runs/51867529519)
+published BB732 with six picks and a pending review. Publish and Pages jobs
+succeeded. Archive validation and all 75 scoped assertions passed. At 03:00:54
+UTC all three live catalogs matched 166 episodes and 640 picks.
+
+R2 BB678 model access: the pinned small.en snapshot has config and weights,
+but lacks both vocabulary.txt and tokenizer.json. Both files returned HTTP
+403 on the upstream raw and explicit direct-download routes under Python TLS.
+No independent reading, episode dispatch, provider inference or review
+change resulted. Next: use an authorized analysis host with a complete
+snapshot for BB678 45:00–50:40, then FF542 around 30:20. Skip further
+unchanged downloads on this host. This checkpoint is documentation only.

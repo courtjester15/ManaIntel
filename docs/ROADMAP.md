@@ -993,3 +993,9 @@ stopped before audio processing on Hugging Face model vocabulary HTTP 403;
 no inference calls, source corrections or approvals. See NIGHTLY_ENGINEERING.md
 for reusable isolated setup and exact snapshot. Next: resolve authorized model
 access on an analysis host, then finish the source check; do not repeat installs.
+
+December 25 nightly follow-up: production `eaad6d8` published BB732 (six
+picks, needs review); live catalog fidelity, archive validation and 75
+scoped assertions passed. R2 remains open: both missing pinned model files
+returned HTTP 403 via alternate upstream routes. Use an authorized host with
+the complete snapshot for BB678 45:00–50:40. See NIGHTLY_ENGINEERING.md.
