@@ -158,3 +158,9 @@ pending review. Speaker attribution and other claims were outside this
 machine source check. Private report: .ffw-work/quality-independent/bb678-handoffs-dec25.
 No cloud inference or episode retry. Archive validation, 75 scoped assertions
 and 11 review journeys passed. Next: check FF542 around 30:20.
+
+Closeout: correction commit 2f53bed on master. The
+[production deploy-only run 51895721381](https://github.com/courtjester15/ManaIntel/actions/runs/51895721381)
+passed publish and Pages. At 04:20:15 UTC, all three served catalogs matched
+the corrected archive (166 episodes, 640 picks, zero findings). The local
+scratch preview and apply each reported 0 MiB.
