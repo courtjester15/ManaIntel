@@ -1012,3 +1012,8 @@ named picks earlier than their published starts. See NIGHTLY_ENGINEERING.md
 for anchors, method and verification. Next: bracket the handoffs for a
 time-only correction while preserving existing saved reviews, then check
 FF542 near 30:20.
+
+December 25 BB678 limited correction: overlapping independent local ASR
+supported new listening starts of 48:57 and 50:03 and clearing the two old
+end clocks. The prior review corrections and all five pick IDs were retained.
+R2 remains open. Next: independently check FF542 around 30:20.

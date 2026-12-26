@@ -73,8 +73,8 @@
 - Hold: next year
 - Exit: $10
 - Confidence: medium
-- Timestamp: 00:51:53
-- Review status: Approved
+- Timestamp: 00:48:57
+- Review status: Needs Review
 
 **Reasoning**
 
@@ -99,8 +99,8 @@
 - Hold: Not stated
 - Exit: Not stated
 - Confidence: high
-- Timestamp: 00:53:21
-- Review status: Approved
+- Timestamp: 00:50:03
+- Review status: Needs Review
 
 **Reasoning**
 

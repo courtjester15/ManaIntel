@@ -145,3 +145,16 @@ The last production run 51889671637 had successful publish and Pages jobs.
 At 03:40 UTC all three live catalogs matched 166 episodes and 640 picks.
 No episode dispatch, cloud inference or new Pages deployment was needed for
 this evidence checkpoint.
+
+### December 25 23:00 nightly checkpoint
+
+Master baseline c7e015a, no open issue or PR. An overlapping 48:20–53:00
+local small.en reading decoded all 280 seconds and bracketed the BB678
+handoffs. The limited correction moves Academy Manufactor to 48:57 and
+Argothian Enchantress to 50:03, clearing their old end clocks. The two
+starts lead into the card mentions by a few seconds. All five pick IDs and
+the three previous correction operations were preserved. The episode stays
+pending review. Speaker attribution and other claims were outside this
+machine source check. Private report: .ffw-work/quality-independent/bb678-handoffs-dec25.
+No cloud inference or episode retry. Archive validation, 75 scoped assertions
+and 11 review journeys passed. Next: check FF542 around 30:20.
