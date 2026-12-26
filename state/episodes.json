@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.42",
-  "updated_at": "2026-12-26T00:03:50Z",
+  "updated_at": "2026-12-26T05:56:37Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -44637,6 +44637,30 @@
         {
           "status": "failed",
           "timestamp": "2026-12-23T05:58:54Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-26T05:50:26Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-26T05:50:26Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-26T05:50:28Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-26T05:50:28Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-26T05:50:44Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-26T05:56:37Z"
         }
       ],
       "title": "MTG Fast Finance Ep 473: Universes Beyond Alternate Reality Bubble",
@@ -44644,24 +44668,24 @@
       "published_at": "2025-04-27T18:23:26Z",
       "source_id": "mtg-fast-finance",
       "source_name": "MTG Fast Finance",
-      "attempt_count": 4,
+      "attempt_count": 5,
       "pick_count": 0,
       "error": {
         "stage": "transcribing",
-        "message": "Gemini transcription chunk 1/6 failed after 3.3s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "message": "Timing/coverage repair of original chunk 1/6 failed: Gemini transcription chunk 1/1 failed after 167.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
         "category": "transient_provider",
         "synthetic": false,
         "retryable": true,
         "provider_wide": true,
-        "attempt": 4,
+        "attempt": 5,
         "max_attempts": 3,
-        "next_retry_at": "2026-12-25T05:58:54Z",
+        "next_retry_at": "2026-12-28T05:56:37Z",
         "quarantined": false,
         "recovery_mode": "periodic_provider",
         "recovery_interval_hours": 48
       },
       "status": "failed",
-      "updated_at": "2026-12-23T05:58:54Z",
+      "updated_at": "2026-12-26T05:56:37Z",
       "output_directory": "episodes/0473-universes-beyond-alternate-reality-bubble"
     },
     "brainstorm-brewery:https://brainstormbrewery.com/?p=15659": {
