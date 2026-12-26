@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15656",
+    "episode_number": 644,
+    "title": "Dragons Don’t Disappoint | Brainstorm Brewery #644 | Magic Finance",
+    "published_at": "2025-04-18T06:09:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3",
+    "episode_url": "https://brainstormbrewery.com/dragons-dont-disappoint-brainstorm-brewery-644-magic-finance/",
+    "duration_seconds": 2772,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Corbin (@CHosler), Cass (@devotedDruid), and Jason (@jasonEAlt) talk about Dragons selling out, Legacy, and Standard. Check us out on Youtube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.42",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-26T23:40:55Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-26T23:39:28Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-26T23:39:28Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-26T23:39:33Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-26T23:40:55Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Gemini transcription chunk 3/4 failed after 2.1s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-27T05:40:55Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0644-dragons-don-t-disappoint-brainstorm-brewery-644-magic-finance/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
