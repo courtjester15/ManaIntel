@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36685",
+    "episode_number": 732,
+    "title": "They Can’t Take It Away! | Brainstorm Brewery #732 | Magic Finance",
+    "published_at": "2026-12-25T06:00:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_732_They_Cant_Take_It_Away.mp3",
+    "episode_url": "https://brainstormbrewery.com/they-cant-take-it-away-brainstorm-brewery-732-magic-finance/",
+    "duration_seconds": 3786,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Liz (@devotedDruid), DJ (@CardgardenMTG), and Corbin (@CHosler) are in a fest mood as they talk about Dr. Doom Cards, Holiday sales, and the importance of physical objects. Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "identity",
+        "path": "recommendations/1",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/2",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/3",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      }
+    ],
+    "pipeline_version": "0.5.42",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-26T00:03:50Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-25T23:58:49Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-25T23:58:49Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-25T23:58:49Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-25T23:58:49Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-25T23:58:50Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-25T23:58:50Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-25T23:59:01Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-26T00:03:37Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-26T00:03:37Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-26T00:03:50Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-26T00:03:50Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-26T00:03:50Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-26T00:03:50Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 5,
+      "duration_seconds": 3786,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 93.926,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 54419,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22702,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 203
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 77121,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 99.794,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 18818,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22703,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 203
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 41521,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 38.014,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 19919,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22703,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 203
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 42622,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 37.703,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 18259,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22703,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 203
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 40962,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 5,
+          "chunk_count": 5,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 186,
+          "request_seconds": 6.054,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 2625,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 4855,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 203
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 4652
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 7480,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 0,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1905,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 29930,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 29930
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 31835,
+      "traffic_type": null
+    }
+  },
+  "outputs": {
+    "metadata": "episodes/0732-they-can-t-take-it-away-brainstorm-brewery-732-magic-finance/metadata.json",
+    "summary_json": "episodes/0732-they-can-t-take-it-away-brainstorm-brewery-732-magic-finance/summary.json",
+    "summary_markdown": "episodes/0732-they-can-t-take-it-away-brainstorm-brewery-732-magic-finance/summary.md"
+  }
+}
