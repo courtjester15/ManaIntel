@@ -1024,3 +1024,10 @@ foil price is about $7, with a projected $15+ over a couple of years and an
 explicit counterpoint against buying immediately. Keep the episode pending
 with its two published picks. See NIGHTLY_ENGINEERING.md. Next: check from
 34:40 through the topic handoff for a final disposition.
+
+December 26 FF542 handoff follow-up: the independent 34:40–37:20 reading
+supports a viable-entry argument from one speaker, continued disagreement
+from another, and a transition to a separate Final Fantasy card around 36:14.
+Two published picks remain pending review. See NIGHTLY_ENGINEERING.md.
+Next: verify that later card's identity and read from 37:15 through the next
+handoff for its purchase context before considering a limited addition.

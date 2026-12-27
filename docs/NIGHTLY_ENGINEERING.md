@@ -187,3 +187,25 @@ picks remain pending review. No cloud inference, retry, or review mutation.
 Private machine reports are under .ffw-work/quality-independent/ff542-dec26
 and ff542-dec26-tail/reports. Next: check from 34:40 through the topic
 handoff for a final buy/watch disposition before considering a limited addition.
+
+### December 26 FF542 handoff follow-up
+
+Master baseline `8f98c10`; no open issues or PRs and no active production
+writer. Pinned local small.en decoded the full 34:40–37:20 window for FF542.
+At about 35:59 one speaker argues there is a viable entry point for Cool but
+Rude, citing sold volume relative to available listings. The other speaker
+maintains the disagreement around 36:02. Around 36:14 they hand off to a Final
+Fantasy card that the ASR renders phonetically as Summon: Leviathan. This
+supports a qualified entry thesis from one speaker and a separate later topic.
+Precise printing, speaker identity and the later card's disposition remain
+unverified. Keep both existing picks pending review. Before a limited addition,
+check 37:15 through the next handoff for the later card's purchase context and
+verify its identity. Private machine reading:
+.ffw-work/quality-independent/ff542-dec26-handoff/reports. No episode retry,
+cloud inference or review mutation.
+
+Archive validation, 75 scoped assertions and 11 review journeys passed. At
+03:22:37 UTC all three live catalogs matched 167 episodes and 640 picks.
+The latest scheduled run 52026137639 had a failed publish job after the
+transcription 503 and a successful Pages deployment. This checkpoint only
+changes documentation and does not trigger a new Pages build.
