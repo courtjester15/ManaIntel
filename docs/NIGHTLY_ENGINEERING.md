@@ -249,3 +249,8 @@ Archive validation, 75 scoped assertions, six limited-correction tests,
 11 review journeys and exact preservation of the two original picks
 passed. No episode retry or cloud inference. Next: retain FF542 in review
 and reassess fresh R2 evidence on the next pass.
+
+Closeout: master f23d394. The [deploy-only run 52056108567](https://github.com/courtjester15/ManaIntel/actions/runs/52056108567)
+passed publish and Pages. At 04:22:56 UTC all three live catalogs matched
+167 episodes and 641 picks with zero findings. Scratch preview and apply
+both reported 0 MiB.
