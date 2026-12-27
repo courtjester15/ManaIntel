@@ -164,3 +164,26 @@ Closeout: correction commit 2f53bed on master. The
 passed publish and Pages. At 04:20:15 UTC, all three served catalogs matched
 the corrected archive (166 episodes, 640 picks, zero findings). The local
 scratch preview and apply each reported 0 MiB.
+
+### December 26 FF542 source checkpoint
+
+Master fast-forwarded to production `524f8b7`. No open issues or PRs.
+[FF473](https://github.com/courtjester15/ManaIntel/actions/runs/51905214069)
+hit Lite and 3.6 repair 503s.
+[BB644](https://github.com/courtjester15/ManaIntel/actions/runs/52026137639)
+hit a transcription 503. Both publish jobs failed after recording the
+attempts, and both Pages jobs succeeded. At 03:03 UTC all three live catalogs
+matched 167 episodes and 640 picks. Archive validation, 75 scoped assertions,
+and 11 review journeys passed.
+
+Pinned local small.en decoded FF542 from 29:20–33:10 and 32:45–34:50.
+The discussion moves from Mind Stone to a new card around 30:19 and names
+Cool but Rude around 30:32. Around 32:50, one speaker cites foils at about
+$7 and projects $15 or more in a couple of years. Around 34:19, another
+speaker says they are in no hurry to buy. The excerpt ends mid-discussion.
+This establishes the topic and mixed purchase context. A buy recommendation,
+speaker names and the segment ending remain unresolved. The two original
+picks remain pending review. No cloud inference, retry, or review mutation.
+Private machine reports are under .ffw-work/quality-independent/ff542-dec26
+and ff542-dec26-tail/reports. Next: check from 34:40 through the topic
+handoff for a final buy/watch disposition before considering a limited addition.

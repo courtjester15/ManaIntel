@@ -1017,3 +1017,10 @@ December 25 BB678 limited correction: overlapping independent local ASR
 supported new listening starts of 48:57 and 50:03 and clearing the two old
 end clocks. The prior review corrections and all five pick IDs were retained.
 R2 remains open. Next: independently check FF542 around 30:20.
+
+December 26 FF542 source check: two overlapping local readings place Cool
+but Rude after Mind Stone and establish mixed purchase context. The cited
+foil price is about $7, with a projected $15+ over a couple of years and an
+explicit counterpoint against buying immediately. Keep the episode pending
+with its two published picks. See NIGHTLY_ENGINEERING.md. Next: check from
+34:40 through the topic handoff for a final disposition.
