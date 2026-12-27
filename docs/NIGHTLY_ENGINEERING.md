@@ -209,3 +209,29 @@ Archive validation, 75 scoped assertions and 11 review journeys passed. At
 The latest scheduled run 52026137639 had a failed publish job after the
 transcription 503 and a successful Pages deployment. This checkpoint only
 changes documentation and does not trigger a new Pages build.
+
+### December 26 FF542 later recommendation
+
+Master baseline 7262719. With approved host networking, the pinned local
+small.en reader decoded all 240 seconds from 37:15 through 41:15. In the
+overlapping earlier reading, the name is phonetic, but the 4UU Saga's bounce
+and attack-triggered draw effects match [Summon: Leviathan, FIN 361](https://www.cardkingdom.com/mtg/final-fantasy-variants/summon-leviathan-0361-borderless-foil).
+At 37:22–37:40 the main speaker revises a proposed entry from $15 to about
+$13 and projects $25 in roughly six months. Around 38:09–38:29 the speaker
+repeats the entry and discusses alternative printings without withdrawing the
+borderless foil thesis. Another speaker describes buying a small quantity
+as part of a wider order around 38:38. The Dune discussion begins around
+39:27. These are machine-derived source anchors. Speaker names remain unknown.
+
+The two existing picks remain pending review. Next: prepare a limited
+Summon: Leviathan addition against the current extraction, preserving the
+existing picks and unresolved Cool but Rude disposition. Private report:
+.ffw-work/quality-independent/ff542-dec26-resume/reports. No cloud inference
+or episode retry.
+
+Archive validation, 75 scoped assertions and 11 review journeys passed.
+The GitHub connector returned no open issues or PRs. Host-network checks
+matched remote master and showed no active production writer in recent runs.
+At 04:00:27 UTC all three served catalogs matched 167 episodes and 640 picks.
+Existing run 52026137639 had a failed publish job and successful Pages job.
+This documentation-only checkpoint needs no new Pages build.

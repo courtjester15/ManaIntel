@@ -1031,3 +1031,10 @@ from another, and a transition to a separate Final Fantasy card around 36:14.
 Two published picks remain pending review. See NIGHTLY_ENGINEERING.md.
 Next: verify that later card's identity and read from 37:15 through the next
 handoff for its purchase context before considering a limited addition.
+
+December 26 FF542 later recommendation: overlapping pinned local ASR supports
+Summon: Leviathan (Final Fantasy borderless foil) as a missing recommendation,
+with an entry around $13, a $25 projection in roughly six months, and a topic
+handoff around 39:27. Speaker identity remains unknown. See NIGHTLY_ENGINEERING.md
+for evidence and verification. Next: prepare a limited addition bound to the
+existing FF542 extraction and keep the episode pending review.
