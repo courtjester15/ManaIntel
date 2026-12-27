@@ -1038,3 +1038,10 @@ with an entry around $13, a $25 projection in roughly six months, and a topic
 handoff around 39:27. Speaker identity remains unknown. See NIGHTLY_ENGINEERING.md
 for evidence and verification. Next: prepare a limited addition bound to the
 existing FF542 extraction and keep the episode pending review.
+
+December 26 FF542 limited correction: added Summon: Leviathan with an
+approximate 36:14 listening link and source price thesis. Both original
+picks remain intact and the episode stays pending review. Cool but Rude,
+the speaker's identity and section completeness remain unresolved. See
+NIGHTLY_ENGINEERING.md for checks and deployment. Next: reassess fresh R2
+evidence before selecting another correction.

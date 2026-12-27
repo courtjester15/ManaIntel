@@ -235,3 +235,17 @@ matched remote master and showed no active production writer in recent runs.
 At 04:00:27 UTC all three served catalogs matched 167 episodes and 640 picks.
 Existing run 52026137639 had a failed publish job and successful Pages job.
 This documentation-only checkpoint needs no new Pages build.
+
+### December 26 FF542 limited addition
+
+From master baseline 99bc73c, added Summon: Leviathan (FIN 361 borderless
+foil) through a durable correction bound to the December 9 extraction.
+The listening link starts at the approximate 36:14 handoff. The pick
+records the roughly $13 entry and $25 projection in about six months.
+The two original recommendations and extraction are preserved. FF542
+remains pending review, with speaker identity and Cool but Rude unresolved.
+The original machine section boundary still predates the added pick.
+Archive validation, 75 scoped assertions, six limited-correction tests,
+11 review journeys and exact preservation of the two original picks
+passed. No episode retry or cloud inference. Next: retain FF542 in review
+and reassess fresh R2 evidence on the next pass.
