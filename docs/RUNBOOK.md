@@ -299,6 +299,26 @@ The production pipeline records Gemini provider/model/chunk/duration metadata wh
 
 Since 0.5.8, every new Gemini transcription requests explicit `MM:SS.mmm` strings and converts them to elapsed seconds in code. This applies to original chunks, truncation rescue, and targeted timing repair. It avoids the numeric second/MMSS ambiguity observed in the retained BB 666 rejection from run 38840331812. The published transcript/summary contract remains numeric seconds; legacy retained transcripts and old successful episode outputs are preserved. New audio requests use the new prompt fingerprint.
 
+### Inspect an ordinary clock rejection
+
+For a processing run on 0.5.43 or later, check the failed attempt for the
+episode and model, then open that run attempt's `transcripts-<run>-<attempt>`
+artifact in protected local storage. The artifact can include restored
+diagnostics from prior runs. Look for `rejected-*-clock-*.json.gz` with
+`kind: rejected_transcription_clock`. Match `episode_guid`, `model`, and
+`metrics.chunk` to the failed attempt, and compare `metrics.fingerprint`
+with a source-bound checkpoint from that attempt when available. The
+filename's chunk index starts at zero. The metrics chunk number starts at one.
+
+Inspect clock field types and formatting locally. Replay the malformed
+shape offline with a sanitized fixture against the strict clock parser and
+confirm that rejection creates no accepted checkpoint. Keep the raw payload
+in private storage. Record only the run, model, chunk, clock shape and
+remaining uncertainty in shared notes. If the artifact is missing, check
+the upload job and the attempt journal for an evidence-write failure.
+If the payload cannot be tied to the failed attempt, leave the clock shape
+unresolved and await matching evidence through normal processing.
+
 Clock fractions accept full decimal precision. For targeted repair only, version 0.5.10 permits a final segment that starts inside the clip to end at most three seconds past its physical duration; its end is trimmed to the measured duration. The correction is journaled and counted, and the episode stays needs_review. Earlier out-of-bounds segments, starts outside the clip, larger overruns and backward clocks remain failures.
 
 ### Review automation (0.5.13)

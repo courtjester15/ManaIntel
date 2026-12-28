@@ -309,3 +309,17 @@ At 03:41 UTC all three served catalogs matched 167 episodes and 641 picks.
 Archive validation, 75 scoped assertions and 11 review journeys passed.
 No runtime or review changes. Next: inspect the first naturally retained
 clock rejection and preserve uncertainty about BB644's earlier failure.
+
+### December 27 clock diagnostics handoff
+
+Master baseline 2dcb60f. No open issues, PRs or active production writers.
+The last archive run, 52216645449, passed publish and Pages. No later
+scheduled archive run has exercised 0.5.43. The old November dispatch still
+has no jobs. The runbook now records how to identify a matching ordinary
+clock rejection among restored artifacts and replay its sanitized shape
+offline. BB644's earlier clock shape remains unknown. Next, use the runbook
+on the first matching artifact from normal processing.
+
+Archive validation, 75 scoped assertions and 11 review journeys passed.
+All three live catalogs matched 167 episodes and 641 picks at 04:02 UTC.
+This docs-only checkpoint needs no Pages build. Scratch reclaimed 0 MiB.
