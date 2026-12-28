@@ -2,6 +2,16 @@
 
 ## Current handoff
 
+December 27 weekly handoff, using the December 21 comparative baseline in
+ROADMAP.md. BB678's two late listening links were corrected, and FF542 gained
+the independently supported Summon: Leviathan pick. Both remain pending review.
+FF542's Cool but Rude disposition and speaker names remain unresolved.
+There were no open issues or PRs at the nightly inventory. Provider 503s
+continue, and BB644's recent ordinary clock rejection exposed a diagnostics
+gap. Release 0.5.43 captures future rejected clock responses privately under
+the existing transcript policy. Inspect naturally accumulated evidence before
+changing interpretation or spending recovery calls.
+
 Nightly fresh-session engineering is authorized; comparative reliability/source-quality review remains weekly. See NIGHTLY_ENGINEERING.md for the shared write lock and cadence, and ROADMAP.md for the latest verified technical results.
 
 Completed baseline: 0.5.39 fallback control-flow repair, 0.5.40 bounded short-repair pilot/routing, 0.5.41 prepublication target validation and 0.5.42 static archive exports. Read the linked production evidence in ROADMAP.md; these releases do not certify every recommendation.

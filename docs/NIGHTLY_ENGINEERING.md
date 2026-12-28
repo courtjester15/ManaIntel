@@ -278,3 +278,17 @@ No new episode attempt, inference or review mutation in this audit.
 Archive validation, 75 scoped assertions and 11 review journeys passed.
 At 03:13 UTC all three live catalogs matched 167 episodes and 641 picks.
 This documentation-only audit requires no new Pages build.
+
+### December 27 ordinary clock rejection replay
+
+Direct master from 599038b, with no open issue or PR. Ordinary clock
+rejections now capture the parsed response, model, episode, chunk and source
+fingerprint in the existing private transcript diagnostics. A synthetic
+numeric-clock replay stayed rejected across the configured attempts, saved
+private evidence for each distinct model, and created no accepted checkpoint.
+No production episode attempt or recovery. Next: inspect the first naturally
+retained ordinary rejection. BB644's original clock shape remains unknown.
+
+Archive validation, 75 scoped assertions and 11 review journeys passed.
+Local discovery passed 331 of 334 tests under sandbox configuration. The
+three nested Git cases passed on rerun with working subprocess access.

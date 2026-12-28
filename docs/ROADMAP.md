@@ -4,7 +4,15 @@ October 20 local housekeeping: added a preview-first, opt-in scratch cleanup too
 
 Updated October 15, 2026. This is the active roadmap, replacing the maintenance-only/five-hour final-pass plan. There are no release dates or obligation to finish every idea. The goal is a useful little archive that needs very little of Jason's attention.
 
-**Current release: 0.5.42. Next milestone: 0.6 — dependable processing.**
+**Current release: 0.5.43. Next milestone: 0.6 — dependable processing.**
+
+0.5.43 retains parsed ordinary transcription responses that fail clock
+validation in the existing private transcript diagnostics. The BB644 audit
+showed why this matters: three accepted chunks survived, but neither rejected
+response from chunk 4 could be inspected. A network-free replay verifies
+private capture and rejection without saving an accepted checkpoint. R2
+remains open. Inspect the next naturally retained rejection before considering
+any clock interpretation or bounded recovery.
 
 December 21 weekly review (no runtime change). At 04:23 UTC December 22,
 last/prior week and trailing 30 days yielded 3/16, 3/17 and 17/68 new

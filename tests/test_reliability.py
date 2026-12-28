@@ -289,6 +289,35 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(5, generate.call_count)
         self.assertEqual(5, len(repaired["segments"]))
 
+    def test_ordinary_clock_rejection_retains_private_payload_without_checkpointing(self):
+        transcriber = self.transcriber()
+        audio = self.root / "chunk.mp3"
+        audio.write_bytes(b"synthetic audio")
+        payload = {"segments": [{"start": 1111, "end": "11:12.000", "text": "private sample"}]}
+        events = []
+        transcriber.audit_callback = lambda event, **details: events.append((event, details))
+        episode = candidate()
+        with fake_sdk(), patch("ffw.production._gemini_generate_json", return_value=payload) as generate:
+            with self.assertRaisesRegex(RuntimeError, "expected explicit MM:SS"):
+                transcriber.transcribe(episode, [audio])
+        self.assertEqual(["primary", "primary", "fallback"],
+                         [call.kwargs["model"] for call in generate.call_args_list])
+        self.assertFalse(list((self.root / "checkpoints").rglob("*.json*")))
+        self.assertNotIn("private sample", json.dumps(events))
+        files = list((self.root / "transcripts").glob("rejected-*.json.gz"))
+        self.assertEqual(2, len(files))
+        models = set()
+        for path in files:
+            with gzip.open(path, "rt", encoding="utf-8") as source:
+                saved = json.load(source)
+            models.add(saved["model"])
+            self.assertEqual(episode.guid, saved["episode_guid"])
+            self.assertEqual(1, saved["metrics"]["chunk"])
+            self.assertTrue(saved["metrics"]["fingerprint"])
+            self.assertEqual("rejected_transcription_clock", saved["kind"])
+            self.assertEqual(payload, saved["transcript"])
+        self.assertEqual({"primary", "fallback"}, models)
+
     def test_rejected_repair_retains_private_payload_and_sanitized_metrics(self):
         transcriber = self.transcriber()
         audio = self.root / "chunk.mp3"

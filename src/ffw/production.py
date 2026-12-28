@@ -587,6 +587,10 @@ class GeminiTranscriber:
         client: Any,
         types: Any,
         contents: list[Any],
+        *,
+        episode: EpisodeCandidate | None = None,
+        index: int = 0,
+        fingerprint: str = "",
     ) -> tuple[dict[str, Any], str]:
         bounded_schema = _clock_transcript_schema()
         models = [self.model_name]
@@ -615,6 +619,16 @@ class GeminiTranscriber:
                     try:
                         payload = clock_string_segments(payload)
                     except ValueError as exc:
+                        if episode is not None:
+                            try:
+                                self._save_rejected_transcript(
+                                    episode, index, "clock", model, payload,
+                                    {"chunk": index + 1, "fingerprint": fingerprint},
+                                    kind="rejected_transcription_clock",
+                                )
+                            except OSError:
+                                if observer:
+                                    observer("transcription_clock_evidence_write_failed", model=model)
                         raise GeminiMalformedJSONError("Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.") from exc
                     self.model_health.succeeded(model)
                     return payload, model
@@ -648,18 +662,26 @@ class GeminiTranscriber:
         details = "; ".join(transient_errors)
         raise RuntimeError(f"Gemini transcription models exhausted after transient errors: {details}") from last_error
 
-    def _reject_timing_payload(self, episode: EpisodeCandidate, index: int, part: int,
-                               model: str, payload: dict, metrics: dict, observe: Any) -> None:
-        observe("repair_timing_rejected", model=model, **metrics)
+    def _save_rejected_transcript(self, episode: EpisodeCandidate, index: int, part: int | str,
+                                  model: str, payload: dict, metrics: dict, *, kind: str) -> None:
         if self.checkpoint_root:
             evidence = self.checkpoint_root.parent / "transcripts"
             evidence.mkdir(parents=True, exist_ok=True)
-            encoded = json.dumps({"payload": payload, "metrics": metrics}, ensure_ascii=False, sort_keys=True)
+            encoded = json.dumps({"model": model, "payload": payload, "metrics": metrics},
+                                 ensure_ascii=False, sort_keys=True)
             digest = hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:16]
             name = f"rejected-{self._episode_checkpoint_name(episode)}-{index}-{part}-{digest}.json.gz"
-            with gzip.open(evidence / name, "wt", encoding="utf-8") as output:
-                json.dump({"kind": "rejected_timing_repair", "episode_guid": episode.guid,
+            temporary = evidence / (name + ".tmp")
+            with gzip.open(temporary, "wt", encoding="utf-8") as output:
+                json.dump({"kind": kind, "episode_guid": episode.guid,
                            "model": model, "metrics": metrics, "transcript": payload}, output, ensure_ascii=False)
+            temporary.replace(evidence / name)
+
+    def _reject_timing_payload(self, episode: EpisodeCandidate, index: int, part: int,
+                               model: str, payload: dict, metrics: dict, observe: Any) -> None:
+        observe("repair_timing_rejected", model=model, **metrics)
+        self._save_rejected_transcript(episode, index, part, model, payload, metrics,
+                                       kind="rejected_timing_repair")
         raise GeminiMalformedJSONError("Malformed JSON transcript content: split repair has missing segments or compressed timestamps.")
 
     def _rescue_chunk(self, client: Any, types: Any, episode: EpisodeCandidate, path: Path,
@@ -941,6 +963,7 @@ class GeminiTranscriber:
                                 self.audit_callback = lambda event, **details: observer(event, chunk=index + 1, stage="transcribing", **details)
                             payload, used_model = self._transcribe_chunk(
                                 client, types, contents=[prompt, types.Part.from_bytes(data=path.read_bytes(), mime_type="audio/mpeg")],
+                                episode=episode, index=index, fingerprint=fingerprint,
                             )
                         except Exception as exc:
                             if "MAX_TOKENS" not in str(exc):
