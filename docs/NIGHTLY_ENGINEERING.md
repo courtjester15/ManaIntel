@@ -292,3 +292,9 @@ retained ordinary rejection. BB644's original clock shape remains unknown.
 Archive validation, 75 scoped assertions and 11 review journeys passed.
 Local discovery passed 331 of 334 tests under sandbox configuration. The
 three nested Git cases passed on rerun with working subprocess access.
+
+Closeout: master 00a95cb. The [deploy-only run 52216645449](https://github.com/courtjester15/ManaIntel/actions/runs/52216645449)
+passed publish and Pages, including network-free tests and staged fidelity.
+At 03:26 UTC all three live catalogs matched 167 episodes and 641 picks
+with zero findings. No live inference or review changes. Scratch preview
+and apply each reported 0 MiB.
