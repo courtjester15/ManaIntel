@@ -22,7 +22,7 @@ This lock coordinates local Codex workers; it does not replace checking GitHub A
 
 Before finishing, record the task/issue/PR, branch/head, what changed, actual checks/deployment outcome, unresolved uncertainty and one concrete next step. Update this queue or the issue/PR with concise evidence; no checkpoint should exist only in local scratch. Record verified outcome, not intentions. Maintain ENGINEERING_DIGEST.md once weekly with completed work, outstanding PRs, recurring blockers, architectural decisions and next priorities.
 
-Current priority: inspect fresh production evidence and the last weekly analysis, then resume R2 independent checks of FF542's possible later recommendation and BB678's two late links. Reinspect retained progress before any recovery. Preserve all saved reviews and source uncertainty. If local media/browser dependencies repeatedly block progress, investigate a bounded alternative automated test/reading path; a synthetic headless Chromium pilot may test UI behavior but cannot certify source audio. Existing Node journeys and scoped evaluation assertions remain useful.
+Current priority: inspect the first ordinary clock rejection retained by 0.5.43 after a scheduled attempt. If it occurs, use the model, chunk and source fingerprint to scope an offline replay before considering recovery. BB678's late links and FF542's Leviathan omission were corrected. Both episodes remain pending review, and Cool but Rude still has mixed purchase evidence. If browser timeouts keep blocking UI QA, investigate a bounded synthetic headless Chromium pilot. Source audio requires a separate check.
 
 Keep the free-tier request budgets, primary reserve, cooldowns, lifetime counters, new-release priority, checkpoint binding and source-review requirements. Never auto-approve ambiguous picks. Use only the in-app browser for browser interaction; no native desktop or external-browser control. Follow scratch preview/apply rules.
 
@@ -298,3 +298,14 @@ passed publish and Pages, including network-free tests and staged fidelity.
 At 03:26 UTC all three live catalogs matched 167 episodes and 641 picks
 with zero findings. No live inference or review changes. Scratch preview
 and apply each reported 0 MiB.
+
+### December 27 queue reconciliation
+
+Master baseline b6a1b4d. GitHub showed no open issues or PRs. The latest
+archive run was the 0.5.43 deploy-only run 52216645449, with successful
+publish and deploy jobs. No later scheduled run has exercised rejection
+capture. The November 16 dispatch still has no jobs or timestamp movement.
+At 03:41 UTC all three served catalogs matched 167 episodes and 641 picks.
+Archive validation, 75 scoped assertions and 11 review journeys passed.
+No runtime or review changes. Next: inspect the first naturally retained
+clock rejection and preserve uncertainty about BB644's earlier failure.

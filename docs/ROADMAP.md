@@ -609,7 +609,7 @@ One improvement batch is active at a time. Production defects interrupt this ord
 | ID | Priority | State | Next concrete result |
 | --- | --- | --- | --- |
 | R1 | Shipped | Complete | Read-only health-report CLI, [baseline](HEALTH_REPORT.md), and reports in processing-workflow summaries/artifacts. Source/version/configuration cohorts, separate experiment/retry denominators, deployment evidence and backlog. |
-| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 75 scoped assertions across both shows. Next: audio-check FF542 after Mind Stone for a possible omitted pick and BB678's two remaining late starts. |
+| R2 | First | In progress | [Evaluation inventory](EVALUATION.md) has 75 scoped assertions across both shows. BB678's late starts and FF542's Leviathan omission were corrected. Next: inspect the first naturally retained ordinary clock rejection under 0.5.43 before considering a replay or recovery. |
 | R3 | Shipped | Recovery clarity follow-up | Status distinguishes temporary provider outage, observed provider capacity refusal and local budget stops; shows remaining attempts and eligible-after/since times. Exhausted retries cannot promise scheduled recovery. |
 | R4 | Next | Repair fallback rollout | The December 13 paired pilot supports 3.6 for short adaptive clips. Observe ordinary fallback use and resulting episode outcomes before expanding routing. |
 | R5 | Active | Bounded rollout | Shared Pacific-day capacity ledger and nightly cleanup implemented in 0.5.15. The 0.5.37 production no-op persisted its journal and skipped Pages; watch the first ordinary scheduled equivalent. For historical work, inspect FF 495 and the bounded BB 663 review continuation before the older boundary cohort. |
