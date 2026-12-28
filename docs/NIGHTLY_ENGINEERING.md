@@ -254,3 +254,27 @@ Closeout: master f23d394. The [deploy-only run 52056108567](https://github.com/c
 passed publish and Pages. At 04:22:56 UTC all three live catalogs matched
 167 episodes and 641 picks with zero findings. Scratch preview and apply
 both reported 0 MiB.
+
+### December 27 BB644 checkpoint audit
+
+Master baseline a8ecf34. No open issues or PRs. The scheduled
+[FF472 run](https://github.com/courtjester15/ManaIntel/actions/runs/52064134517)
+stopped on a Lite transcription 503. The next
+[BB644 run](https://github.com/courtjester15/ManaIntel/actions/runs/52190547674)
+reused chunks 1–2 and saved chunk 3. Both Lite responses for chunk 4 reached
+STOP but failed explicit clock validation. Both runs persisted their attempts
+and deployed Pages. BB644 still has zero picks.
+
+The BB644 checkpoint artifact contains exactly the three accepted chunks.
+The transcript artifact contains no BB644 rejected payload. The ordinary
+transcription path discards the parsed response at clock validation, before
+the timing-repair rejection recorder can retain it. The specific invalid
+clock shape and whether it is safe to interpret remain unknown.
+Next: evaluate retaining the rejected ordinary clock payload under the
+existing private transcript artifact policy, with a network-free replay of
+the rejection path. Preserve strict clock validation and checkpoint binding.
+No new episode attempt, inference or review mutation in this audit.
+
+Archive validation, 75 scoped assertions and 11 review journeys passed.
+At 03:13 UTC all three live catalogs matched 167 episodes and 641 picks.
+This documentation-only audit requires no new Pages build.

@@ -1045,3 +1045,10 @@ picks remain intact and the episode stays pending review. Cool but Rude,
 the speaker's identity and section completeness remain unresolved. See
 NIGHTLY_ENGINEERING.md for checks and deployment. Next: reassess fresh R2
 evidence before selecting another correction.
+
+December 27 R2 reliability follow-up: BB644 saved three of four checkpoints
+but exhausted its final chunk on two Lite clock-format rejections. Existing
+artifacts contain the successful checkpoints and no rejected BB644 payload.
+Next: evaluate evidence capture for this specific rejection within current
+private artifact retention. Keep the clock gate and avoid an unchanged retry.
+See NIGHTLY_ENGINEERING.md for the production and regression checks.
