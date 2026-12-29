@@ -6,6 +6,14 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.43. Next milestone: 0.6 — dependable processing.**
 
+December 28 R2 triage: the nightly engineering schedule now includes a
+rolling 14-day zero-pick inspection. The five newest feed releases all have
+published picks. Four of the five most recently attempted distinct episodes
+remain at zero, all older backfills, with FF474 the additional zero in the
+window. These five stopped before extraction. Next: inspect the newly saved
+FF473 and BB644 checkpoints before selecting any bounded continuation.
+[Baseline and run evidence](NIGHTLY_ENGINEERING.md#december-28-zero-pick-baseline).
+
 0.5.43 retains parsed ordinary transcription responses that fail clock
 validation in the existing private transcript diagnostics. The BB644 audit
 showed why this matters: three accepted chunks survived, but neither rejected

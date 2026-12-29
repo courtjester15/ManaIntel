@@ -10,6 +10,23 @@ Read AGENTS.md, WORKING_AGREEMENT.md, ROADMAP.md, this queue and ENGINEERING_DIG
 
 Each run chooses one measurable bounded slice after inspecting evidence. Advance another unblocked item if necessary, or investigate a recurring blocker. Do not repeat unchanged provider failures or manufacture changes. Broader code cleanup, dependency maintenance, accessibility, performance and architecture work must serve the two-show static archive. Research external products only when it answers a concrete product decision. No speculative feature expansion, new spending, accounts or sources.
 
+## Nightly zero-pick inspection
+
+Once per night, compare the five newest releases and all releases from the
+trailing 14 days across both configured feeds with the served archive. Key
+episodes by source and feed GUID because episode numbers can repeat. Separately
+group attempts in the same window by episode, including older backfills, and
+record how many distinct episodes still have zero published picks. Later
+launches resume the night's checkpoint and check for new evidence.
+
+For each zero or missing release, use the attempt journal, run selection and
+job outcomes, and retained diagnostics to identify the last successful stage
+and terminal cause. Distinguish discovery or selection gaps, processing
+failures, unpublished results, retained prior picks, and empty extractions.
+Confirm a no-pick disposition with source evidence. Record run links,
+checkpoint progress, uncertainty and one bounded next action before choosing
+any recovery under the existing cooldown, budget and review rules.
+
 ## Exclusive writer rule
 
 Before repository edits or remote mutations, acquire the canonical shared lock at C:\Dev\ManaIntel\.tmp\manaintel-engineering.lock with an atomic directory creation that fails if it exists (PowerShell New-Item without -Force, with -ErrorAction Stop). Put .active and an owner record inside it with chat/run identity, task, branch and start time. Hold it through writes, pushes and final checkpoint. All nightly and weekly workers use this same path, including workers in other worktrees. Separate worktrees alone do not protect dependent PR stacks.
@@ -323,3 +340,33 @@ on the first matching artifact from normal processing.
 Archive validation, 75 scoped assertions and 11 review journeys passed.
 All three live catalogs matched 167 episodes and 641 picks at 04:02 UTC.
 This docs-only checkpoint needs no Pages build. Scratch reclaimed 0 MiB.
+
+### December 28 zero-pick baseline
+
+As of December 29 at 03:17 UTC on production `3ffb48b`, both configured feeds
+matched the archive for all five newest releases and all three releases in the
+trailing 14 days. The five had 6, 3, 4, 6 and 4 published picks in release
+order. The December 11 and December 18 Brainstorm Brewery releases both use
+episode number 730 and have different GUIDs. Archive validation passed, and all
+three live catalogs matched 167 episodes and 641 picks with zero findings.
+
+The attempt journals for the same window show 32 attempts on 13 distinct
+episodes, including backfills. Four of the five most recently attempted
+distinct episodes still have zero picks. All four were released in 2025.
+The fifth, BB732, published six picks and remains in review. FF474 is the
+additional zero among the 13. All 19 attempts on the five still-empty
+episodes stopped during transcription or timing repair, before extraction.
+
+| Episode | Latest evidence |
+| --- | --- |
+| BB644 | Chunk 4 was saved after the earlier clock rejection. Timing repair later stopped on Gemini 503s. [Run 52437004059](https://github.com/courtjester15/ManaIntel/actions/runs/52437004059) |
+| FF473 | Timing repair saved progress and stopped with a bounded continuation required. [Run 52238968994](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994) |
+| FF472 | Lite returned 503 during transcription of chunk 3. [Run 52064134517](https://github.com/courtjester15/ManaIntel/actions/runs/52064134517) |
+| BB646 | Lite returned 503 and the 3.6 repair fallback returned 504. [Run 51735570752](https://github.com/courtjester15/ManaIntel/actions/runs/51735570752) |
+| FF474 | Timing repair saved progress and stopped with a bounded continuation required. [Run 50583275569](https://github.com/courtjester15/ManaIntel/actions/runs/50583275569) |
+
+The two latest production attempts persisted their outcomes and deployed
+Pages successfully. The nightly Codex schedule now explicitly prioritizes
+this inspection. Next, inspect FF473's saved repair checkpoint and BB644's
+new chunk and repair evidence before choosing a continuation. No new
+provider calls or review changes were made in this audit.
