@@ -6,6 +6,15 @@ Updated October 15, 2026. This is the active roadmap, replacing the maintenance-
 
 **Current release: 0.5.43. Next milestone: 0.6 — dependable processing.**
 
+December 28 weekly review: 2/16 new validated usable results versus 3/16
+in the prior week and 14/70 over 30 days. Failures were 13/16, 12/16 and
+48/70. Lite 503s were 13/53, 10/81 and 44/272. The two new results
+(BB645 and BB732) persisted, deployed and remain under review. The served
+catalogs matched 167 episodes and 641 picks. No runtime change or recovery
+dispatch. Next: prove exact FF473 source/layout binding and a fail-closed
+chunk-5 preflight before spending optional capacity. R2 remains open.
+[Weekly evidence and verification](ENGINEERING_DIGEST.md#december-28-comparative-review).
+
 December 28 R2 triage: the nightly engineering schedule now includes a
 rolling 14-day zero-pick inspection. The five newest feed releases all have
 published picks. Four of the five most recently attempted distinct episodes
