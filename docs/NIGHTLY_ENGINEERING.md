@@ -450,3 +450,25 @@ all three served catalogs matched 167 episodes and 641 picks. Archive
 validation, 75 scoped assertions and 11 review journeys passed. No dispatch,
 inference or review change. Private artifact copies were removed. This
 documentation-only checkpoint requires no Pages build.
+
+### December 28 FF473 source and plan guard
+
+On master 057c655, the live SoundCloud feed returned the same enclosure for
+track 2086119438 as the retained [December 28 transcript](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994).
+Local preparation with the production 900-second segmentation settings
+produced six chunks, matching the retained transcript count. This checked
+layout. Cross-run byte fingerprints remain unverified.
+
+An offline check using the timing planner accepted exactly chunk 5 and
+rejected a copy with repair history removed, which planned chunks 1, 3
+and 5. The check ran outside the workflow. Next, evaluate placing this
+guard after actual input preparation and before the first provider call
+in exact-transcript review mode. Keep FF473 quarantined and at zero
+published picks pending gated recovery. No retry or review change.
+
+There were no open issues, PRs or active production writers in the checked
+inventory. The latest [BB644 run](https://github.com/courtjester15/ManaIntel/actions/runs/52437004059)
+failed publish and succeeded in Pages. Archive validation and all 11
+review journeys passed. At 04:23:36 UTC the three live catalogs matched
+167 episodes and 641 picks. This documentation checkpoint needs no new
+Pages build.
