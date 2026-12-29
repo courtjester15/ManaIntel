@@ -370,3 +370,30 @@ Pages successfully. The nightly Codex schedule now explicitly prioritizes
 this inspection. Next, inspect FF473's saved repair checkpoint and BB644's
 new chunk and repair evidence before choosing a continuation. No new
 provider calls or review changes were made in this audit.
+
+### December 28 retained zero-pick evidence
+
+Follow-up on master bf5b7e9. The two private checkpoint artifacts confirm
+the attempt journals. Both episodes still have zero published picks and
+stopped before extraction. Neither has a source-confirmed no-pick disposition.
+
+- FF473 (April 27, 2025, SoundCloud track 2086119438) has six original
+  chunks and completed repairs for chunks 1 and 3. Chunk 5 remains, with
+  no repair checkpoint for it. The two-repair limit ended the
+  [December 28 attempt](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994).
+  Lifetime attempts are six and the episode is quarantined. Next, check
+  explicit continuation eligibility and available reserve for chunk 5
+  before any exact-GUID dispatch.
+- BB644 (April 18, 2025, feed post 15656) has all four original chunks.
+  Repair chunk 3 has three saved quarter files and lacks a completed
+  parent checkpoint. Gemini Lite 503s ended the
+  [December 29 UTC attempt](https://github.com/courtjester15/ManaIntel/actions/runs/52437004059).
+  The prior malformed clock shape remains unresolved. The journal sets
+  normal periodic eligibility at December 31 02:58:32 UTC, subject to
+  the existing selection and capacity gates.
+
+Both runs persisted state and successfully deployed Pages despite the
+processing failures. The served catalogs matched 167 episodes and 641 picks
+at 03:22 UTC, with zero fidelity findings. Archive validation, scoped
+evaluation and 11 review journeys passed. No open issues or PRs. This
+checkpoint is documentation only. No dispatch, inference or review change.
