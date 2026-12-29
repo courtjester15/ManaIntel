@@ -397,3 +397,31 @@ processing failures. The served catalogs matched 167 episodes and 641 picks
 at 03:22 UTC, with zero fidelity findings. Archive validation, scoped
 evaluation and 11 review journeys passed. No open issues or PRs. This
 checkpoint is documentation only. No dispatch, inference or review change.
+
+### December 28 FF473 continuation preflight
+
+On master dc39640, FF473 (SoundCloud track 2086119438) remains quarantined
+after six lifetime attempts. The last attempt saved repairs for chunks 1 and
+3 and stopped before extraction. Its exact [checkpoint artifact](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994)
+is available through January 11 at 06:26 UTC. Chunk 5 remains unresolved.
+The Pacific December 28 ledger shows 5 Lite and 1 Flash requests, both
+below the 32-request optional ceiling. Neither model has a daily exhaustion
+flag and both recorded cooldowns cleared by 03:29 UTC. These are application
+counts, with no guarantee of provider availability.
+
+The main workflow supports exact-GUID checkpoint restore and incremental
+repair, but incremental dispatch uses primary capacity and can spend the
+16 requests reserved for primary work. Review mode enforces reserve and
+revisits original chunks beyond this recovery. Inspected cleanup coverage
+enforces reserve, but restores the latest shared cache by prefix and
+cannot explicitly require this incomplete checkpoint artifact. No
+dispatch was made. Next: evaluate a fail-closed exact-artifact incremental
+continuation with optional accounting and a network-free preflight that
+proves chunk 5 is the sole remaining repair. Preserve quarantine and the
+existing review gates.
+
+No open issue, PR or active production writer. The latest archive run
+[52437004059](https://github.com/courtjester15/ManaIntel/actions/runs/52437004059)
+failed processing BB644 and deployed Pages successfully. At 03:42 UTC all
+three live catalogs matched 167 episodes and 641 picks with zero findings.
+Archive validation and 11 review journeys passed. Documentation only.
