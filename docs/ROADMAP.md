@@ -10,7 +10,7 @@ December 28 R2 triage: the nightly engineering schedule now includes a
 rolling 14-day zero-pick inspection. The five newest feed releases all have
 published picks. Four of the five most recently attempted distinct episodes
 remain at zero, all older backfills, with FF474 the additional zero in the
-window. These five stopped before extraction. FF473 and BB644 retained checkpoints were verified. Next, evaluate a reserve-safe exact-artifact continuation for FF473 chunk 5 before any dispatch.
+window. These five stopped before extraction. FF473 and BB644 retained checkpoints were verified. The retained FF473 transcript yields a chunk-5-only repair plan offline. Next, verify current source binding and exercise a fail-closed preflight before any reserve-limited dispatch.
 [Baseline and run evidence](NIGHTLY_ENGINEERING.md#december-28-zero-pick-baseline).
 
 0.5.43 retains parsed ordinary transcription responses that fail clock

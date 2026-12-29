@@ -425,3 +425,28 @@ No open issue, PR or active production writer. The latest archive run
 failed processing BB644 and deployed Pages successfully. At 03:42 UTC all
 three live catalogs matched 167 episodes and 641 picks with zero findings.
 Archive validation and 11 review journeys passed. Documentation only.
+
+### December 28 FF473 offline repair plan
+
+On master 0b47211, replayed the current timing planner against the exact FF473
+retained transcript from [run 52238968994](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994).
+The transcript matches the current prompt version. After the pipeline's
+boundary filtering, clock heuristics flag no additional chunks. The tracked
+timing adjustments began at chunks 1, 3 and 5. Validated repairs clear 1 and 3,
+leaving chunk 5 as the only planned repair with this transcript. The paired
+artifact has all six original checkpoints and completed repair parents for
+1 and 3. This refines the prior preflight. Exact transcript restoration
+with reviewed repair mode can use the existing optional budget without
+revisiting the originally clean chunks on this input. Explicit transcript
+reuse currently validates the GUID and transcript shape. Before any dispatch,
+verify the retained source URL and prepared audio layout against current
+inputs and exercise an offline preflight that stops if the plan differs from
+chunk 5. The source audio, repair outcome and any extracted picks remain
+unverified. FF473 remains quarantined and at zero picks.
+
+No new production attempt, open issue or PR, or active writer. The latest
+BB644 processing job failed and its Pages job succeeded. At 04:03 UTC,
+all three served catalogs matched 167 episodes and 641 picks. Archive
+validation, 75 scoped assertions and 11 review journeys passed. No dispatch,
+inference or review change. Private artifact copies were removed. This
+documentation-only checkpoint requires no Pages build.
