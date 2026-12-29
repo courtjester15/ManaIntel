@@ -27,12 +27,12 @@
     "review_state": "not_applicable",
     "review_reason": null,
     "review_issues": [],
-    "pipeline_version": "0.5.42",
+    "pipeline_version": "0.5.43",
     "schema_version": "1.1.0",
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-27T23:51:52Z",
+    "processed_at": "2026-12-29T02:58:32Z",
     "history": [
       {
         "status": "detected",
@@ -89,19 +89,45 @@
       {
         "status": "failed",
         "timestamp": "2026-12-27T23:51:52Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-29T02:57:33Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-29T02:57:33Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-29T02:57:34Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-29T02:57:34Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-29T02:57:41Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-29T02:58:32Z"
       }
     ],
     "error": {
       "stage": "transcribing",
-      "message": "Gemini transcription chunk 4/4 failed after 36.7s: RuntimeError: Gemini transcription models exhausted after transient errors: gemini-3.5-flash-lite attempt 1: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.; gemini-3.5-flash-lite attempt 2: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.",
-      "category": "transient_model_output",
+      "message": "Timing/coverage repair of original chunk 3/4 failed: Gemini transcription chunk 1/1 failed after 44.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
       "synthetic": false,
       "retryable": true,
-      "provider_wide": false,
-      "attempt": 2,
+      "provider_wide": true,
+      "attempt": 3,
       "max_attempts": 3,
-      "next_retry_at": "2026-12-28T05:51:52Z",
-      "quarantined": false
+      "next_retry_at": "2026-12-31T02:58:32Z",
+      "quarantined": false,
+      "recovery_mode": "periodic_provider",
+      "recovery_interval_hours": 48
     },
     "transcription": null,
     "extraction_usage": null

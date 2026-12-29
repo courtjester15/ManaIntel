@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.43",
-  "updated_at": "2026-12-28T06:26:03Z",
+  "updated_at": "2026-12-29T02:58:32Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -45919,6 +45919,30 @@
         {
           "status": "failed",
           "timestamp": "2026-12-27T23:51:52Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-29T02:57:33Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-29T02:57:33Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-29T02:57:34Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-29T02:57:34Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-29T02:57:41Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-29T02:58:32Z"
         }
       ],
       "title": "Dragons Don’t Disappoint | Brainstorm Brewery #644 | Magic Finance",
@@ -45926,22 +45950,24 @@
       "published_at": "2025-04-18T06:09:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 2,
+      "attempt_count": 3,
       "pick_count": 0,
       "error": {
         "stage": "transcribing",
-        "message": "Gemini transcription chunk 4/4 failed after 36.7s: RuntimeError: Gemini transcription models exhausted after transient errors: gemini-3.5-flash-lite attempt 1: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.; gemini-3.5-flash-lite attempt 2: GeminiMalformedJSONError: Malformed JSON transcript clock format; expected explicit MM:SS.mmm strings.",
-        "category": "transient_model_output",
+        "message": "Timing/coverage repair of original chunk 3/4 failed: Gemini transcription chunk 1/1 failed after 44.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
         "synthetic": false,
         "retryable": true,
-        "provider_wide": false,
-        "attempt": 2,
+        "provider_wide": true,
+        "attempt": 3,
         "max_attempts": 3,
-        "next_retry_at": "2026-12-28T05:51:52Z",
-        "quarantined": false
+        "next_retry_at": "2026-12-31T02:58:32Z",
+        "quarantined": false,
+        "recovery_mode": "periodic_provider",
+        "recovery_interval_hours": 48
       },
       "status": "failed",
-      "updated_at": "2026-12-27T23:51:52Z",
+      "updated_at": "2026-12-29T02:58:32Z",
       "output_directory": "episodes/0644-dragons-don-t-disappoint-brainstorm-brewery-644-magic-finance"
     }
   }
