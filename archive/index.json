@@ -6,7 +6,7 @@
     "project": "ManaIntel",
     "pipeline_version": "0.5.43",
     "schema_version": "1.1.0",
-    "generated_at": "2026-12-29T07:02:34Z",
+    "generated_at": "2026-12-30T01:22:25Z",
     "latest_successful_run_at": "2026-12-26T00:03:50Z",
     "generated_from": "live-feed",
     "production_mode": true,
@@ -25,7 +25,7 @@
         "url": "https://www.mtgfastfinance.com/"
       }
     ],
-    "real_episode_count": 167,
+    "real_episode_count": 168,
     "real_pick_count": 641,
     "last_discovered_episode_date": "2026-12-25T06:00:00Z",
     "repository_url": "https://github.com/courtjester15/ManaIntel",
@@ -33,16 +33,16 @@
     "review_workflow_url": "https://github.com/courtjester15/ManaIntel/actions/workflows/review.yml"
   },
   "counts": {
-    "episodes": 167,
+    "episodes": 168,
     "picks": 641,
     "needs_review": 79,
-    "failed": 5,
+    "failed": 6,
     "completed": 83
   },
   "status_counts": {
     "needs_review": 79,
     "complete": 83,
-    "failed": 5
+    "failed": 6
   },
   "latest_episode": {
     "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36685",
@@ -9954,6 +9954,55 @@
         "quarantined": false,
         "recovery_mode": "periodic_provider",
         "recovery_interval_hours": 48
+      },
+      "human_reviewed": false,
+      "review_revision": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_note": null,
+      "synthetic": false
+    },
+    {
+      "guid": "tag:soundcloud,2010:tracks/2075835096",
+      "episode_number": 471,
+      "title": "MTG Fast Finance EP 471: Deadpool Saves the Secret Lair Multiverse",
+      "published_at": "2025-04-11T17:06:28Z",
+      "audio_url": "https://feeds.soundcloud.com/stream/2075835096-user-519789566-mtg-fast-finance-ep-471-deadpool-saves-the-secret-lair-multiverse.mp3",
+      "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-471-deadpool-saves-the-secret-lair-multiverse",
+      "duration_seconds": 3330,
+      "hosts": [
+        "MTG Fast Finance"
+      ],
+      "description": "The guys provide all the latest in Magic card price movement, meta analysis, cards to watch and break down how the Deadpool Secret Lair drop turned out.",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "source_url": "https://www.mtgfastfinance.com/",
+      "extraction_profile": "cards_to_watch",
+      "processing_status": "failed",
+      "review_state": "not_applicable",
+      "review_reason": null,
+      "review_triage": null,
+      "pick_count": 0,
+      "directory": "episodes/0471-deadpool-saves-the-secret-lair-multiverse",
+      "outputs": {
+        "metadata": "episodes/0471-deadpool-saves-the-secret-lair-multiverse/metadata.json",
+        "summary_json": null,
+        "summary_markdown": null,
+        "effective_summary_json": null,
+        "effective_summary_markdown": null
+      },
+      "processed_at": "2026-12-30T01:22:25Z",
+      "error": {
+        "stage": "transcribing",
+        "message": "Timing/coverage repair of original chunk 1/4 failed: Gemini transcription chunk 1/1 failed after 24.8s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-30T07:22:25Z",
+        "quarantined": false
       },
       "human_reviewed": false,
       "review_revision": null,

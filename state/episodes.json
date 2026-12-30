@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.43",
-  "updated_at": "2026-12-29T07:02:33Z",
+  "updated_at": "2026-12-30T01:22:25Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -45993,6 +45993,65 @@
       "status": "failed",
       "updated_at": "2026-12-29T02:58:32Z",
       "output_directory": "episodes/0644-dragons-don-t-disappoint-brainstorm-brewery-644-magic-finance"
+    },
+    "tag:soundcloud,2010:tracks/2075835096": {
+      "guid": "tag:soundcloud,2010:tracks/2075835096",
+      "history": [
+        {
+          "status": "detected",
+          "timestamp": "2026-12-30T01:20:05Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-30T01:20:05Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-30T01:20:05Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-30T01:20:05Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-30T01:20:07Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-30T01:20:07Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-30T01:20:15Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-30T01:22:25Z"
+        }
+      ],
+      "title": "MTG Fast Finance EP 471: Deadpool Saves the Secret Lair Multiverse",
+      "episode_number": 471,
+      "published_at": "2025-04-11T17:06:28Z",
+      "source_id": "mtg-fast-finance",
+      "source_name": "MTG Fast Finance",
+      "attempt_count": 1,
+      "pick_count": 0,
+      "error": {
+        "stage": "transcribing",
+        "message": "Timing/coverage repair of original chunk 1/4 failed: Gemini transcription chunk 1/1 failed after 24.8s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-30T07:22:25Z",
+        "quarantined": false
+      },
+      "status": "failed",
+      "updated_at": "2026-12-30T01:22:25Z",
+      "output_directory": "episodes/0471-deadpool-saves-the-secret-lair-multiverse"
     }
   }
 }

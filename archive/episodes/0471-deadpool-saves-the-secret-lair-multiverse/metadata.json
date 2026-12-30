@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Live automated pipeline metadata.",
+  "episode": {
+    "guid": "tag:soundcloud,2010:tracks/2075835096",
+    "episode_number": 471,
+    "title": "MTG Fast Finance EP 471: Deadpool Saves the Secret Lair Multiverse",
+    "published_at": "2025-04-11T17:06:28Z",
+    "audio_url": "https://feeds.soundcloud.com/stream/2075835096-user-519789566-mtg-fast-finance-ep-471-deadpool-saves-the-secret-lair-multiverse.mp3",
+    "episode_url": "https://soundcloud.com/user-519789566/mtg-fast-finance-ep-471-deadpool-saves-the-secret-lair-multiverse",
+    "duration_seconds": 3330,
+    "hosts": [
+      "MTG Fast Finance"
+    ],
+    "description": "The guys provide all the latest in Magic card price movement, meta analysis, cards to watch and break down how the Deadpool Secret Lair drop turned out.",
+    "source_id": "mtg-fast-finance",
+    "source_name": "MTG Fast Finance",
+    "source_url": "https://www.mtgfastfinance.com/",
+    "extraction_profile": "cards_to_watch"
+  },
+  "processing": {
+    "status": "failed",
+    "review_state": "not_applicable",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.43",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-30T01:22:25Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-30T01:20:05Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-30T01:20:05Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-30T01:20:05Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-30T01:20:05Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-30T01:20:07Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-30T01:20:07Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-30T01:20:15Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-30T01:22:25Z"
+      }
+    ],
+    "error": {
+      "stage": "transcribing",
+      "message": "Timing/coverage repair of original chunk 1/4 failed: Gemini transcription chunk 1/1 failed after 24.8s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "category": "transient_provider",
+      "synthetic": false,
+      "retryable": true,
+      "provider_wide": true,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_retry_at": "2026-12-30T07:22:25Z",
+      "quarantined": false
+    },
+    "transcription": null,
+    "extraction_usage": null
+  },
+  "outputs": {
+    "metadata": "episodes/0471-deadpool-saves-the-secret-lair-multiverse/metadata.json",
+    "summary_json": null,
+    "summary_markdown": null
+  }
+}
