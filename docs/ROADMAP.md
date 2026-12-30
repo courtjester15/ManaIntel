@@ -1080,5 +1080,7 @@ See NIGHTLY_ENGINEERING.md for the production and regression checks.
 December 29 R2 triage: all five newest feed releases have published picks.
 Six older backfills account for 20 attempts ending before extraction.
 FF471 retains four original chunks, split progress and a rejected repair
-payload. Replay its saved split plan offline to locate the unresolved span.
+payload. Offline replay reached uncached quarter 2 of repair chunk 1.
+Local preparation produced four chunks with a different fingerprint.
+Reproduce the original runner preparation offline before any continuation.
 The FF473 chunk-5 guard remains open. [Audit and run evidence](NIGHTLY_ENGINEERING.md#december-29-zero-pick-audit).

@@ -538,3 +538,29 @@ Archive validation passed. At 03:22 UTC all three live Pages catalogs matched
 168 episodes and 641 picks. The latest run failed publish and succeeded in
 Pages. No open issue or PR or newer production run was observed. This is a
 documentation-only checkpoint. No provider calls, dispatch, or review change.
+
+### December 29 FF471 input binding check
+
+On master f265bb8, the current SoundCloud feed returned FF471 (track
+2075835096), and its enclosure prepared to four chunks with the production
+900-second target. The production fingerprint function, using the current
+transcription prompt and Lite configuration, returned a different fingerprint
+from the four original checkpoints in
+[run 52653471476](https://github.com/courtjester15/ManaIntel/actions/runs/52653471476).
+Local FFmpeg was Windows 9.0.2. The run installed Ubuntu 7:8.0.1-3ubuntu2.
+The mismatch could come from media preparation or another fingerprinted input.
+The exact artifact is available through January 13 at 01:22 UTC. Next,
+reproduce the original runner preparation and compare the fingerprint offline
+before considering a continuation.
+
+The Pacific December 29 ledger recorded 8 Lite and 1 Flash requests, below
+the 32-request optional ceiling per model. Both recorded cooldowns cleared
+and neither model was marked daily exhausted. Provider availability and
+recovery eligibility remain unverified. FF471 remains at zero before
+extraction. No dispatch, provider calls or review changes. FF473's chunk-5
+guard remains open.
+
+Archive validation and all 11 review journeys passed. At 04:01 UTC all
+three served Pages catalogs matched 168 episodes and 641 picks. The FF471
+run failed publish and succeeded in Pages. No open issue, PR or active
+production job was observed. Documentation only.
