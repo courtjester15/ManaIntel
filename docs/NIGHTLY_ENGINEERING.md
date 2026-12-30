@@ -519,3 +519,22 @@ cohort. At 03:01:49 UTC all three served catalogs matched 168 episodes and
 641 picks with zero findings. Archive validation, 75 scoped assertions
 and 11 review journeys passed. No open issues or PRs. This is a docs-only
 checkpoint. No inference, episode retries or review changes were made.
+
+### December 29 FF471 split replay
+
+On master 61c9087, replayed the production timing-repair path against FF471
+(SoundCloud 2075835096) using the exact retained fingerprint and 899.964-second
+split plan from [run 52653471476](https://github.com/courtjester15/ManaIntel/actions/runs/52653471476).
+With media preparation stubbed and provider calls intercepted, the loader
+reused quarter 1 and reached its first uncached request on quarter 2,
+224.991–449.982 seconds into chunk 1. Quarters 3 and 4 have no saved quarter
+checkpoints and were beyond the replay stop. FF471 remains at zero before
+extraction. This establishes the resume point under the retained fingerprint.
+Current prepared-audio compatibility and source accuracy remain unverified.
+Next, verify current input binding and budget before any bounded continuation.
+Keep FF473's guarded chunk-5 continuation open.
+
+Archive validation passed. At 03:22 UTC all three live Pages catalogs matched
+168 episodes and 641 picks. The latest run failed publish and succeeded in
+Pages. No open issue or PR or newer production run was observed. This is a
+documentation-only checkpoint. No provider calls, dispatch, or review change.
