@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.43",
-  "updated_at": "2026-12-30T01:22:25Z",
+  "updated_at": "2026-12-30T06:20:54Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -46052,6 +46052,65 @@
       "status": "failed",
       "updated_at": "2026-12-30T01:22:25Z",
       "output_directory": "episodes/0471-deadpool-saves-the-secret-lair-multiverse"
+    },
+    "brainstorm-brewery:https://brainstormbrewery.com/?p=15653": {
+      "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15653",
+      "history": [
+        {
+          "status": "detected",
+          "timestamp": "2026-12-30T06:19:53Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-30T06:19:53Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-30T06:19:53Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-30T06:19:53Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-30T06:19:55Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-30T06:19:55Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-30T06:20:05Z"
+        },
+        {
+          "status": "failed",
+          "timestamp": "2026-12-30T06:20:54Z"
+        }
+      ],
+      "title": "I’m a Science Body Boy | Brainstorm Brewery #643 | Magic Finance",
+      "episode_number": 643,
+      "published_at": "2025-04-11T06:00:00Z",
+      "source_id": "brainstorm-brewery",
+      "source_name": "Brainstorm Brewery",
+      "attempt_count": 1,
+      "pick_count": 0,
+      "error": {
+        "stage": "transcribing",
+        "message": "Gemini transcription chunk 2/4 failed after 5.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "category": "transient_provider",
+        "synthetic": false,
+        "retryable": true,
+        "provider_wide": true,
+        "attempt": 1,
+        "max_attempts": 3,
+        "next_retry_at": "2026-12-30T12:20:54Z",
+        "quarantined": false
+      },
+      "status": "failed",
+      "updated_at": "2026-12-30T06:20:54Z",
+      "output_directory": "episodes/0643-i-m-a-science-body-boy-brainstorm-brewery-643-magic-finance"
     }
   }
 }
