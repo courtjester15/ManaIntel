@@ -472,3 +472,50 @@ failed publish and succeeded in Pages. Archive validation and all 11
 review journeys passed. At 04:23:36 UTC the three live catalogs matched
 167 episodes and 641 picks. This documentation checkpoint needs no new
 Pages build.
+
+### December 29 zero-pick audit
+
+At December 30 03:02 UTC on master 4407376, both live feeds matched the
+archive by GUID for all five newest releases. The trailing 14 days contained
+three releases, all with picks.
+
+| Release date (UTC) | Episode | Feed ID | Picks |
+| --- | --- | --- | ---: |
+| Dec 25 | BB732 | 36685 | 6 |
+| Dec 18 | BB730 | 36682 | 3 |
+| Dec 18 | FF543 | 2459351604 | 4 |
+| Dec 11 | BB730 | 36677 | 6 |
+| Dec 4 | BB729 | 36668 | 4 |
+
+The trailing 14 days had 32 attempts on 14 distinct episodes. Twenty
+attempts were on the six 2025 backfills that still have zero picks.
+All six stopped before extraction. The audit found no retained or unpublished
+pick result, unexplained empty extraction, or source-confirmed no-pick episode
+among these six.
+
+| Released (2025 UTC) | Episode / feed ID | Attempts | Latest terminal cause |
+| --- | --- | ---: | --- |
+| Apr 11 | FF471 / 2075835096 | 1 | Repair chunk 1: Lite and Flash 503s after a timing rejection and partial split progress. [Run 52653471476](https://github.com/courtjester15/ManaIntel/actions/runs/52653471476) |
+| Apr 20 | FF472 / 2080784742 | 5 | Lite 503 on original chunk 3. [Run 52469182774](https://github.com/courtjester15/ManaIntel/actions/runs/52469182774) |
+| Apr 27 | FF473 / 2086119438 | 6 | Repair limit reached after saving chunks 1 and 3. [Run 52238968994](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994) |
+| May 3 | FF474 / 2088575925 | 2 | Repair limit reached with progress saved. [Run 50583275569](https://github.com/courtjester15/ManaIntel/actions/runs/50583275569) |
+| Apr 18 | BB644 / 15656 | 3 | Repair chunk 3 stopped on Gemini 503s. [Run 52437004059](https://github.com/courtjester15/ManaIntel/actions/runs/52437004059) |
+| May 2 | BB646 / 15662 | 3 | Repair chunk 3 hit Lite 503 and Flash 504. [Run 51735570752](https://github.com/courtjester15/ManaIntel/actions/runs/51735570752) |
+
+The new FF471 artifact holds four original checkpoints and a repair split
+plan, one quarter and three adaptive checkpoint files for chunk 1, with
+no completed repair parent. The private diagnostics contain the rejected
+Lite repair payload. The journal records nine invalid bounds in a
+225-second clip. This is a repair rejection. The artifact inventory
+contained no ordinary clock rejection payload. FF472 restored original
+chunks 1 and 2 and saved no new original chunk. Neither check assessed
+source audio. The next FF471 diagnostic is offline replay of chunk 1's
+retained split plan to identify the unresolved span. The FF473 guarded
+chunk-5 continuation remains open.
+
+Both new runs succeeded at durable persistence and Pages deployment despite
+failed publish jobs. The latest cleanup found no eligible validated repair
+cohort. At 03:01:49 UTC all three served catalogs matched 168 episodes and
+641 picks with zero findings. Archive validation, 75 scoped assertions
+and 11 review journeys passed. No open issues or PRs. This is a docs-only
+checkpoint. No inference, episode retries or review changes were made.
