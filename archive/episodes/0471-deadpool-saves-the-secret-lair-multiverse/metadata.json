@@ -20,8 +20,8 @@
     "extraction_profile": "cards_to_watch"
   },
   "processing": {
-    "status": "failed",
-    "review_state": "not_applicable",
+    "status": "complete",
+    "review_state": "approved",
     "review_reason": null,
     "review_issues": [],
     "pipeline_version": "0.5.43",
@@ -29,7 +29,7 @@
     "transcription_model": "gemini-3.5-flash-lite",
     "extraction_model": "gemini-3.5-flash-lite",
     "prompt_version": "source-recommendations-v5-evidence-guards",
-    "processed_at": "2026-12-30T01:22:25Z",
+    "processed_at": "2026-12-31T01:02:35Z",
     "history": [
       {
         "status": "detected",
@@ -62,26 +62,208 @@
       {
         "status": "failed",
         "timestamp": "2026-12-30T01:22:25Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-31T01:01:39Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-31T01:01:39Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-31T01:01:40Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-31T01:01:40Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-31T01:01:48Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-31T01:02:30Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-31T01:02:30Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-31T01:02:35Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-31T01:02:35Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-31T01:02:35Z"
+      },
+      {
+        "status": "complete",
+        "timestamp": "2026-12-31T01:02:35Z"
       }
     ],
-    "error": {
-      "stage": "transcribing",
-      "message": "Timing/coverage repair of original chunk 1/4 failed: Gemini transcription chunk 1/1 failed after 24.8s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "category": "transient_provider",
-      "synthetic": false,
-      "retryable": true,
-      "provider_wide": true,
-      "attempt": 1,
-      "max_attempts": 3,
-      "next_retry_at": "2026-12-30T07:22:25Z",
-      "quarantined": false
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 4,
+      "duration_seconds": 3330,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 25.727,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 12064,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22659,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 160
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 34723,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 30.252,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 14822,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22660,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 160
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 37482,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 31.226,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 15592,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22660,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 160
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 38252,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 630,
+          "request_seconds": 17.397,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 8253,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 15927,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 160
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 15767
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 24180,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 6,
+      "audio_dispositions": []
     },
-    "transcription": null,
-    "extraction_usage": null
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1556,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 9915,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 9915
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 11471,
+      "traffic_type": null
+    }
   },
   "outputs": {
     "metadata": "episodes/0471-deadpool-saves-the-secret-lair-multiverse/metadata.json",
-    "summary_json": null,
-    "summary_markdown": null
+    "summary_json": "episodes/0471-deadpool-saves-the-secret-lair-multiverse/summary.json",
+    "summary_markdown": "episodes/0471-deadpool-saves-the-secret-lair-multiverse/summary.md"
   }
 }
