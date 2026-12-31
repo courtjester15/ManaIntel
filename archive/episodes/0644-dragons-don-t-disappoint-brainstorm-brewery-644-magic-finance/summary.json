@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Automated transcription and extraction; verify against the linked source audio.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=15656",
+    "episode_number": 644,
+    "title": "Dragons Don’t Disappoint | Brainstorm Brewery #644 | Magic Finance",
+    "published_at": "2025-04-18T06:09:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3",
+    "episode_url": "https://brainstormbrewery.com/dragons-dont-disappoint-brainstorm-brewery-644-magic-finance/",
+    "duration_seconds": 2772,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Corbin (@CHosler), Cass (@devotedDruid), and Jason (@jasonEAlt) talk about Dragons selling out, Legacy, and Standard. Check us out on Youtube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "needs_review",
+    "review_state": "needs_review",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Pick starts outside the selected recommendation section; verify coverage and alignment. Card name has no exact match in Scryfall.",
+    "review_issues": [
+      {
+        "code": "coverage",
+        "path": "extraction",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "coverage",
+        "path": "section",
+        "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+        "state": "diagnostic"
+      },
+      {
+        "code": "coverage",
+        "path": "recommendations/0",
+        "reason": "Pick starts outside the selected recommendation section; verify coverage and alignment.",
+        "state": "unresolved"
+      },
+      {
+        "code": "timing",
+        "path": "recommendations/0",
+        "reason": "Pick starts outside the selected recommendation section; verify coverage and alignment.",
+        "state": "unresolved"
+      },
+      {
+        "code": "identity",
+        "path": "recommendations/1",
+        "reason": "Card name has no exact match in Scryfall.",
+        "state": "unresolved"
+      }
+    ],
+    "pipeline_version": "0.5.43",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2026-12-31T06:17:40Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-26T23:39:27Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-26T23:39:28Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-26T23:39:28Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-26T23:39:33Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-26T23:40:55Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-27T23:50:26Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-27T23:50:26Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-27T23:50:28Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-27T23:50:28Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-27T23:50:34Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-27T23:51:52Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-29T02:57:33Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-29T02:57:33Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-29T02:57:34Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-29T02:57:34Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-29T02:57:41Z"
+      },
+      {
+        "status": "failed",
+        "timestamp": "2026-12-29T02:58:32Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2026-12-31T06:17:01Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2026-12-31T06:17:01Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2026-12-31T06:17:02Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2026-12-31T06:17:02Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2026-12-31T06:17:08Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2026-12-31T06:17:32Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2026-12-31T06:17:32Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2026-12-31T06:17:40Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2026-12-31T06:17:40Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2026-12-31T06:17:40Z"
+      },
+      {
+        "status": "needs_review",
+        "timestamp": "2026-12-31T06:17:40Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 4,
+      "duration_seconds": 2772,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 37.848,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 17973,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22687,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 188
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 40660,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 41.465,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 21032,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22688,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 188
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 43720,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 40.729,
+          "checkpoint_reused": true,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 22925,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22688,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 188
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 45613,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 72,
+          "request_seconds": 6.54,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 755,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 1973,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 188
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 1785
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 2728,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 1,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 1293,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 15400,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 15400
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 16693,
+      "traffic_type": null
+    }
+  },
+  "section": {
+    "located": true,
+    "start_seconds": 1978,
+    "end_seconds": 2760,
+    "label": "Breaking Bulk / Pick of the Week",
+    "confidence": "medium",
+    "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+    "start_signal": "explicit_section_marker",
+    "end_signal": null
+  },
+  "recommendations": [
+    {
+      "card": "Wall of Shards",
+      "printing": "Coldsnap",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": null,
+      "entry_target": null,
+      "hold": null,
+      "exit_target": null,
+      "reasoning": [
+        "Toughness is back",
+        "Can punch for eight if it loses defender"
+      ],
+      "caveats": [
+        "Cumulative upkeep of opponent gaining one life"
+      ],
+      "confidence": null,
+      "start_seconds": 1974,
+      "end_seconds": 2077,
+      "evidence_excerpt": "this is a quite uncommon from cold snap that has become relevant again.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "speaker 2"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-0bbbda590e93a198",
+      "timestamp": "00:32:54",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3#t=1974"
+    },
+    {
+      "card": "Blade Flight",
+      "printing": "Tarkir Dragonstorm",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "75¢",
+      "entry_target": {
+        "raw": "75¢ right now. It could end up 50¢.",
+        "currency": "USD",
+        "minimum": 0.5,
+        "maximum": 0.75
+      },
+      "hold": null,
+      "exit_target": null,
+      "reasoning": [
+        "Can have any number of Tempest Hawks"
+      ],
+      "caveats": [],
+      "confidence": null,
+      "start_seconds": 2080,
+      "end_seconds": 2181,
+      "evidence_excerpt": "if you are somebody who's opening any Tarkir Dragonstorm product, don't forget about this common because it is 75¢ right now.",
+      "review_status": "needs_review",
+      "review_reason": "Card name has no exact match in Scryfall.",
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "speaker 2"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Blade Flight",
+        "candidate_card": null,
+        "decision": "ambiguous",
+        "accepted": false,
+        "explanation": "The speakers discuss a card from Tarkir Dragonstorm, but do not state a specific card name."
+      },
+      "id": "pick-79f98ea6851e0305",
+      "timestamp": "00:34:40",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3#t=2080"
+    },
+    {
+      "card": "Dispatch",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$1.50",
+      "entry_target": null,
+      "hold": null,
+      "exit_target": null,
+      "reasoning": [
+        "Really good removal",
+        "Seeing modern play",
+        "Everyone's deck has cheap artifacts"
+      ],
+      "caveats": [],
+      "confidence": null,
+      "start_seconds": 2182,
+      "end_seconds": 2321,
+      "evidence_excerpt": "dispatch is like a $1.50 by list.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "speaker 2"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-41ee72c9d0c2f783",
+      "timestamp": "00:36:22",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3#t=2182"
+    },
+    {
+      "card": "River Pyre Verge",
+      "printing": "Aether Drift",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$5",
+      "entry_target": {
+        "raw": "These are $5 a piece.",
+        "currency": "USD",
+        "minimum": 5.0,
+        "maximum": 5.0
+      },
+      "hold": null,
+      "exit_target": null,
+      "reasoning": [
+        "Enemy lands always tend to be more valuable",
+        "Blue Red Prowess is one of the best decks in standard",
+        "Will probably see some amount of Pioneer play"
+      ],
+      "caveats": [],
+      "confidence": null,
+      "start_seconds": 2350,
+      "end_seconds": 2434,
+      "evidence_excerpt": "My pick of the week this week might seem a little unconventional, but I'm picking River Pire Verge.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "speaker 2"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "id": "pick-38e56dfbbca69e6c",
+      "timestamp": "00:39:10",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3#t=2350"
+    },
+    {
+      "card": "Stormscale Scion",
+      "printing": "Tarkir Dragonstorm",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$6",
+      "entry_target": {
+        "raw": "$6, $5 to $6",
+        "currency": "USD",
+        "minimum": 5.0,
+        "maximum": 6.0
+      },
+      "hold": null,
+      "exit_target": null,
+      "reasoning": [
+        "Mythic dragon",
+        "Bottoming out around $5 to $6"
+      ],
+      "caveats": [],
+      "confidence": null,
+      "start_seconds": 2596,
+      "end_seconds": 2631,
+      "evidence_excerpt": "I just think Stormscale Sion is bottoming out around $6, $5 to $6.",
+      "review_status": "approved",
+      "review_reason": null,
+      "attribution_check": {
+        "method": "named_source_evidence",
+        "proposed_hosts": [
+          "speaker 2"
+        ],
+        "accepted_hosts": [],
+        "unresolved": true
+      },
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Stormscale Sion",
+        "candidate_card": "Stormscale Scion",
+        "decision": "confirmed",
+        "accepted": true,
+        "explanation": "The speaker explicitly mentions 'Stormscale Scion' while discussing its price and playability."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-e54246fd55236eed",
+      "timestamp": "00:43:16",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_644_Dragons_Dont_Disappoint.mp3#t=2596"
+    }
+  ]
+}

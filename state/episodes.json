@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.43",
-  "updated_at": "2026-12-31T01:02:35Z",
+  "updated_at": "2026-12-31T06:17:40Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -45967,6 +45967,50 @@
         {
           "status": "failed",
           "timestamp": "2026-12-29T02:58:32Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2026-12-31T06:17:01Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2026-12-31T06:17:01Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2026-12-31T06:17:02Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2026-12-31T06:17:02Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2026-12-31T06:17:08Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2026-12-31T06:17:32Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2026-12-31T06:17:32Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2026-12-31T06:17:40Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2026-12-31T06:17:40Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2026-12-31T06:17:40Z"
+        },
+        {
+          "status": "needs_review",
+          "timestamp": "2026-12-31T06:17:40Z"
         }
       ],
       "title": "Dragons Don’t Disappoint | Brainstorm Brewery #644 | Magic Finance",
@@ -45974,25 +46018,197 @@
       "published_at": "2025-04-18T06:09:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 3,
-      "pick_count": 0,
-      "error": {
-        "stage": "transcribing",
-        "message": "Timing/coverage repair of original chunk 3/4 failed: Gemini transcription chunk 1/1 failed after 44.4s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 3,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-31T02:58:32Z",
-        "quarantined": false,
-        "recovery_mode": "periodic_provider",
-        "recovery_interval_hours": 48
+      "attempt_count": 4,
+      "pick_count": 5,
+      "error": null,
+      "status": "needs_review",
+      "updated_at": "2026-12-31T06:17:40Z",
+      "output_directory": "episodes/0644-dragons-don-t-disappoint-brainstorm-brewery-644-magic-finance",
+      "transcription": {
+        "provider": "Gemini",
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "chunk_count": 4,
+        "duration_seconds": 2772,
+        "usage": [
+          {
+            "chunk": 1,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 37.848,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 17973,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22687,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22499
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 188
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 40660,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 2,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 41.465,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 21032,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22688,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 188
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 43720,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 3,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 40.729,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 22925,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22688,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 188
+                },
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 45613,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 4,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 72,
+            "request_seconds": 6.54,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 755,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 1973,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 188
+                },
+                {
+                  "modality": "AUDIO",
+                  "token_count": 1785
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 2728,
+              "traffic_type": null
+            }
+          }
+        ],
+        "timing_adjustments": 1,
+        "audio_dispositions": []
       },
-      "status": "failed",
-      "updated_at": "2026-12-29T02:58:32Z",
-      "output_directory": "episodes/0644-dragons-don-t-disappoint-brainstorm-brewery-644-magic-finance"
+      "extraction_usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 1293,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 15400,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 15400
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 16693,
+        "traffic_type": null
+      },
+      "extraction_model": "gemini-3.5-flash-lite",
+      "review_reason": "Recommendation segment found without an explicit ending; review the bounded extraction. Pick starts outside the selected recommendation section; verify coverage and alignment. Card name has no exact match in Scryfall.",
+      "review_issues": [
+        {
+          "code": "coverage",
+          "path": "extraction",
+          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+          "state": "diagnostic"
+        },
+        {
+          "code": "coverage",
+          "path": "section",
+          "reason": "Recommendation segment found without an explicit ending; review the bounded extraction.",
+          "state": "diagnostic"
+        },
+        {
+          "code": "coverage",
+          "path": "recommendations/0",
+          "reason": "Pick starts outside the selected recommendation section; verify coverage and alignment.",
+          "state": "unresolved"
+        },
+        {
+          "code": "timing",
+          "path": "recommendations/0",
+          "reason": "Pick starts outside the selected recommendation section; verify coverage and alignment.",
+          "state": "unresolved"
+        },
+        {
+          "code": "identity",
+          "path": "recommendations/1",
+          "reason": "Card name has no exact match in Scryfall.",
+          "state": "unresolved"
+        }
+      ]
     },
     "tag:soundcloud,2010:tracks/2075835096": {
       "guid": "tag:soundcloud,2010:tracks/2075835096",
