@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "synthetic": false,
+  "notice": "Automated transcription and extraction; verify against the linked source audio.",
+  "episode": {
+    "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36688",
+    "episode_number": 733,
+    "title": "Seven Set Year Summary | Brainstorm Brewery #733 | Magic Finance",
+    "published_at": "2027-01-01T06:01:00Z",
+    "audio_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_733_Seven_Set_Year_Summary.mp3",
+    "episode_url": "https://brainstormbrewery.com/seven-set-year-summary-brainstorm-brewery-733-magic-finance/",
+    "duration_seconds": 3339,
+    "hosts": [
+      "Ryan",
+      "Corbin",
+      "Jason",
+      "Marcel"
+    ],
+    "description": "Liz (@devotedDruid) is out counting cards, but DJ (@CardgardenMTG) and Corbin (@CHosler) are K-pop-ing their way into 2027&#160; Check us out on YouTube because everything is better with video. https://www.youtube.com/BrainstormBrewery&#160;",
+    "source_id": "brainstorm-brewery",
+    "source_name": "Brainstorm Brewery",
+    "source_url": "https://brainstormbrewery.com/",
+    "extraction_profile": "brainstorm_brewery"
+  },
+  "processing": {
+    "status": "complete",
+    "review_state": "approved",
+    "review_reason": null,
+    "review_issues": [],
+    "pipeline_version": "0.5.43",
+    "schema_version": "1.1.0",
+    "transcription_model": "gemini-3.5-flash-lite",
+    "extraction_model": "gemini-3.5-flash-lite",
+    "prompt_version": "source-recommendations-v5-evidence-guards",
+    "processed_at": "2027-01-01T06:53:01Z",
+    "history": [
+      {
+        "status": "detected",
+        "timestamp": "2027-01-01T06:50:27Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2027-01-01T06:50:27Z"
+      },
+      {
+        "status": "queued",
+        "timestamp": "2027-01-01T06:50:27Z"
+      },
+      {
+        "status": "downloading",
+        "timestamp": "2027-01-01T06:50:27Z"
+      },
+      {
+        "status": "downloaded",
+        "timestamp": "2027-01-01T06:50:28Z"
+      },
+      {
+        "status": "preparing",
+        "timestamp": "2027-01-01T06:50:28Z"
+      },
+      {
+        "status": "transcribing",
+        "timestamp": "2027-01-01T06:50:34Z"
+      },
+      {
+        "status": "transcribed",
+        "timestamp": "2027-01-01T06:52:53Z"
+      },
+      {
+        "status": "extracting",
+        "timestamp": "2027-01-01T06:52:53Z"
+      },
+      {
+        "status": "extracted",
+        "timestamp": "2027-01-01T06:53:01Z"
+      },
+      {
+        "status": "validating",
+        "timestamp": "2027-01-01T06:53:01Z"
+      },
+      {
+        "status": "publishing",
+        "timestamp": "2027-01-01T06:53:01Z"
+      },
+      {
+        "status": "complete",
+        "timestamp": "2027-01-01T06:53:01Z"
+      }
+    ],
+    "error": null,
+    "transcription": {
+      "provider": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "chunk_count": 4,
+      "duration_seconds": 3339,
+      "usage": [
+        {
+          "chunk": 1,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 29.216,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 17296,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22699,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22499
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 39995,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 2,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 27.287,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 14645,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22700,
+            "prompt_tokens_details": [
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              },
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 37345,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 3,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 900,
+          "request_seconds": 26.564,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 14230,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 22700,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 22500
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 36930,
+            "traffic_type": null
+          }
+        },
+        {
+          "chunk": 4,
+          "chunk_count": 4,
+          "model": "gemini-3.5-flash-lite",
+          "audio_seconds": 639,
+          "request_seconds": 18.84,
+          "checkpoint_reused": false,
+          "provider_usage": {
+            "cache_tokens_details": null,
+            "cached_content_token_count": null,
+            "candidates_token_count": 9565,
+            "candidates_tokens_details": null,
+            "prompt_token_count": 16159,
+            "prompt_tokens_details": [
+              {
+                "modality": "TEXT",
+                "token_count": 200
+              },
+              {
+                "modality": "AUDIO",
+                "token_count": 15959
+              }
+            ],
+            "thoughts_token_count": null,
+            "tool_use_prompt_token_count": null,
+            "tool_use_prompt_tokens_details": null,
+            "total_token_count": 25724,
+            "traffic_type": null
+          }
+        }
+      ],
+      "timing_adjustments": 8,
+      "audio_dispositions": []
+    },
+    "extraction_usage": {
+      "cache_tokens_details": null,
+      "cached_content_token_count": null,
+      "candidates_token_count": 578,
+      "candidates_tokens_details": null,
+      "prompt_token_count": 4463,
+      "prompt_tokens_details": [
+        {
+          "modality": "TEXT",
+          "token_count": 4463
+        }
+      ],
+      "thoughts_token_count": null,
+      "tool_use_prompt_token_count": null,
+      "tool_use_prompt_tokens_details": null,
+      "total_token_count": 5041,
+      "traffic_type": null
+    }
+  },
+  "section": {
+    "located": true,
+    "start_seconds": 2873,
+    "end_seconds": 3107,
+    "label": "Breaking Bulk / Pick of the Week",
+    "confidence": "high",
+    "review_reason": null,
+    "start_signal": "explicit_section_marker",
+    "end_signal": "explicit_section_end"
+  },
+  "recommendations": [
+    {
+      "card": "Hashaton, Scarab's Fist",
+      "printing": null,
+      "printing_certainty": null,
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$2",
+      "entry_target": {
+        "raw": "two box",
+        "currency": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "hold": null,
+      "exit_target": {
+        "raw": "$2",
+        "currency": "$",
+        "minimum": 2.0,
+        "maximum": 2.0
+      },
+      "reasoning": [
+        "Gone from a dollar to $2 and it's going to keep going",
+        "Every zombie deck ever will want this card moving forward",
+        "Can just randomly spike off of discarding mechanics, zombie mechanics"
+      ],
+      "caveats": [],
+      "confidence": null,
+      "start_seconds": 2903,
+      "end_seconds": 2936,
+      "evidence_excerpt": "It's gone from a dollar to $2 and it's going to keep going. Hashton, Scarab's Fist.",
+      "review_status": "approved",
+      "review_reason": null,
+      "automated_verification": {
+        "method": "focused_audio_scryfall",
+        "model": "gemini-3.5-flash-lite",
+        "original_card": "Hashton, Scarab's Fist",
+        "candidate_card": "Hashaton, Scarab's Fist",
+        "decision": "confirmed",
+        "accepted": true,
+        "explanation": "The speaker mentions Hashaton, Scarab's Fist."
+      },
+      "name_verification_resolution": {
+        "method": "focused_audio_scryfall",
+        "original_review_reason": "Card name has no exact match in Scryfall.",
+        "identity_resolved": true,
+        "other_review_required": false
+      },
+      "id": "pick-63288d10444f7873",
+      "timestamp": "00:48:23",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_733_Seven_Set_Year_Summary.mp3#t=2903"
+    },
+    {
+      "card": "Scute Swarm",
+      "printing": "Star Trek Commander",
+      "printing_certainty": "confirmed",
+      "foil": null,
+      "hosts": [],
+      "recommendation": "buy",
+      "mentioned_price": "$3 or $4",
+      "entry_target": null,
+      "hold": null,
+      "exit_target": null,
+      "reasoning": [
+        "Card Kingdom is paying full retail for Star Trek Commander copies",
+        "People love their little landfall bugs and making a thousand of something"
+      ],
+      "caveats": [
+        "It'll get reprinted again"
+      ],
+      "confidence": null,
+      "start_seconds": 2947,
+      "end_seconds": 2976,
+      "evidence_excerpt": "Scoot Swarm got put in Star Trek Commander with different art. ... I think you should just scoot them up.",
+      "review_status": "approved",
+      "review_reason": null,
+      "id": "pick-14be7976451fdb1d",
+      "timestamp": "00:49:07",
+      "listen_url": "https://traffic.libsyn.com/brainstormbrewery/Brainstorm_Brewery_733_Seven_Set_Year_Summary.mp3#t=2947"
+    }
+  ]
+}
