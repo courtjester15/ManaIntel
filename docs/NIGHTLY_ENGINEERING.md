@@ -564,3 +564,55 @@ Archive validation and all 11 review journeys passed. At 04:01 UTC all
 three served Pages catalogs matched 168 episodes and 641 picks. The FF471
 run failed publish and succeeded in Pages. No open issue, PR or active
 production job was observed. Documentation only.
+
+### December 31 zero-pick audit and BB643 checkpoint replay
+
+At January 1 04:10 UTC on production b2621bc, both feeds matched the
+archive by GUID for the five newest releases.
+
+| Release date (UTC) | Episode | Feed ID | Picks |
+| --- | --- | --- | ---: |
+| Dec 25 | BB732 | 36685 | 6 |
+| Dec 18 | BB730 | 36682 | 3 |
+| Dec 18 | FF543 | 2459351604 | 4 |
+| Dec 11 | BB730 | 36677 | 6 |
+| Dec 4 | BB729 | 36668 | 4 |
+
+The strict trailing 14 days contained two releases, both from Brainstorm
+Brewery and both with picks. Separately, the attempt journals record 31
+attempts on 14 episodes. Nine attempts were on four still-empty 2025
+backfills. All four stopped before extraction.
+
+| Release date (2025 UTC) | Episode / feed ID | Attempts | Latest terminal cause |
+| --- | --- | ---: | --- |
+| Apr 11 | BB643 / 15653 | 1 | Lite 503 on original chunk 2 of 4. [Run 52693614318](https://github.com/courtjester15/ManaIntel/actions/runs/52693614318) |
+| Apr 27 | FF473 / 2086119438 | 4 | Bounded repair limit with chunk 5 outstanding. [Run 52238968994](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994) |
+| May 2 | BB646 / 15662 | 3 | Lite 503 and Flash 504 during repair. [Run 51735570752](https://github.com/courtjester15/ManaIntel/actions/runs/51735570752) |
+| May 3 | FF474 / 2088575925 | 1 | Bounded repair limit after saving progress. [Run 50583275569](https://github.com/courtjester15/ManaIntel/actions/runs/50583275569) |
+
+No source-confirmed empty episode, unexplained empty extraction, or
+unpublished pick result was identified among these four. BB643's failed
+publish persisted its outcome and Pages succeeded. Since the prior audit,
+FF471 published four picks, BB644 five and FF472 five. All three runs
+passed publish and Pages. BB644 and FF472 remain pending review.
+[FF471](https://github.com/courtjester15/ManaIntel/actions/runs/52875143853),
+[BB644](https://github.com/courtjester15/ManaIntel/actions/runs/52914432805),
+[FF472](https://github.com/courtjester15/ManaIntel/actions/runs/53068626030).
+
+The exact BB643 artifact expires January 13 at 06:20:56 UTC. Offline,
+the current restore and loader accepted only original chunk 1 under the
+artifact's recorded fingerprint and four-chunk layout. The loader rejected
+a mismatched fingerprint and chunk count. No original chunks 2–4 or repair
+checkpoints were restored. Next, compare the fingerprint of the current
+prepared enclosure with the retained fingerprint before considering a
+continuation. Current media binding and source accuracy remain unverified.
+No provider call, retry or review change.
+
+The December 29 FF471 owner was verified finished after a usage-limit
+failure. Its abandoned lock record and unpushed b732b53 commit were
+preserved locally. The latter's runner replay is superseded for recovery
+by FF471's successful publication. Master was aligned with b2621bc,
+preserving all production archive and state changes. No open issue or PR.
+Archive validation and all 11 review journeys passed. At 04:21 UTC the
+three served catalogs matched 169 episodes and 655 picks. Private scratch
+copies were removed and cleanup reclaimed 0 MiB. Documentation only.
