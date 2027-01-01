@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.43",
-  "updated_at": "2026-12-31T06:17:40Z",
+  "updated_at": "2027-01-01T01:26:33Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -45587,6 +45587,50 @@
         {
           "status": "failed",
           "timestamp": "2026-12-29T07:02:33Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2027-01-01T01:23:56Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2027-01-01T01:23:56Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2027-01-01T01:23:59Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2027-01-01T01:23:59Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2027-01-01T01:24:06Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2027-01-01T01:26:24Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2027-01-01T01:26:24Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2027-01-01T01:26:33Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2027-01-01T01:26:33Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2027-01-01T01:26:33Z"
+        },
+        {
+          "status": "needs_review",
+          "timestamp": "2027-01-01T01:26:33Z"
         }
       ],
       "title": "MTG Fast Finance EP 472: Dragons Dominate Commander Anew",
@@ -45594,25 +45638,243 @@
       "published_at": "2025-04-20T21:19:42Z",
       "source_id": "mtg-fast-finance",
       "source_name": "MTG Fast Finance",
-      "attempt_count": 5,
-      "pick_count": 0,
-      "error": {
-        "stage": "transcribing",
-        "message": "Gemini transcription chunk 3/4 failed after 2.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 5,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-31T07:02:33Z",
-        "quarantined": false,
-        "recovery_mode": "periodic_provider",
-        "recovery_interval_hours": 48
+      "attempt_count": 6,
+      "pick_count": 5,
+      "error": null,
+      "status": "needs_review",
+      "updated_at": "2027-01-01T01:26:33Z",
+      "output_directory": "episodes/0472-dragons-dominate-commander-anew",
+      "transcription": {
+        "provider": "Gemini",
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "chunk_count": 4,
+        "duration_seconds": 3232,
+        "usage": [
+          {
+            "chunk": 1,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 37.809,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "rescue_subchunks": [
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 6504,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11477,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 227
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 17981,
+                  "traffic_type": null
+                },
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 7337,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11476,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11249
+                    },
+                    {
+                      "modality": "TEXT",
+                      "token_count": 227
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 18813,
+                  "traffic_type": null
+                }
+              ]
+            }
+          },
+          {
+            "chunk": 2,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 89.522,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 43903,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22666,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 166
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 66569,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 3,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 113.126,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "rescue_subchunks": [
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 7037,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11475,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 225
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 18512,
+                  "traffic_type": null
+                },
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 8147,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11475,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    },
+                    {
+                      "modality": "TEXT",
+                      "token_count": 225
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 19622,
+                  "traffic_type": null
+                }
+              ]
+            }
+          },
+          {
+            "chunk": 4,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 532,
+            "request_seconds": 5.79,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 2092,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 13474,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 13308
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 166
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 15566,
+              "traffic_type": null
+            }
+          }
+        ],
+        "timing_adjustments": 0,
+        "audio_dispositions": []
       },
-      "status": "failed",
-      "updated_at": "2026-12-29T07:02:33Z",
-      "output_directory": "episodes/0472-dragons-dominate-commander-anew"
+      "extraction_usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 1804,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 15762,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 15762
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 17566,
+        "traffic_type": null
+      },
+      "extraction_model": "gemini-3.5-flash-lite",
+      "review_reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected. Card name has no exact match in Scryfall.",
+      "review_issues": [
+        {
+          "code": "coverage",
+          "path": "extraction",
+          "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+          "state": "diagnostic"
+        },
+        {
+          "code": "coverage",
+          "path": "section",
+          "reason": "Recommendation block start found, but no explicit ending or advertised weekly-topic transition was detected.",
+          "state": "diagnostic"
+        },
+        {
+          "code": "identity",
+          "path": "recommendations/1",
+          "reason": "Card name has no exact match in Scryfall.",
+          "state": "unresolved"
+        },
+        {
+          "code": "identity",
+          "path": "recommendations/3",
+          "reason": "Card name has no exact match in Scryfall.",
+          "state": "unresolved"
+        }
+      ]
     },
     "brainstorm-brewery:https://brainstormbrewery.com/?p=36685": {
       "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36685",
