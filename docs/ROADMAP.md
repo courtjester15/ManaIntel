@@ -1084,3 +1084,9 @@ payload. Offline replay reached uncached quarter 2 of repair chunk 1.
 Local preparation produced four chunks with a different fingerprint.
 Reproduce the original runner preparation offline before any continuation.
 The FF473 chunk-5 guard remains open. [Audit and run evidence](NIGHTLY_ENGINEERING.md#december-29-zero-pick-audit).
+
+January 1 R2 triage found three older backfills at zero picks, all stopped
+before extraction. FF474 has five original checkpoints and two completed
+repairs. Replay its exact transcript offline for the remaining chunk 4
+before the January 3 artifact expiry. The newest five releases all have
+published picks. [Nightly evidence](NIGHTLY_ENGINEERING.md#january-1-zero-pick-audit-and-ff474-checkpoint).

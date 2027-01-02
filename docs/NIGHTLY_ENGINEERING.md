@@ -616,3 +616,48 @@ preserving all production archive and state changes. No open issue or PR.
 Archive validation and all 11 review journeys passed. At 04:21 UTC the
 three served catalogs matched 169 episodes and 655 picks. Private scratch
 copies were removed and cleanup reclaimed 0 MiB. Documentation only.
+
+### January 1 zero-pick audit and FF474 checkpoint
+
+At January 2 03:21 UTC on production 9c36e1c, the five newest releases
+from the two live feeds all matched the served archive by feed GUID.
+
+| Released (UTC) | Episode / feed ID | Picks |
+| --- | --- | ---: |
+| Jan 1 | BB733 / 36688 | 2 |
+| Dec 25 | BB732 / 36685 | 6 |
+| Dec 18 | BB730 / 36682 | 3 |
+| Dec 18 | FF543 / 2459351604 | 4 |
+| Dec 11 | BB730 / 36677 | 6 |
+
+The strict prior 14 days contained BB733 and BB732, both with picks.
+Separately, 31 journaled attempts covered 15 distinct episodes. Six
+attempts were on the three 2025 backfills that still have zero picks.
+All three stopped before extraction. Their publish jobs failed and
+Pages jobs succeeded.
+
+| Released (2025 UTC) | Episode / feed ID | Attempts | Latest terminal cause |
+| --- | --- | ---: | --- |
+| Apr 11 | BB643 / 15653 | 1 | Lite 503 on original chunk 2 of 4. [Run 52693614318](https://github.com/courtjester15/ManaIntel/actions/runs/52693614318) |
+| Apr 27 | FF473 / 2086119438 | 4 | Bounded repair limit with chunk 5 outstanding. [Run 52238968994](https://github.com/courtjester15/ManaIntel/actions/runs/52238968994) |
+| May 3 | FF474 / 2088575925 | 1 | Bounded repair limit with chunk 4 outstanding. [Run 50583275569](https://github.com/courtjester15/ManaIntel/actions/runs/50583275569) |
+
+FF474's exact private checkpoint contains all five original chunks and
+completed repair parents for chunks 1 and 2. Chunk 4 has no repair
+checkpoint. The journal shows a rejected clock during repair, followed
+by successful repair of chunk 2. The configured repair limit ended the
+attempt. The checkpoint and paired transcript expire January 3 at
+approximately 04:58 UTC. Next, replay the exact FF474 transcript's
+repair plan offline before expiry and check that only chunk 4 remains.
+Current prepared-media binding is unverified. BB643's current feed
+enclosure matches the archived URL; prepared-byte binding to its
+retained checkpoint remains open. No source-confirmed empty episode,
+unexplained empty extraction or unpublished pick result was identified.
+
+[BB733](https://github.com/courtjester15/ManaIntel/actions/runs/53102928483)
+and [BB646](https://github.com/courtjester15/ManaIntel/actions/runs/53227749420)
+published two and three picks respectively, with successful publish and
+Pages jobs. All three live catalogs matched 170 episodes and 660 picks.
+Archive validation and 11 review journeys passed. No source-audio check,
+provider call, retry or review mutation. No open issues or PRs. This
+documentation-only checkpoint needs no new Pages build.
