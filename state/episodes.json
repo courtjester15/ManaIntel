@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "pipeline_version": "0.5.43",
-  "updated_at": "2027-01-02T01:13:31Z",
+  "updated_at": "2027-01-02T06:10:59Z",
   "episodes": {
     "ffw-synthetic-episode-901": {
       "guid": "ffw-synthetic-episode-901",
@@ -46950,6 +46950,50 @@
         {
           "status": "failed",
           "timestamp": "2026-12-30T06:20:54Z"
+        },
+        {
+          "status": "queued",
+          "timestamp": "2027-01-02T06:06:53Z"
+        },
+        {
+          "status": "downloading",
+          "timestamp": "2027-01-02T06:06:53Z"
+        },
+        {
+          "status": "downloaded",
+          "timestamp": "2027-01-02T06:06:53Z"
+        },
+        {
+          "status": "preparing",
+          "timestamp": "2027-01-02T06:06:54Z"
+        },
+        {
+          "status": "transcribing",
+          "timestamp": "2027-01-02T06:07:01Z"
+        },
+        {
+          "status": "transcribed",
+          "timestamp": "2027-01-02T06:10:56Z"
+        },
+        {
+          "status": "extracting",
+          "timestamp": "2027-01-02T06:10:56Z"
+        },
+        {
+          "status": "extracted",
+          "timestamp": "2027-01-02T06:10:59Z"
+        },
+        {
+          "status": "validating",
+          "timestamp": "2027-01-02T06:10:59Z"
+        },
+        {
+          "status": "publishing",
+          "timestamp": "2027-01-02T06:10:59Z"
+        },
+        {
+          "status": "complete",
+          "timestamp": "2027-01-02T06:10:59Z"
         }
       ],
       "title": "I’m a Science Body Boy | Brainstorm Brewery #643 | Magic Finance",
@@ -46957,23 +47001,192 @@
       "published_at": "2025-04-11T06:00:00Z",
       "source_id": "brainstorm-brewery",
       "source_name": "Brainstorm Brewery",
-      "attempt_count": 1,
-      "pick_count": 0,
-      "error": {
-        "stage": "transcribing",
-        "message": "Gemini transcription chunk 2/4 failed after 5.7s: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-        "category": "transient_provider",
-        "synthetic": false,
-        "retryable": true,
-        "provider_wide": true,
-        "attempt": 1,
-        "max_attempts": 3,
-        "next_retry_at": "2026-12-30T12:20:54Z",
-        "quarantined": false
+      "attempt_count": 2,
+      "pick_count": 3,
+      "error": null,
+      "status": "complete",
+      "updated_at": "2027-01-02T06:10:59Z",
+      "output_directory": "episodes/0643-i-m-a-science-body-boy-brainstorm-brewery-643-magic-finance",
+      "transcription": {
+        "provider": "Gemini",
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "chunk_count": 4,
+        "duration_seconds": 3352,
+        "usage": [
+          {
+            "chunk": 1,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 43.379,
+            "checkpoint_reused": true,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 20554,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22696,
+              "prompt_tokens_details": [
+                {
+                  "modality": "TEXT",
+                  "token_count": 197
+                },
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22499
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 43250,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 2,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 129.812,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "rescue_subchunks": [
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 10044,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11506,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 256
+                    },
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 21550,
+                  "traffic_type": null
+                },
+                {
+                  "cache_tokens_details": null,
+                  "cached_content_token_count": null,
+                  "candidates_token_count": 8449,
+                  "candidates_tokens_details": null,
+                  "prompt_token_count": 11506,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "AUDIO",
+                      "token_count": 11250
+                    },
+                    {
+                      "modality": "TEXT",
+                      "token_count": 256
+                    }
+                  ],
+                  "thoughts_token_count": null,
+                  "tool_use_prompt_token_count": null,
+                  "tool_use_prompt_tokens_details": null,
+                  "total_token_count": 19955,
+                  "traffic_type": null
+                }
+              ]
+            }
+          },
+          {
+            "chunk": 3,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 900,
+            "request_seconds": 37.627,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 20143,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 22697,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 22500
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 197
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 42840,
+              "traffic_type": null
+            }
+          },
+          {
+            "chunk": 4,
+            "chunk_count": 4,
+            "model": "gemini-3.5-flash-lite",
+            "audio_seconds": 652,
+            "request_seconds": 17.2,
+            "checkpoint_reused": false,
+            "provider_usage": {
+              "cache_tokens_details": null,
+              "cached_content_token_count": null,
+              "candidates_token_count": 8295,
+              "candidates_tokens_details": null,
+              "prompt_token_count": 16489,
+              "prompt_tokens_details": [
+                {
+                  "modality": "AUDIO",
+                  "token_count": 16292
+                },
+                {
+                  "modality": "TEXT",
+                  "token_count": 197
+                }
+              ],
+              "thoughts_token_count": null,
+              "tool_use_prompt_token_count": null,
+              "tool_use_prompt_tokens_details": null,
+              "total_token_count": 24784,
+              "traffic_type": null
+            }
+          }
+        ],
+        "timing_adjustments": 1,
+        "audio_dispositions": []
       },
-      "status": "failed",
-      "updated_at": "2026-12-30T06:20:54Z",
-      "output_directory": "episodes/0643-i-m-a-science-body-boy-brainstorm-brewery-643-magic-finance"
+      "extraction_usage": {
+        "cache_tokens_details": null,
+        "cached_content_token_count": null,
+        "candidates_token_count": 977,
+        "candidates_tokens_details": null,
+        "prompt_token_count": 21416,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 21416
+          }
+        ],
+        "thoughts_token_count": null,
+        "tool_use_prompt_token_count": null,
+        "tool_use_prompt_tokens_details": null,
+        "total_token_count": 22393,
+        "traffic_type": null
+      },
+      "extraction_model": "gemini-3.5-flash-lite",
+      "review_reason": null,
+      "review_issues": []
     },
     "brainstorm-brewery:https://brainstormbrewery.com/?p=36688": {
       "guid": "brainstorm-brewery:https://brainstormbrewery.com/?p=36688",

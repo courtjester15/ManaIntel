@@ -241,6 +241,7 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2027-01-01T01:23:56Z — mtg-fast-finance 472: **needs_review**; retry; bounded chunk split; 5 picks; 11 observed model calls; 2 checkpoints reused; 1 failed model calls; 0 unavailable-model skips; archive validation=success. [Details](attempts/a343d5110b41463686ebb290838602ac.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/53068626030)
 - 2027-01-01T06:50:27Z — brainstorm-brewery 733: **complete**; initial processing; 2 picks; 10 observed model calls; 0 checkpoints reused; archive validation=success. [Details](attempts/c842f540550649ba9b6f1eaa2e0a2fb8.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/53102928483)
 - 2027-01-02T01:12:29Z — brainstorm-brewery 646: **complete**; retry; automatically retained transcript; 3 picks; 6 observed model calls; 0 checkpoints reused; archive validation=success. [Details](attempts/01f612d7f0534050936bb4ed42ed2568.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/53227749420)
+- 2027-01-02T06:06:53Z — brainstorm-brewery 643: **complete**; retry; bounded chunk split; 3 picks; 12 observed model calls; 1 checkpoints reused; 1 failed model calls; 0 unavailable-model skips; archive validation=success. [Details](attempts/00a25abf19e94d62be840bdbf1b74afc.json) · [Run](https://github.com/courtjester15/ManaIntel/actions/runs/53257928035)
 
 ## Workflow outcomes
 
@@ -555,3 +556,4 @@ Generated from `attempts/*.json`. Outcomes describe local processing; workflow v
 - 2027-01-01T06:53:07Z — run 53102928483/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/53102928483-1.json)
 - 2027-01-01T12:51:40Z — run 53140956254/1: preflight=success; pipeline=skipped; exit=None; validation=skipped; selected=see queue note; Primary gate=true; queue=no eligible validated repair cohort. [Details](runs/53140956254-1.json)
 - 2027-01-02T01:13:40Z — run 53227749420/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/53227749420-1.json)
+- 2027-01-02T06:11:04Z — run 53257928035/1: preflight=success; pipeline=success; exit=0; validation=success; selected=1; . [Details](runs/53257928035-1.json)
