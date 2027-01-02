@@ -1090,3 +1090,7 @@ before extraction. FF474 has five original checkpoints and two completed
 repairs. Replay its exact transcript offline for the remaining chunk 4
 before the January 3 artifact expiry. The newest five releases all have
 published picks. [Nightly evidence](NIGHTLY_ENGINEERING.md#january-1-zero-pick-audit-and-ff474-checkpoint).
+
+January 1 nightly follow-up: FF474's retained five-chunk transcript plans
+only chunk 4 under the current timing checks. Verify current prepared-audio
+binding before considering recovery. See the [nightly checkpoint](NIGHTLY_ENGINEERING.md#january-1-ff474-offline-repair-replay).

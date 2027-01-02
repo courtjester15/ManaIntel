@@ -661,3 +661,23 @@ Pages jobs. All three live catalogs matched 170 episodes and 660 picks.
 Archive validation and 11 review journeys passed. No source-audio check,
 provider call, retry or review mutation. No open issues or PRs. This
 documentation-only checkpoint needs no new Pages build.
+
+### January 1 FF474 offline repair replay
+
+On master ce93991, the retained transcript for FF474 (SoundCloud
+2088575925) from [run 50583275569](https://github.com/courtjester15/ManaIntel/actions/runs/50583275569)
+matched the current transcription prompt. The current timing planner
+with the five-chunk layout and completed repairs for chunks 1 and 2
+selected only chunk 4. Removing those two recorded repairs in the
+offline control selected chunks 1, 2 and 4. FF474 still has zero picks
+after the repair limit ended processing before extraction.
+
+Current prepared-media binding and source accuracy remain unverified.
+Next, compare the current enclosure and prepared-audio binding to the
+retained checkpoint before its January 3 04:58 UTC expiry. Any recovery
+remains subject to the existing eligibility, reserve and review gates.
+No provider calls, retries or review changes.
+
+No newer archive run or open issue or PR. BB646 publish and Pages both
+passed in run 53227749420. At 03:41:35 UTC all three live catalogs matched
+170 episodes and 660 picks. Archive validation passed. Documentation only.
